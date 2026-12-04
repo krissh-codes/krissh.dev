@@ -2,13 +2,23 @@
 
 .hero {
     position: relative;
-    min-height: 100svh;
+    min-height: clamp(58rem, 80svh, 76rem);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 11rem 0 7rem;
+    padding: 12rem 0 5.5rem;
     overflow: hidden;
+
+    @include mixins.respond(tab-port) {
+        min-height: clamp(52rem, 72svh, 66rem);
+        padding: 11.5rem 0 5rem;
+    }
+
+    @include mixins.respond(phone) {
+        min-height: clamp(44rem, 64svh, 54rem);
+        padding: 12.5rem 0 5rem;
+    }
 
     &__backdrop {
         position: absolute;
@@ -16,17 +26,17 @@
         pointer-events: none;
         background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
         background-size: 2.8rem 2.8rem;
-        mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 35%, transparent 100%);
+        mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 35%, transparent 100%);
         opacity: 0.65;
     }
 
     &__glow {
         position: absolute;
-        top: 12%;
+        top: 50%;
         left: 50%;
-        width: min(76rem, 92vw);
-        height: 42rem;
-        transform: translateX(-50%);
+        width: min(74rem, 92vw);
+        height: 40rem;
+        transform: translate(-50%, -46%);
         background: radial-gradient(circle, var(--primary-translucent-dark) 0%, var(--primary-translucent) 45%, transparent 72%);
         filter: blur(56px);
         opacity: 0.55;
@@ -36,7 +46,7 @@
     &__shapes {
         position: absolute;
         inset: 0;
-        max-width: 126rem;
+        max-width: 124rem;
         margin: 0 auto;
         pointer-events: none;
         z-index: 0;
@@ -48,8 +58,8 @@
         opacity: 0.9;
 
         &_1 {
-            width: clamp(7rem, 11vw, 13rem);
-            top: 18%;
+            width: clamp(7rem, 10vw, 12.5rem);
+            top: 20%;
             left: 5%;
         }
 
@@ -62,14 +72,14 @@
         }
 
         &_3 {
-            width: clamp(6rem, 9vw, 11rem);
-            bottom: 18%;
+            width: clamp(6rem, 9vw, 10.5rem);
+            bottom: 14%;
             right: 9%;
         }
 
         &_4 {
-            width: clamp(4.8rem, 7vw, 8.2rem);
-            bottom: 22%;
+            width: clamp(4.8rem, 7vw, 8rem);
+            bottom: 18%;
             left: 10%;
             color: var(--primary-translucent-dark);
             opacity: 0.28;
@@ -82,15 +92,15 @@
             }
 
             &_1 {
-                top: 14%;
+                top: 18%;
                 left: -2rem;
-                width: 7.5rem;
+                width: 7rem;
             }
 
             &_3 {
-                bottom: 14%;
+                bottom: 12%;
                 right: -1.5rem;
-                width: 7rem;
+                width: 6.5rem;
             }
         }
     }
@@ -117,7 +127,7 @@
         font-size: calc((var(--text-size-md) + var(--text-size-lg)) / 2);
         color: var(--fg-2);
         line-height: 1.45;
-        margin-top: .8rem;
+        margin-top: 1rem;
     }
 
     &__cta {
@@ -126,7 +136,7 @@
         align-items: center;
         justify-content: center;
         gap: 2.2rem;
-        margin-top: 1.8rem;
+        margin-top: 2.2rem;
     }
 
     &__cta_link {
@@ -153,12 +163,9 @@
     }
 
     &__links {
-        position: absolute;
-        bottom: 2.8rem;
-        left: 50%;
-        transform: translateX(-50%);
+        position: relative;
         z-index: 1;
-        width: max-content;
+        margin-top: 5rem;
         max-width: calc(100% - 3.6rem);
         display: flex;
         flex-wrap: wrap;
@@ -174,7 +181,7 @@
         }
 
         @include mixins.respond(phone) {
-            bottom: 2rem;
+            margin-top: 3.8rem;
         }
     }
 }
