@@ -50,7 +50,7 @@ export function SocialLinks({ revealed, baseDelay = 0 }: SocialLinksProps) {
                     delay={baseDelay + index * 55}
                     revealed={isRevealed}
                 >
-                    <HyperLink to={link.url} noUnderLine lone style={{ margin: 0 }} label={link.label} target="_blank">
+                    <HyperLink to={link.url} noUnderLine className={classes.socials__link} label={link.label} target="_blank">
                         <WithTooltip tooltipText={link.label}>{link.icon}</WithTooltip>
                     </HyperLink>
                 </Reveal>
