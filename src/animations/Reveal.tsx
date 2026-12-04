@@ -1,10 +1,10 @@
-import { type CSSProperties, type ElementType, type ReactNode } from 'react';
+import { type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
 import { prefersReducedMotion, useReveal } from './useReveal';
 import classes from './reveal.module.scss';
 
 export type RevealVariant = 'up' | 'down' | 'fade' | 'scale' | 'left' | 'right';
 
-export interface RevealProps {
+export interface RevealProps extends HTMLAttributes<HTMLElement> {
     children?: ReactNode;
     variant?: RevealVariant;
     distance?: string;
@@ -18,8 +18,7 @@ export interface RevealProps {
     rootMargin?: string;
     className?: string;
     style?: CSSProperties;
-    'aria-hidden'?: boolean | 'true' | 'false';
-    'data-orientation'?: 'landscape' | 'portrait';
+    [key: `data-${string}`]: unknown;
 }
 
 function getRevealOffset(variant: RevealVariant, distance: string): { x: string; y: string; scale: number } {
@@ -54,8 +53,7 @@ export function Reveal({
     rootMargin,
     className,
     style,
-    'aria-hidden': ariaHidden,
-    'data-orientation': dataOrientation
+    ...rest
 }: RevealProps) {
     const isControlled = revealed !== undefined;
     const [ref, observedRevealed] = useReveal<HTMLElement>({
@@ -78,12 +76,11 @@ export function Reveal({
 
     return (
         <Component
+            {...rest}
             ref={isControlled ? undefined : ref}
             className={[classes.reveal, className].filter(Boolean).join(' ')}
             data-revealed={isRevealed}
-            data-orientation={dataOrientation}
             style={{ ...revealVars, ...style }}
-            aria-hidden={ariaHidden}
         >
             {children}
         </Component>

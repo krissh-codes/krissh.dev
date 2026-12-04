@@ -161,7 +161,7 @@ export function Projects() {
                                         delay={80 + index * 32}
                                         revealed={isPanelRevealed}
                                         className={classes.other_projects__row}
-                                        {...{ 'data-expanded': isExpanded }}
+                                        data-expanded={isExpanded}
                                     >
                                         <button
                                             type="button"

@@ -12,8 +12,7 @@ export function ProjectPreview({ project, revealed }: { project: FeaturedProject
                 duration={640}
                 revealed={revealed}
                 className={classes.project__media}
-                style={{}}
-                {...{ 'data-orientation': project.imageOrientation ?? 'landscape' }}
+                data-orientation={project.imageOrientation ?? 'landscape'}
             >
                 <img src={project.image} alt={`${project.title} preview`} loading="lazy" decoding="async" />
             </Reveal>
