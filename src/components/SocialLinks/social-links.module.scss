@@ -16,14 +16,20 @@
         color: var(--fg-2);
         transition:
             color var(--animation-duration-default) ease,
-            background-color var(--animation-duration-default) ease,
-            transform var(--animation-duration-default) ease;
+            background-color var(--animation-duration-default) ease;
+
+        svg {
+            transition: transform var(--animation-duration-default) cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
 
         &:hover,
         &:focus-visible {
             color: var(--primary-main);
             background-color: var(--primary-translucent);
-            transform: translateY(-2px);
+
+            svg {
+                transform: scale(1.1);
+            }
         }
     }
 }

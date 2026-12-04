@@ -11,13 +11,11 @@
     border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-tile);
     transition:
-        transform var(--animation-duration-default) ease,
-        border-color var(--animation-duration-default) ease,
+        background-color var(--animation-duration-default) ease,
         box-shadow var(--animation-duration-default) ease;
 
     &:hover {
-        transform: translateY(-0.25rem);
-        border-color: var(--primary-main);
+        background-color: color-mix(in oklab, var(--bg-2) 94%, var(--primary-main));
         box-shadow: var(--shadow-card);
     }
 
@@ -27,6 +25,11 @@
         font-weight: 400;
         color: var(--fg-1);
         line-height: 1;
+        transition: color var(--animation-duration-default) ease;
+    }
+
+    &:hover &__data {
+        color: var(--primary-main);
     }
 
     &__caption {

@@ -67,14 +67,7 @@
         aspect-ratio: 16 / 10;
         display: flex;
         flex-direction: column;
-        transition:
-            transform var(--animation-duration-default) ease,
-            box-shadow var(--animation-duration-default) ease;
-
-        &:hover {
-            transform: translateY(-0.3rem);
-            box-shadow: var(--shadow-card-hover);
-        }
+        transition: box-shadow var(--animation-duration-default) ease;
 
         img {
             width: 100%;
@@ -82,6 +75,16 @@
             min-height: 0;
             object-fit: contain;
             display: block;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        &:hover {
+            box-shadow: var(--shadow-card-hover);
+
+            img,
+            .preview_svg {
+                transform: scale(1.025);
+            }
         }
 
         &[data-orientation='landscape'] {
@@ -262,6 +265,7 @@
     width: 100%;
     height: 100%;
     max-height: 22rem;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .svg_surface {
@@ -478,9 +482,7 @@
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: var(--on-band-fg);
-        transition:
-            background-color var(--animation-duration-default) ease,
-            transform var(--animation-duration-default) ease;
+        transition: background-color var(--animation-duration-default) ease;
 
         svg {
             font-size: 1.4rem;
@@ -489,7 +491,6 @@
         &:hover,
         &:focus-visible {
             background-color: var(--on-band-surface-hover);
-            transform: translateY(-1px);
         }
 
         &:focus-visible {
@@ -502,12 +503,29 @@
     &__external_arrow {
         opacity: 0.78;
         font-size: 1.25rem !important;
+        transition:
+            opacity var(--animation-duration-default) ease,
+            transform var(--animation-duration-default) ease;
+    }
+
+    &__external:hover &__external_arrow,
+    &__external:focus-visible &__external_arrow {
+        opacity: 1;
+        transform: translate(2px, -2px);
     }
 
     @media (prefers-reduced-motion: reduce) {
         &__arrow,
-        &__collapse {
+        &__collapse,
+        &__external_arrow {
             transition: none;
         }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project__media img,
+    .preview_svg {
+        transition: none;
     }
 }

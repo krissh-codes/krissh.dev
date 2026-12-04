@@ -123,14 +123,13 @@
         color: var(--fg-1);
         transition:
             transform var(--animation-duration-default) cubic-bezier(0.2, 0.8, 0.2, 1),
-            border-color var(--animation-duration-default) ease,
+            background-color var(--animation-duration-default) ease,
             box-shadow var(--animation-duration-default) ease,
             opacity var(--animation-duration-default) ease,
             color var(--animation-duration-default) ease;
 
         &:hover {
-            transform: translateY(-0.4rem);
-            border-color: var(--primary-main);
+            background-color: color-mix(in oklab, var(--bg-2) 92%, var(--primary-main));
             color: var(--primary-main);
             box-shadow: var(--shadow-card);
         }
@@ -147,6 +146,11 @@
         justify-content: center;
         font-size: clamp(2.4rem, 2.5vw, 3.2rem);
         line-height: 1;
+        transition: transform var(--animation-duration-default) cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    &__tile:hover &__icon {
+        transform: scale(1.1);
     }
 
     &__tile_label {
@@ -157,5 +161,10 @@
         overflow: hidden;
         text-overflow: ellipsis;
         max-width: 100%;
+        transition: color var(--animation-duration-default) ease;
+    }
+
+    &__tile:hover &__tile_label {
+        color: var(--fg-1);
     }
 }
