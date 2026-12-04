@@ -1,14 +1,17 @@
 @use '../../styles/mixins';
 
 .button {
+    --pad-y: var(--text-size-sm);
+    --pad-x: calc(1.5 * var(--pad-y) + (1lh - 1em));
+
     position: relative;
     display: inline-flex;
     max-width: max-content;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    font: 500 var(--text-size-sm) var(--font-mono);
-    padding: var(--text-size-sm) var(--text-size-md);
+    font: 500 var(--text-size-sm) / 1.2 var(--font-mono);
+    padding: var(--pad-y) var(--pad-x);
     min-width: 12rem;
     max-height: 4.4rem;
     background-clip: padding-box;
@@ -76,12 +79,12 @@
     }
 
     &__small {
-        padding: var(--text-size-xs) var(--text-size-sm);
+        --pad-y: var(--text-size-xs);
         font-size: var(--text-size-sm);
     }
 
     &__medium {
-        padding: var(--text-size-sm) var(--text-size-md);
+        --pad-y: var(--text-size-sm);
     }
 
     &__specialIcon {
