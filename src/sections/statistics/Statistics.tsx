@@ -3,7 +3,7 @@ import { BiStats } from 'react-icons/bi';
 import { FiGithub } from 'react-icons/fi';
 import { SlideUp } from '@animations';
 import type { IGitHubStats } from '@common-types/IGitHubStats';
-import { Button, ButtonGroup, type ButtonItem } from '@components';
+import { Button, ButtonGroup, type ButtonItem, M3Shape } from '@components';
 import { useVisibilityObserver } from '@hooks';
 import { Graph, StatsCard } from './components';
 import classes from './statistics.module.scss';
@@ -99,6 +99,9 @@ export function Statistics() {
                         <div className={`section__watermark ${classes.statistics__watermark}`} aria-hidden="true">
                             STATISTICS
                         </div>
+
+                        <M3Shape variant="oval" className={`${classes.statistics__deco} ${classes.statistics__deco_left}`} />
+                        <M3Shape variant="scallop" className={`${classes.statistics__deco} ${classes.statistics__deco_right}`} spin />
 
                         <div className={classes.statistics__graph}>
                             <Graph

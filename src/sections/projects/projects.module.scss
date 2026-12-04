@@ -7,6 +7,33 @@
         padding: calc(6rem + 4vw) 0 calc(6.5rem + 4vw);
     }
 
+    &__banner_inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    &__banner_deco {
+        position: absolute;
+        color: var(--on-band-surface);
+        z-index: 0;
+
+        &_left {
+            width: clamp(7rem, 9vw, 11rem);
+            bottom: 18%;
+            left: 5%;
+        }
+
+        &_right {
+            width: clamp(7.5rem, 10vw, 12rem);
+            top: 18%;
+            right: 6%;
+        }
+
+        @include mixins.respond(phone) {
+            display: none;
+        }
+    }
+
     &__watermark {
         top: 50%;
         transform: translate(-50%, -50%);
@@ -294,6 +321,28 @@
     &__wave_bottom {
         position: relative;
         z-index: 2;
+    }
+
+    &__deco {
+        position: absolute;
+        color: var(--on-band-surface);
+        z-index: 0;
+
+        &_left {
+            width: clamp(8.5rem, 11vw, 14rem);
+            bottom: 10%;
+            left: 4%;
+        }
+
+        &_right {
+            width: clamp(8rem, 10vw, 13rem);
+            top: 14%;
+            right: 5%;
+        }
+
+        @include mixins.respond(phone) {
+            display: none;
+        }
     }
 
     &__watermark {

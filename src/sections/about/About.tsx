@@ -9,8 +9,8 @@ export function About() {
                 ABOUT
             </div>
 
-            <M3Shape variant="clover" className={`${classes.about__deco} ${classes.about__deco_left}`} spin />
-            <M3Shape variant="burst" className={`${classes.about__deco} ${classes.about__deco_right}`} />
+            <M3Shape variant="cookie" className={`${classes.about__deco} ${classes.about__deco_left}`} spin />
+            <M3Shape variant="oval" className={`${classes.about__deco} ${classes.about__deco_right}`} />
 
             <div className={`section__container ${classes.about__container}`}>
                 <SlideUp triggerOnce>

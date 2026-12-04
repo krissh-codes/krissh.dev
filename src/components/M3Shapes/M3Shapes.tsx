@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import classes from './m3-shapes.module.scss';
 
-export type M3ShapeVariant = 'scallop' | 'clover' | 'burst' | 'squircle' | 'arch';
+export type M3ShapeVariant = 'scallop' | 'clover' | 'oval' | 'squircle' | 'arch' | 'cookie';
 
 interface M3ShapeProps {
     variant: M3ShapeVariant;
@@ -23,8 +23,8 @@ export function M3Shape({ variant, className, style, spin = false }: M3ShapeProp
                 <path d="M50,10 C65,10 73,22 68,34 C80,29 90,37 90,50 C90,63 80,71 68,66 C73,78 65,90 50,90 C35,90 27,78 32,66 C20,71 10,63 10,50 C10,37 20,29 32,34 C27,22 35,10 50,10 Z" />
             )}
 
-            {variant === 'burst' && (
-                <path d="M50,3 L58,19 L76,12 L75,30 L93,34 L83,50 L93,66 L75,70 L76,88 L58,81 L50,97 L42,81 L24,88 L25,70 L7,66 L17,50 L7,34 L25,30 L24,12 L42,19 Z" strokeLinejoin="round" strokeWidth="8" stroke="currentColor" />
+            {variant === 'oval' && (
+                <path d="M81.1,18.9 C70.7,8.5 64.6,6.6 54.5,7.6 C44.0,8.8 37.7,12.0 24.9,24.9 C12.0,37.7 8.8,44.0 7.6,54.5 C6.6,64.6 8.5,70.7 18.9,81.1 C29.3,91.5 35.4,93.4 45.5,92.4 C56.0,91.2 62.3,88.0 75.1,75.1 C88.0,62.3 91.2,56.0 92.4,45.5 C93.4,35.4 91.5,29.3 81.1,18.9 Z" />
             )}
 
             {variant === 'squircle' && (
@@ -33,6 +33,10 @@ export function M3Shape({ variant, className, style, spin = false }: M3ShapeProp
 
             {variant === 'arch' && (
                 <path d="M16,88 L16,48 C16,27 31,12 50,12 C69,12 84,27 84,48 L84,88 C84,91.5 81.5,94 78,94 L22,94 C18.5,94 16,91.5 16,88 Z" />
+            )}
+
+            {variant === 'cookie' && (
+                <path d="M87.0,50.0 C87.0,60.6 97.4,73.3 85.4,85.4 C73.3,97.4 60.6,87.0 50.0,87.0 C39.4,87.0 26.7,97.4 14.6,85.4 C2.6,73.3 13.0,60.6 13.0,50.0 C13.0,39.4 2.6,26.7 14.6,14.6 C26.7,2.6 39.4,13.0 50.0,13.0 C60.6,13.0 73.3,2.6 85.4,14.6 C97.4,26.7 87.0,39.4 87.0,50.0 Z" />
             )}
         </svg>
     );

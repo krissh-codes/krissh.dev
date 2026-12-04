@@ -1,7 +1,7 @@
 import { type FormEvent, useRef } from 'react';
 import { LuCircleAlert, LuCircleCheck, LuMail, LuSend } from 'react-icons/lu';
 import { SlideUp } from '@animations';
-import { Button, TextArea, TextInput } from '@components';
+import { Button, M3Shape, TextArea, TextInput } from '@components';
 import { MailerStates, useMailer } from '@hooks';
 import classes from './contact.module.scss';
 
@@ -38,6 +38,9 @@ export function Contact() {
                     CONTACT
                 </div>
 
+                <M3Shape variant="clover" className={`${classes.contact__banner_deco} ${classes.contact__banner_deco_left}`} spin />
+                <M3Shape variant="oval" className={`${classes.contact__banner_deco} ${classes.contact__banner_deco_right}`} />
+
                 <div className={`section__container ${classes.contact__banner_inner}`}>
                     <header className="section__header-centered section__header-centered--on-band" style={{ marginBottom: 0 }}>
                         <p className="section__eyebrow">
@@ -54,6 +57,9 @@ export function Contact() {
             </div>
 
             <div className={`section__container ${classes.contact__form_wrap}`}>
+                <M3Shape variant="arch" className={`${classes.contact__deco} ${classes.contact__deco_left}`} />
+                <M3Shape variant="cookie" className={`${classes.contact__deco} ${classes.contact__deco_right}`} spin />
+
                 <SlideUp triggerOnce>
                     <form ref={formRef} className={classes.contact__form} onSubmit={handleSubmit}>
                         <TextInput name="name" id="name" label="Name" placeholder="Your name" autoComplete="name" required />

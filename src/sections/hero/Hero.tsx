@@ -13,7 +13,7 @@ export function Hero() {
             <div className={classes.hero__shapes} aria-hidden="true">
                 <M3Shape variant="scallop" className={`${classes.hero__shape} ${classes.hero__shape_1}`} spin />
                 <M3Shape variant="clover" className={`${classes.hero__shape} ${classes.hero__shape_2}`} />
-                <M3Shape variant="burst" className={`${classes.hero__shape} ${classes.hero__shape_3}`} spin />
+                <M3Shape variant="oval" className={`${classes.hero__shape} ${classes.hero__shape_3}`} spin />
                 <M3Shape variant="squircle" className={`${classes.hero__shape} ${classes.hero__shape_4}`} />
             </div>
 

@@ -7,7 +7,7 @@ import { FEATURED_PROJECTS, OTHER_PROJECTS } from './data';
 import { ProjectPreview } from './ProjectPreview';
 import classes from './projects.module.scss';
 
-const INDEX_SHAPES: M3ShapeVariant[] = ['scallop', 'clover', 'burst', 'squircle'];
+const INDEX_SHAPES: M3ShapeVariant[] = ['scallop', 'clover', 'oval', 'cookie'];
 
 export function Projects() {
     const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
@@ -31,7 +31,11 @@ export function Projects() {
                 <div className={`section__watermark section__watermark--on-band ${classes.projects__watermark}`} aria-hidden="true">
                     PROJECTS
                 </div>
-                <div className="section__container">
+
+                <M3Shape variant="squircle" className={`${classes.projects__banner_deco} ${classes.projects__banner_deco_left}`} />
+                <M3Shape variant="oval" className={`${classes.projects__banner_deco} ${classes.projects__banner_deco_right}`} />
+
+                <div className={`section__container ${classes.projects__banner_inner}`}>
                     <header className="section__header-centered section__header-centered--on-band" style={{ marginBottom: 0 }}>
                         <p className="section__eyebrow">
                             <FiLayers aria-hidden="true" />
@@ -97,6 +101,9 @@ export function Projects() {
                 <div className={`section__watermark section__watermark--on-band ${classes.other_projects__watermark}`} aria-hidden="true">
                     OTHER PROJECTS
                 </div>
+
+                <M3Shape variant="cookie" className={`${classes.other_projects__deco} ${classes.other_projects__deco_left}`} spin />
+                <M3Shape variant="squircle" className={`${classes.other_projects__deco} ${classes.other_projects__deco_right}`} />
 
                 <div className={`section__container ${classes.other_projects__container}`}>
                     <header className="section__header-centered section__header-centered--on-band">

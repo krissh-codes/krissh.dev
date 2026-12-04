@@ -2,9 +2,32 @@
 
 .contact {
     position: relative;
+    overflow: hidden;
 
     &__banner {
         position: relative;
+    }
+
+    &__banner_deco {
+        position: absolute;
+        color: var(--on-band-surface);
+        z-index: 0;
+
+        &_left {
+            width: clamp(7rem, 9vw, 11rem);
+            bottom: 16%;
+            left: 5%;
+        }
+
+        &_right {
+            width: clamp(7.5rem, 10vw, 12rem);
+            top: 16%;
+            right: 6%;
+        }
+
+        @include mixins.respond(phone) {
+            display: none;
+        }
     }
 
     &__watermark {
@@ -21,11 +44,37 @@
     }
 
     &__form_wrap {
+        position: relative;
         padding-top: 4rem;
         padding-bottom: var(--gap-xxl);
     }
 
+    &__deco {
+        position: absolute;
+        color: var(--primary-translucent);
+        z-index: 0;
+
+        &_left {
+            width: 9.5rem;
+            top: 6rem;
+            left: 4rem;
+            transform: rotate(-14deg);
+        }
+
+        &_right {
+            width: 10.5rem;
+            bottom: var(--gap-xxl);
+            right: 3.5rem;
+        }
+
+        @include mixins.respond(tab-port) {
+            display: none;
+        }
+    }
+
     &__form {
+        position: relative;
+        z-index: 1;
         max-width: 62rem;
         margin: 0 auto;
         display: flex;

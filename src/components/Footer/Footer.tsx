@@ -2,7 +2,7 @@ import { IoCodeSlashSharp } from 'react-icons/io5';
 import { MdOutlineDesignServices } from 'react-icons/md';
 import { TbBrandReact } from 'react-icons/tb';
 import { TiHeartOutline } from 'react-icons/ti';
-import { SocialLinks } from '@components';
+import { M3Shape, SocialLinks } from '@components';
 import classes from './footer.module.scss';
 
 const footerLinks = [
@@ -21,6 +21,9 @@ export function Footer() {
                 <div className={`section__watermark section__watermark--on-band ${classes.footer__watermark}`} aria-hidden="true">
                     KRISSH
                 </div>
+
+                <M3Shape variant="oval" className={`${classes.footer__deco} ${classes.footer__deco_left}`} />
+                <M3Shape variant="clover" className={`${classes.footer__deco} ${classes.footer__deco_right}`} spin />
 
                 <div className={`section__container ${classes.footer__content}`}>
                     <p className={classes.footer__credits}>
