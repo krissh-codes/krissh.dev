@@ -7,7 +7,7 @@ import { FEATURED_PROJECTS, OTHER_PROJECTS } from './data';
 import { ProjectPreview } from './ProjectPreview';
 import classes from './projects.module.scss';
 
-const INDEX_SHAPES: M3ShapeVariant[] = ['scallop', 'clover', 'oval', 'cookie'];
+const INDEX_SHAPES: M3ShapeVariant[] = ['squircle', 'clover', 'oval', 'cookie'];
 
 export function Projects() {
     const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
