@@ -30,6 +30,16 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
         imageOrientation: 'portrait'
     },
     {
+        id: 'a-design-co',
+        title: 'a design co.',
+        description:
+            'Official portfolio website for a design co., a Chennai-based architecture and interior design studio recognized in Architectural Digest India’s AD100, featuring project galleries, press coverage, and studio details.',
+        highlights: ['React · TanStack Router', 'Responsive WebP Media', 'Pan & Zoom Image Viewer', 'Touch & Key Carousel'],
+        liveUrl: 'https://adesignco.in/',
+        image: '/images/projects/a-design-co.webp',
+        imageOrientation: 'landscape'
+    },
+    {
         id: 'the-secret-store',
         title: 'The Secret Store',
         description:
