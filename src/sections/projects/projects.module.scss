@@ -57,6 +57,8 @@
     }
 
     &__media {
+        --media-pad: 1.6rem;
+
         border-radius: 2.4rem;
         background-color: var(--bg-2);
         border: 1px solid var(--border-subtle);
@@ -77,8 +79,37 @@
         img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            min-height: 0;
+            object-fit: contain;
             display: block;
+        }
+
+        &[data-orientation='landscape'] {
+            aspect-ratio: auto;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &[data-orientation='portrait'] {
+            align-items: center;
+            justify-content: center;
+            padding: var(--media-pad);
+            background: radial-gradient(circle at 50% 45%, var(--primary-translucent) 0%, transparent 72%), var(--bg-2);
+
+            img {
+                width: auto;
+                height: auto;
+                max-width: 100%;
+                max-height: 100%;
+                min-height: 0;
+                object-fit: contain;
+                border-radius: calc(2.4rem - var(--media-pad));
+                border: 1px solid var(--border-subtle);
+                box-shadow: var(--shadow-card);
+            }
         }
     }
 
@@ -292,24 +323,47 @@
 
     &__row {
         margin-bottom: 0 !important;
+        border-radius: calc(var(--radius-xl) - var(--panel-pad) - 1px);
+        border: 1px solid transparent;
+        transition:
+            background-color var(--animation-duration-default) ease,
+            border-color var(--animation-duration-default) ease;
+
+        &[data-expanded='true'] {
+            background-color: var(--on-band-surface);
+            border-color: var(--on-band-border);
+        }
     }
 
-    &__link {
+    &__trigger {
+        width: 100%;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1.6rem;
         padding: 1.35rem 1.8rem;
-        border-radius: calc(var(--radius-xl) - var(--panel-pad) - 1px);
+        border: none;
+        border-radius: inherit;
+        background: transparent;
         color: var(--on-band-fg);
-        transition:
-            background-color var(--animation-duration-default) ease,
-            transform var(--animation-duration-default) ease;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color var(--animation-duration-default) ease;
 
-        &:hover,
-        &:focus-visible {
+        &:hover {
             background-color: var(--on-band-surface-hover);
-            transform: translateX(0.3rem);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--on-band-fg);
+            outline-offset: -2px;
+            border-radius: inherit;
+            background-color: var(--on-band-surface-hover);
+        }
+
+        [data-expanded='true'] &:hover {
+            background-color: transparent;
         }
 
         @include mixins.respond(phone) {
@@ -331,6 +385,14 @@
         font-size: 1.7rem;
         opacity: 0.85;
         flex-shrink: 0;
+        transition:
+            transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity var(--animation-duration-default) ease;
+
+        [data-expanded='true'] & {
+            transform: rotate(90deg);
+            opacity: 1;
+        }
     }
 
     &__name {
@@ -347,9 +409,105 @@
         font-size: var(--text-size-xs);
         color: var(--on-band-muted);
         flex-shrink: 0;
+
+        @include mixins.respond(phone) {
+            padding-left: 2.55rem;
+        }
     }
 
     &__year {
         opacity: 0.8;
+    }
+
+    &__collapse {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.22s ease,
+            visibility 0s linear 0.3s;
+
+        [data-expanded='true'] & {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            visibility: visible;
+            transition:
+                grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.25s ease 0.05s,
+                visibility 0s linear 0s;
+        }
+    }
+
+    &__collapse_inner {
+        overflow: hidden;
+        min-height: 0;
+    }
+
+    &__body {
+        padding: 0.1rem 1.8rem 1.6rem 4.35rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+
+        @include mixins.respond(phone) {
+            padding: 0.1rem 1.4rem 1.4rem;
+        }
+    }
+
+    &__description {
+        margin: 0;
+        font-size: var(--text-size-sm);
+        line-height: 1.65;
+        color: var(--on-band-muted);
+        max-width: 66ch;
+    }
+
+    &__external {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.65rem 1.2rem;
+        border-radius: var(--radius-full);
+        background-color: var(--on-band-surface);
+        border: 1px solid var(--on-band-border);
+        font-family: var(--font-mono);
+        font-size: var(--text-size-xs);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--on-band-fg);
+        transition:
+            background-color var(--animation-duration-default) ease,
+            transform var(--animation-duration-default) ease;
+
+        svg {
+            font-size: 1.4rem;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--on-band-surface-hover);
+            transform: translateY(-1px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--on-band-fg);
+            outline-offset: 2px;
+            border-radius: var(--radius-full);
+        }
+    }
+
+    &__external_arrow {
+        opacity: 0.78;
+        font-size: 1.25rem !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__arrow,
+        &__collapse {
+            transition: none;
+        }
     }
 }

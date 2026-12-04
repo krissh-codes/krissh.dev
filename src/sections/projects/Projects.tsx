@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { FiExternalLink, FiGithub, FiLayers } from 'react-icons/fi';
 import { HiChevronRight } from 'react-icons/hi';
 import { SlideUp } from '@animations';
@@ -9,6 +10,20 @@ import classes from './projects.module.scss';
 const INDEX_SHAPES: M3ShapeVariant[] = ['scallop', 'clover', 'burst', 'squircle'];
 
 export function Projects() {
+    const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+
+    const toggleOtherProject = (id: string) => {
+        setExpandedIds(prev => {
+            const next = new Set(prev);
+            if (next.has(id)) {
+                next.delete(id);
+            } else {
+                next.add(id);
+            }
+            return next;
+        });
+    };
+
     return (
         <section id="projects" className={classes.projects}>
             {/* Slanted Banner Header */}
@@ -51,18 +66,22 @@ export function Projects() {
                                     ))}
                                 </ul>
 
-                                <div className={classes.project__links}>
-                                    <HyperLink to={project.repoUrl} target="_blank" className={classes.project__link}>
-                                        <FiGithub aria-hidden="true" />
-                                        <span>Source</span>
-                                    </HyperLink>
-                                    {project.liveUrl && (
-                                        <HyperLink to={project.liveUrl} target="_blank" className={classes.project__link}>
-                                            <FiExternalLink aria-hidden="true" />
-                                            <span>Live Preview</span>
-                                        </HyperLink>
-                                    )}
-                                </div>
+                                {(project.repoUrl || project.liveUrl) && (
+                                    <div className={classes.project__links}>
+                                        {project.repoUrl && (
+                                            <HyperLink to={project.repoUrl} target="_blank" className={classes.project__link}>
+                                                <FiGithub aria-hidden="true" />
+                                                <span>Source</span>
+                                            </HyperLink>
+                                        )}
+                                        {project.liveUrl && (
+                                            <HyperLink to={project.liveUrl} target="_blank" className={classes.project__link}>
+                                                <FiExternalLink aria-hidden="true" />
+                                                <span>Live Preview</span>
+                                            </HyperLink>
+                                        )}
+                                    </div>
+                                )}
                             </div>
                         </article>
                     </SlideUp>
@@ -87,21 +106,55 @@ export function Projects() {
 
                     <SlideUp triggerOnce>
                         <ul className={classes.other_projects__panel}>
-                            {OTHER_PROJECTS.map(item => (
-                                <li key={item.id} className={classes.other_projects__row}>
-                                    <a href={item.url} target="_blank" rel="noopener noreferrer" className={classes.other_projects__link}>
-                                        <span className={classes.other_projects__name_group}>
-                                            <HiChevronRight className={classes.other_projects__arrow} aria-hidden="true" />
-                                            <span className={classes.other_projects__name}>{item.title}</span>
-                                        </span>
-                                        <span className={classes.other_projects__meta}>
-                                            <span className={classes.other_projects__stack}>{item.stack}</span>
-                                            <span className={classes.other_projects__year}>{item.year}</span>
-                                            <FiExternalLink aria-hidden="true" />
-                                        </span>
-                                    </a>
-                                </li>
-                            ))}
+                            {OTHER_PROJECTS.map(item => {
+                                const isExpanded = expandedIds.has(item.id);
+                                const triggerId = `other-project-trigger-${item.id}`;
+                                const panelId = `other-project-panel-${item.id}`;
+                                const isRepo = item.url.includes('github.com');
+                                const isNpm = item.url.includes('npmjs.com');
+                                const linkLabel = isRepo ? 'View Source' : isNpm ? 'View on npm' : 'Visit Project';
+
+                                return (
+                                    <li key={item.id} className={classes.other_projects__row} data-expanded={isExpanded}>
+                                        <button
+                                            type="button"
+                                            id={triggerId}
+                                            className={classes.other_projects__trigger}
+                                            aria-expanded={isExpanded}
+                                            aria-controls={panelId}
+                                            onClick={() => toggleOtherProject(item.id)}
+                                        >
+                                            <span className={classes.other_projects__name_group}>
+                                                <HiChevronRight className={classes.other_projects__arrow} aria-hidden="true" />
+                                                <span className={classes.other_projects__name}>{item.title}</span>
+                                            </span>
+                                            <span className={classes.other_projects__meta}>
+                                                <span className={classes.other_projects__stack}>{item.stack}</span>
+                                                <span className={classes.other_projects__year}>{item.year}</span>
+                                            </span>
+                                        </button>
+
+                                        <div id={panelId} role="region" aria-labelledby={triggerId} className={classes.other_projects__collapse} aria-hidden={!isExpanded}>
+                                            <div className={classes.other_projects__collapse_inner}>
+                                                <div className={classes.other_projects__body}>
+                                                    <p className={classes.other_projects__description}>{item.description}</p>
+                                                    <a
+                                                        href={item.url}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className={classes.other_projects__external}
+                                                        tabIndex={isExpanded ? 0 : -1}
+                                                    >
+                                                        {isRepo ? <FiGithub aria-hidden="true" /> : <FiExternalLink aria-hidden="true" />}
+                                                        <span>{linkLabel}</span>
+                                                        {isRepo && <FiExternalLink className={classes.other_projects__external_arrow} aria-hidden="true" />}
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                );
+                            })}
                         </ul>
                     </SlideUp>
                 </div>

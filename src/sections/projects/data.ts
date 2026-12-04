@@ -1,19 +1,19 @@
-// TODO: Replace dummy project entries with real project data, screenshots, and links.
-
 export interface FeaturedProject {
     id: string;
     title: string;
     description: string;
     highlights: [string, string, string, string];
-    repoUrl: string;
+    repoUrl?: string;
     liveUrl?: string;
     image?: string;
-    previewKind: 'metrics' | 'pipeline' | 'canvas' | 'terminal';
+    imageOrientation?: 'landscape' | 'portrait';
+    previewKind?: 'metrics' | 'pipeline' | 'canvas' | 'terminal';
 }
 
 export interface OtherProject {
     id: string;
     title: string;
+    description: string;
     stack: string;
     year: string;
     url: string;
@@ -21,55 +21,145 @@ export interface OtherProject {
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
     {
-        id: 'pulse-telemetry',
-        title: 'Pulse Telemetry Engine',
-        description:
-            'High-throughput event ingestion pipeline and real-time observability dashboard built to aggregate distributed service traces with sub-second query latency.',
-        highlights: ['TypeScript & Node.js', 'Apache Kafka', 'PostgreSQL', 'React & Recharts'],
-        repoUrl: 'https://github.com/krissh-codes',
-        liveUrl: 'https://krissh.dev',
-        previewKind: 'metrics'
+        id: 'collegemate',
+        title: 'Collegemate',
+        description: 'A MERN stack Progressive Web App (PWA) built for students and teaching faculties to easily share materials, homework, assignments, and notes.',
+        highlights: ['React · Express · MongoDB', 'Progressive Web App', 'Auth & Email Alerts', 'Time-Based Scheduling'],
+        liveUrl: 'https://collegemate.herokuapp.com/',
+        image: '/images/projects/collegemate.webp',
+        imageOrientation: 'portrait'
     },
     {
-        id: 'schema-forge',
-        title: 'SchemaForge Studio',
+        id: 'the-secret-store',
+        title: 'The Secret Store',
         description:
-            'Interactive database modeling tool that converts visual entity-relationship graphs into normalized, migration-ready SQL schemas and TypeScript contracts.',
-        highlights: ['React & TypeScript', 'Canvas / SVG Graph', 'AST Codegen', 'Docker'],
-        repoUrl: 'https://github.com/krissh-codes',
-        liveUrl: 'https://krissh.dev',
-        previewKind: 'canvas'
+            'A platform to share and synchronize project configuration environment variables with your team without sending emails back and forth, using simple commands inspired by Git.',
+        highlights: ['Nx Monorepo · NestJS', 'React JS & CLI', 'AES-256 Encryption', 'Google OAuth & RBAC'],
+        repoUrl: 'https://github.com/the-secret-store/monorepo',
+        image: '/images/projects/the-secret-store.png',
+        imageOrientation: 'landscape'
     },
     {
-        id: 'queue-watch',
-        title: 'QueueWatch Worker',
+        id: 'infinite-loop-club',
+        title: 'Infinite Loop Club',
         description:
-            'Resilient background job orchestrator with dead-letter inspection, exponential backoff policies, and live worker saturation metrics across cluster nodes.',
-        highlights: ['Spring Boot (Java)', 'RabbitMQ', 'Redis Cache', 'RESTful API'],
-        repoUrl: 'https://github.com/krissh-codes',
-        previewKind: 'pipeline'
+            'The official website of the Infinite Loop Club of Anna University, Trichy. Worked across both the frontend and backend and designed most of the interface elements.',
+        highlights: ['React · Express · MongoDB', 'Registration & Online IDs', 'Post Sharing', 'Online Polling System'],
+        repoUrl: 'https://github.com/Infinite-Loop-Club/club-site',
+        liveUrl: 'https://infinite-loop-club.netlify.app/',
+        image: '/images/projects/infinite-loop-club.webp',
+        imageOrientation: 'landscape'
     },
     {
-        id: 'edge-cli',
-        title: 'EdgeDeploy CLI',
+        id: '7days-50projects',
+        title: '7 Days 50 Projects',
         description:
-            'Zero-config developer CLI for validating build artifacts, generating edge redirect manifests, and running pre-flight bundle budgets before production deploys.',
-        highlights: ['Node.js CLI', 'TypeScript', 'Vite Plugins', 'CI/CD Automation'],
-        repoUrl: 'https://github.com/krissh-codes',
-        liveUrl: 'https://krissh.dev',
-        previewKind: 'terminal'
+            'A fun challenge to build a collection of 50 mini web projects within 7 days, inspired by Brad Traversy and Florin Pop’s 50 Projects 50 Days. Completed 20 projects and contributed to 5+ others.',
+        highlights: ['Next.js · TypeScript', 'styled-components', '20+ Projects Built', 'Theme Clock & Movie App'],
+        repoUrl: 'https://github.com/benxene/7days-50projects',
+        liveUrl: 'https://7days50projects.vercel.app/',
+        image: '/images/projects/7days50projects.webp',
+        imageOrientation: 'landscape'
     }
 ];
 
 export const OTHER_PROJECTS: OtherProject[] = [
-    { id: 'op-1', title: 'CommitLens Git Analyzer', stack: 'TypeScript · Node.js', year: '2026', url: 'https://github.com/krissh-codes' },
-    { id: 'op-2', title: 'RateGuard Token Bucket', stack: 'Redis · NestJS', year: '2026', url: 'https://github.com/krissh-codes' },
-    { id: 'op-3', title: 'FlameDiff Heap Inspector', stack: 'Java · WebAssembly', year: '2025', url: 'https://github.com/krissh-codes' },
-    { id: 'op-4', title: 'CronMesh Scheduler', stack: 'PostgreSQL · Express', year: '2025', url: 'https://github.com/krissh-codes' },
-    { id: 'op-5', title: 'DesignToken Sync', stack: 'Figma API · Sass', year: '2025', url: 'https://github.com/krissh-codes' },
-    { id: 'op-6', title: 'StreamZip Bulk Exporter', stack: 'Node.js Streams · S3', year: '2024', url: 'https://github.com/krissh-codes' },
-    { id: 'op-7', title: 'RelayHook Webhook Proxy', stack: 'TypeScript · Docker', year: '2024', url: 'https://github.com/krissh-codes' },
-    { id: 'op-8', title: 'QueryPlan Explainer', stack: 'PostgreSQL · React', year: '2024', url: 'https://github.com/krissh-codes' },
-    { id: 'op-9', title: 'EnvVault Secret Linter', stack: 'Node.js · CLI', year: '2023', url: 'https://github.com/krissh-codes' },
-    { id: 'op-10', title: 'PixelGrid Layout Kit', stack: 'CSS Grid · Sass', year: '2023', url: 'https://github.com/krissh-codes' }
+    {
+        id: 'chrome-anything-bar',
+        title: 'Chrome Anything Bar',
+        description: 'A Raycast-inspired Chrome extension built with React, TypeScript, and Manifest V3 for quick command-bar navigation and browser actions.',
+        stack: 'Chrome Extension · TypeScript',
+        year: '2025',
+        url: 'https://github.com/krissh-codes/chrome-anything-bar'
+    },
+    {
+        id: 'minimal-clock-screensaver',
+        title: 'Minimal Clock Screensaver',
+        description: 'A distraction-free minimal web clock app designed to serve as a clean desktop screensaver with date display and customizable color themes.',
+        stack: 'Web App · CSS',
+        year: '2025',
+        url: 'https://clock.krissh.dev'
+    },
+    {
+        id: 'zen-themes',
+        title: 'Zen Browser Themes',
+        description: 'A modular collection of custom CSS mods for the Zen Browser customizing the URL bar, tab bar, tab groups, workspace icons, media controls, and DevTools.',
+        stack: 'Zen Browser · CSS',
+        year: '2025',
+        url: 'https://github.com/krissh-codes/zen-themes'
+    },
+    {
+        id: 'babel-express-template',
+        title: 'Babel Express Template',
+        description:
+            'A scalable Node.js and Express backend boilerplate using the MVC pattern, pre-configured with Babel, Swagger UI, Winston & Morgan logging, ESLint, Prettier, Jest, and Husky.',
+        stack: 'Node.js · Express · Swagger',
+        year: '2020',
+        url: 'https://github.com/krissh-codes/babel-express-template'
+    },
+    {
+        id: 'aubit-unofficial',
+        title: 'AU-BIT Unofficial Website',
+        description: 'The unofficial website for University College of Engineering, BIT Campus (Anna University, Trichy), built with React and scroll animations.',
+        stack: 'React JS',
+        year: '2020',
+        url: 'https://aubit.netlify.app/'
+    },
+    {
+        id: 'class-scheduler',
+        title: 'class-scheduler',
+        description: 'A zero-dependency TypeScript npm package for managing and querying college class timetables and schedules.',
+        stack: 'NPM · Zero Dependency',
+        year: '2020',
+        url: 'https://www.npmjs.com/package/class-scheduler'
+    },
+    {
+        id: 'leetcode-time-tracker',
+        title: 'LeetCode Time Tracker',
+        description: 'A browser extension that automatically tracks the number of LeetCode problems solved along with the time taken to solve each problem.',
+        stack: 'Chrome Extension · SCSS',
+        year: '2020',
+        url: 'https://github.com/VarthanV/LeetCode-Time-Tracker'
+    },
+    {
+        id: 'zosime-tech',
+        title: 'Zosime Tech - Home Page',
+        description: 'The official landing page for Zosime Tech showcasing web development service tiers, pricing plans, and client inquiry flows.',
+        stack: 'HTML · SCSS',
+        year: '2020',
+        url: 'https://zosimetech.tk/'
+    },
+    {
+        id: 'trident',
+        title: 'Trident',
+        description:
+            'A lightweight Java Swing text editor featuring syntax coloring, line numbers, find & replace, auto-save, multi-theme support, and integrated C/C++/Java/Python compilation.',
+        stack: 'Java · Swing',
+        year: '2019',
+        url: 'https://github.com/krissh-codes/trident'
+    },
+    {
+        id: 'ya-image-converter',
+        title: 'YA Image Converter',
+        description: 'Yet Another Image Converter — a Java Swing desktop utility that converts RGB color images into grayscale and black-and-white outputs.',
+        stack: 'Java · Swing',
+        year: '2019',
+        url: 'https://github.com/krissh-codes/ya-image-converter'
+    },
+    {
+        id: 'meow-meow-cat',
+        title: 'Meow Meow Cat',
+        description: 'A simple Android application built with Java featuring a minimal tap-to-play interface that plays varied meow sound effects.',
+        stack: 'Java · Android',
+        year: '2019',
+        url: 'https://github.com/krissh-codes/meow-meow-cat'
+    },
+    {
+        id: 'asus-z00vd-toolkit',
+        title: 'ASUS Z00VD ADB Toolkit',
+        description: 'A Windows BatchScript CLI toolkit designed to simplify ADB and fastboot operations, bootloader unlocking, TWRP flashing, and rooting for the ASUS Z00VD.',
+        stack: 'BatchScript · CLI',
+        year: '2018',
+        url: 'https://github.com/krissh-codes/Asus-Z00VD-Toolkit'
+    }
 ];

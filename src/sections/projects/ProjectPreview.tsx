@@ -4,7 +4,7 @@ import classes from './projects.module.scss';
 export function ProjectPreview({ project }: { project: FeaturedProject }) {
     if (project.image) {
         return (
-            <div className={classes.project__media}>
+            <div className={classes.project__media} data-orientation={project.imageOrientation ?? 'landscape'}>
                 <img src={project.image} alt={`${project.title} preview`} loading="lazy" decoding="async" />
             </div>
         );
@@ -18,7 +18,7 @@ export function ProjectPreview({ project }: { project: FeaturedProject }) {
                     <span />
                     <span />
                 </div>
-                <span className={classes.preview_tag}>Preview · Dummy Data</span>
+                <span className={classes.preview_tag}>Preview</span>
             </div>
 
             <div className={classes.preview_body} data-kind={project.previewKind}>
