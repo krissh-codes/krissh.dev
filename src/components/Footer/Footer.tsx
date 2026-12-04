@@ -1,3 +1,4 @@
+import { Reveal, SlideUp } from '@animations';
 import { IoCodeSlashSharp } from 'react-icons/io5';
 import { MdOutlineDesignServices } from 'react-icons/md';
 import { TbBrandReact } from 'react-icons/tb';
@@ -18,35 +19,42 @@ export function Footer() {
     return (
         <footer className={classes.footer}>
             <div className={`band__wave ${classes.footer__band}`}>
-                <div className={`section__watermark section__watermark--on-band ${classes.footer__watermark}`} aria-hidden="true">
+                <Reveal
+                    variant="fade"
+                    duration={700}
+                    className={`section__watermark section__watermark--on-band ${classes.footer__watermark}`}
+                    aria-hidden="true"
+                >
                     KRISSH
-                </div>
+                </Reveal>
 
-                <M3Shape variant="oval" className={`${classes.footer__deco} ${classes.footer__deco_left}`} />
-                <M3Shape variant="clover" className={`${classes.footer__deco} ${classes.footer__deco_right}`} spin />
+                <M3Shape variant="oval" className={`${classes.footer__deco} ${classes.footer__deco_left}`} reveal delay={100} />
+                <M3Shape variant="clover" className={`${classes.footer__deco} ${classes.footer__deco_right}`} spin reveal delay={180} />
 
                 <div className={`section__container ${classes.footer__content}`}>
-                    <p className={classes.footer__credits}>
-                        <span className={classes.footer__icons} aria-hidden="true">
-                            <MdOutlineDesignServices />
-                            <span>&amp;</span>
-                            <IoCodeSlashSharp />
-                            <span>with</span>
-                            <TiHeartOutline />
-                            <span>&amp;</span>
-                            <TbBrandReact />
-                        </span>
-                        <span>
-                            by <strong>Krissh</strong>
-                        </span>
-                    </p>
+                    <SlideUp distance="1.8rem">
+                        <p className={classes.footer__credits}>
+                            <span className={classes.footer__icons} aria-hidden="true">
+                                <MdOutlineDesignServices />
+                                <span>&amp;</span>
+                                <IoCodeSlashSharp />
+                                <span>with</span>
+                                <TiHeartOutline />
+                                <span>&amp;</span>
+                                <TbBrandReact />
+                            </span>
+                            <span>
+                                by <strong>Krissh</strong>
+                            </span>
+                        </p>
+                    </SlideUp>
 
-                    <SocialLinks />
+                    <SocialLinks baseDelay={80} />
                 </div>
             </div>
 
             <div className={classes.footer__bottom}>
-                <div className={`section__container ${classes.footer__bottom_inner}`}>
+                <SlideUp distance="1.2rem" delay={100} className={`section__container ${classes.footer__bottom_inner}`}>
                     <nav aria-label="Footer">
                         <ul className={classes.footer__nav}>
                             {footerLinks.map(link => (
@@ -60,7 +68,7 @@ export function Footer() {
                     </nav>
 
                     <p className={classes.footer__copy}>&copy; {new Date().getFullYear()} Krishna Moorthy</p>
-                </div>
+                </SlideUp>
             </div>
         </footer>
     );

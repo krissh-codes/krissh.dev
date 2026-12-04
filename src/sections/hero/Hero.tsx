@@ -1,3 +1,4 @@
+import { Reveal } from '@animations';
 import { FaArrowRight, FaRegFileLines } from 'react-icons/fa6';
 import { Button, HyperLink, M3Shape, NavBar } from '@components';
 import classes from './hero.module.scss';
@@ -7,24 +8,26 @@ export function Hero() {
         <section className={classes.hero}>
             <NavBar />
 
-            <div className={classes.hero__backdrop} aria-hidden="true" />
-            <div className={classes.hero__glow} aria-hidden="true" />
+            <Reveal variant="fade" immediate delay={40} duration={850} className={classes.hero__backdrop} aria-hidden="true" />
+            <Reveal variant="fade" immediate delay={80} duration={950} className={classes.hero__glow} aria-hidden="true" />
 
             <div className={classes.hero__shapes} aria-hidden="true">
-                <M3Shape variant="scallop" className={`${classes.hero__shape} ${classes.hero__shape_1}`} spin />
-                <M3Shape variant="clover" className={`${classes.hero__shape} ${classes.hero__shape_2}`} />
-                <M3Shape variant="oval" className={`${classes.hero__shape} ${classes.hero__shape_3}`} spin />
-                <M3Shape variant="squircle" className={`${classes.hero__shape} ${classes.hero__shape_4}`} />
+                <M3Shape variant="scallop" className={`${classes.hero__shape} ${classes.hero__shape_1}`} spin reveal immediate delay={180} />
+                <M3Shape variant="clover" className={`${classes.hero__shape} ${classes.hero__shape_2}`} reveal immediate delay={260} />
+                <M3Shape variant="oval" className={`${classes.hero__shape} ${classes.hero__shape_3}`} spin reveal immediate delay={320} />
+                <M3Shape variant="squircle" className={`${classes.hero__shape} ${classes.hero__shape_4}`} reveal immediate delay={380} />
             </div>
 
             <div className={`section__container ${classes.hero__content}`}>
-                <h1 className={classes.hero__name}>Krishna Moorthy</h1>
+                <Reveal as="h1" variant="up" distance="2.2rem" immediate delay={120} duration={660} className={classes.hero__name}>
+                    Krishna Moorthy
+                </Reveal>
 
-                <p className={classes.hero__catchphrase}>
+                <Reveal as="p" variant="up" distance="2rem" immediate delay={220} duration={660} className={classes.hero__catchphrase}>
                     Building scalable, dependable web software, from system architecture to every pixel.
-                </p>
+                </Reveal>
 
-                <div className={classes.hero__cta}>
+                <Reveal variant="up" distance="1.8rem" immediate delay={320} duration={620} className={classes.hero__cta}>
                     <Button link="/resume" target="blank" specialIcon={<FaRegFileLines />}>
                         Résumé
                     </Button>
@@ -35,10 +38,10 @@ export function Hero() {
                             <FaArrowRight aria-hidden="true" />
                         </span>
                     </HyperLink>
-                </div>
+                </Reveal>
             </div>
 
-            <div className={classes.hero__links}>
+            <Reveal variant="up" distance="1.4rem" immediate delay={420} duration={620} className={classes.hero__links}>
                 <HyperLink to="mailto:me@krissh.dev" target="_blank">
                     me@krissh.dev
                 </HyperLink>
@@ -54,7 +57,7 @@ export function Hero() {
                 <HyperLink to="/twitter" target="_blank">
                     x/@krissh_tweets
                 </HyperLink>
-            </div>
+            </Reveal>
         </section>
     );
 }

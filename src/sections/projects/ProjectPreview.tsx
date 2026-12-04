@@ -1,17 +1,35 @@
+import { Reveal } from '@animations';
 import type { FeaturedProject } from './data';
 import classes from './projects.module.scss';
 
-export function ProjectPreview({ project }: { project: FeaturedProject }) {
+export function ProjectPreview({ project, revealed }: { project: FeaturedProject; revealed?: boolean }) {
     if (project.image) {
         return (
-            <div className={classes.project__media} data-orientation={project.imageOrientation ?? 'landscape'}>
+            <Reveal
+                variant="scale"
+                scaleFrom={0.95}
+                distance="2rem"
+                duration={640}
+                revealed={revealed}
+                className={classes.project__media}
+                style={{}}
+                {...{ 'data-orientation': project.imageOrientation ?? 'landscape' }}
+            >
                 <img src={project.image} alt={`${project.title} preview`} loading="lazy" decoding="async" />
-            </div>
+            </Reveal>
         );
     }
 
     return (
-        <div className={classes.project__media} aria-hidden="true">
+        <Reveal
+            variant="scale"
+            scaleFrom={0.95}
+            distance="2rem"
+            duration={640}
+            revealed={revealed}
+            className={classes.project__media}
+            aria-hidden="true"
+        >
             <div className={classes.preview_chrome}>
                 <div className={classes.preview_dots}>
                     <span />
@@ -75,6 +93,6 @@ export function ProjectPreview({ project }: { project: FeaturedProject }) {
                     </svg>
                 )}
             </div>
-        </div>
+        </Reveal>
     );
 }

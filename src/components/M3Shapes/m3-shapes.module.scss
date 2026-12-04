@@ -1,8 +1,15 @@
 .shape {
     display: block;
+    aspect-ratio: 1 / 1;
     pointer-events: none;
     user-select: none;
     color: var(--primary-translucent);
+
+    &__svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
 
     &__spin {
         @media (prefers-reduced-motion: no-preference) {
@@ -19,10 +26,29 @@
     pointer-events: none;
     user-select: none;
 
+    @media (prefers-reduced-motion: no-preference) {
+        &[data-revealed='false'] {
+            opacity: 0;
+        }
+
+        &[data-revealed='true'] {
+            animation: divider-fade 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+            .divider__path {
+                animation: divider-draw 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+            }
+        }
+    }
+
     &__svg {
         width: min(44rem, 78vw);
         height: auto;
         color: var(--primary-main);
+    }
+
+    &__path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
     }
 }
 
@@ -32,5 +58,25 @@
     }
     to {
         transform: rotate(360deg);
+    }
+}
+
+@keyframes divider-fade {
+    from {
+        opacity: 0;
+        scale: 0.96;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes divider-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
     }
 }

@@ -1,16 +1,71 @@
 import { useState } from 'react';
 import { FiExternalLink, FiGithub, FiLayers } from 'react-icons/fi';
 import { HiChevronRight } from 'react-icons/hi';
-import { SlideUp } from '@animations';
+import { Reveal, SlideUp, useReveal } from '@animations';
 import { HyperLink, M3Shape, type M3ShapeVariant } from '@components';
-import { FEATURED_PROJECTS, OTHER_PROJECTS } from './data';
+import { type FeaturedProject, FEATURED_PROJECTS, OTHER_PROJECTS } from './data';
 import { ProjectPreview } from './ProjectPreview';
 import classes from './projects.module.scss';
 
 const INDEX_SHAPES: M3ShapeVariant[] = ['squircle', 'clover', 'oval', 'cookie'];
 
+function FeaturedProjectRow({ project, index }: { project: FeaturedProject; index: number }) {
+    const [rowRef, isRowRevealed] = useReveal<HTMLElement>({ threshold: 0.08 });
+
+    return (
+        <article ref={rowRef} className={classes.project} data-reverse={index % 2 === 1}>
+            <ProjectPreview project={project} revealed={isRowRevealed} />
+
+            <Reveal variant="up" distance="2rem" delay={90} duration={620} revealed={isRowRevealed} className={classes.project__details}>
+                <span className={classes.project__index_badge}>
+                    <M3Shape variant={INDEX_SHAPES[index % INDEX_SHAPES.length]} className={classes.project__index_shape} />
+                    <span className={classes.project__index}>0{index + 1}</span>
+                </span>
+                <h3 className={classes.project__title}>{project.title}</h3>
+                <p className={classes.project__description}>{project.description}</p>
+
+                <ul className={classes.project__highlights}>
+                    {project.highlights.map((item, itemIdx) => (
+                        <Reveal
+                            key={item}
+                            as="li"
+                            variant="up"
+                            distance="1rem"
+                            duration={460}
+                            delay={180 + itemIdx * 45}
+                            revealed={isRowRevealed}
+                            className={classes.project__highlight}
+                        >
+                            <span className={classes.project__bullet} aria-hidden="true" />
+                            <span>{item}</span>
+                        </Reveal>
+                    ))}
+                </ul>
+
+                {(project.repoUrl || project.liveUrl) && (
+                    <div className={classes.project__links}>
+                        {project.repoUrl && (
+                            <HyperLink to={project.repoUrl} target="_blank" className={classes.project__link}>
+                                <FiGithub aria-hidden="true" />
+                                <span>Source</span>
+                            </HyperLink>
+                        )}
+                        {project.liveUrl && (
+                            <HyperLink to={project.liveUrl} target="_blank" className={classes.project__link}>
+                                <FiExternalLink aria-hidden="true" />
+                                <span>Live Preview</span>
+                            </HyperLink>
+                        )}
+                    </div>
+                )}
+            </Reveal>
+        </article>
+    );
+}
+
 export function Projects() {
     const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+    const [panelRef, isPanelRevealed] = useReveal<HTMLUListElement>({ threshold: 0.06 });
 
     const toggleOtherProject = (id: string) => {
         setExpandedIds(prev => {
@@ -28,67 +83,35 @@ export function Projects() {
         <section id="projects" className={classes.projects}>
             {/* Slanted Banner Header */}
             <div className={`band__slanted ${classes.projects__banner}`}>
-                <div className={`section__watermark section__watermark--on-band ${classes.projects__watermark}`} aria-hidden="true">
+                <Reveal
+                    variant="fade"
+                    duration={750}
+                    className={`section__watermark section__watermark--on-band ${classes.projects__watermark}`}
+                    aria-hidden="true"
+                >
                     PROJECTS
-                </div>
+                </Reveal>
 
-                <M3Shape variant="squircle" className={`${classes.projects__banner_deco} ${classes.projects__banner_deco_left}`} />
-                <M3Shape variant="oval" className={`${classes.projects__banner_deco} ${classes.projects__banner_deco_right}`} />
+                <M3Shape variant="squircle" className={`${classes.projects__banner_deco} ${classes.projects__banner_deco_left}`} reveal delay={100} />
+                <M3Shape variant="oval" className={`${classes.projects__banner_deco} ${classes.projects__banner_deco_right}`} reveal delay={180} />
 
                 <div className={`section__container ${classes.projects__banner_inner}`}>
-                    <header className="section__header-centered section__header-centered--on-band" style={{ marginBottom: 0 }}>
-                        <p className="section__eyebrow">
-                            <FiLayers aria-hidden="true" />
-                            <span>Things I&apos;ve Built</span>
-                        </p>
-                        <h2>Featured Projects</h2>
-                    </header>
+                    <SlideUp distance="1.8rem">
+                        <header className="section__header-centered section__header-centered--on-band" style={{ marginBottom: 0 }}>
+                            <p className="section__eyebrow">
+                                <FiLayers aria-hidden="true" />
+                                <span>Things I&apos;ve Built</span>
+                            </p>
+                            <h2>Featured Projects</h2>
+                        </header>
+                    </SlideUp>
                 </div>
             </div>
 
             {/* Featured Alternating Rows */}
             <div className={`section__container ${classes.projects__featured_list}`}>
                 {FEATURED_PROJECTS.map((project, index) => (
-                    <SlideUp key={project.id} triggerOnce>
-                        <article className={classes.project} data-reverse={index % 2 === 1}>
-                            <ProjectPreview project={project} />
-
-                            <div className={classes.project__details}>
-                                <span className={classes.project__index_badge}>
-                                    <M3Shape variant={INDEX_SHAPES[index % INDEX_SHAPES.length]} className={classes.project__index_shape} />
-                                    <span className={classes.project__index}>0{index + 1}</span>
-                                </span>
-                                <h3 className={classes.project__title}>{project.title}</h3>
-                                <p className={classes.project__description}>{project.description}</p>
-
-                                <ul className={classes.project__highlights}>
-                                    {project.highlights.map(item => (
-                                        <li key={item} className={classes.project__highlight}>
-                                            <span className={classes.project__bullet} aria-hidden="true" />
-                                            <span>{item}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                {(project.repoUrl || project.liveUrl) && (
-                                    <div className={classes.project__links}>
-                                        {project.repoUrl && (
-                                            <HyperLink to={project.repoUrl} target="_blank" className={classes.project__link}>
-                                                <FiGithub aria-hidden="true" />
-                                                <span>Source</span>
-                                            </HyperLink>
-                                        )}
-                                        {project.liveUrl && (
-                                            <HyperLink to={project.liveUrl} target="_blank" className={classes.project__link}>
-                                                <FiExternalLink aria-hidden="true" />
-                                                <span>Live Preview</span>
-                                            </HyperLink>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
-                        </article>
-                    </SlideUp>
+                    <FeaturedProjectRow key={project.id} project={project} index={index} />
                 ))}
             </div>
 
@@ -98,22 +121,29 @@ export function Projects() {
                     <path d="M0,0 L1440,0 L1440,28 C1100,92 340,92 0,28 Z" />
                 </svg>
 
-                <div className={`section__watermark section__watermark--on-band ${classes.other_projects__watermark}`} aria-hidden="true">
+                <Reveal
+                    variant="fade"
+                    duration={750}
+                    className={`section__watermark section__watermark--on-band ${classes.other_projects__watermark}`}
+                    aria-hidden="true"
+                >
                     OTHER PROJECTS
-                </div>
+                </Reveal>
 
-                <M3Shape variant="cookie" className={`${classes.other_projects__deco} ${classes.other_projects__deco_left}`} spin />
-                <M3Shape variant="squircle" className={`${classes.other_projects__deco} ${classes.other_projects__deco_right}`} />
+                <M3Shape variant="cookie" className={`${classes.other_projects__deco} ${classes.other_projects__deco_left}`} spin reveal delay={100} />
+                <M3Shape variant="squircle" className={`${classes.other_projects__deco} ${classes.other_projects__deco_right}`} reveal delay={180} />
 
                 <div className={`section__container ${classes.other_projects__container}`}>
-                    <header className="section__header-centered section__header-centered--on-band">
-                        <p className="section__eyebrow">Experiments &amp; Utilities</p>
-                        <h2>Some Other Projects</h2>
-                    </header>
+                    <SlideUp distance="1.8rem">
+                        <header className="section__header-centered section__header-centered--on-band">
+                            <p className="section__eyebrow">Experiments &amp; Utilities</p>
+                            <h2>Some Other Projects</h2>
+                        </header>
+                    </SlideUp>
 
-                    <SlideUp triggerOnce>
-                        <ul className={classes.other_projects__panel}>
-                            {OTHER_PROJECTS.map(item => {
+                    <Reveal variant="scale" scaleFrom={0.97} distance="2.2rem" duration={620} revealed={isPanelRevealed}>
+                        <ul ref={panelRef} className={classes.other_projects__panel}>
+                            {OTHER_PROJECTS.map((item, index) => {
                                 const isExpanded = expandedIds.has(item.id);
                                 const triggerId = `other-project-trigger-${item.id}`;
                                 const panelId = `other-project-panel-${item.id}`;
@@ -122,7 +152,17 @@ export function Projects() {
                                 const linkLabel = isRepo ? 'View Source' : isNpm ? 'View on npm' : 'Visit Project';
 
                                 return (
-                                    <li key={item.id} className={classes.other_projects__row} data-expanded={isExpanded}>
+                                    <Reveal
+                                        key={item.id}
+                                        as="li"
+                                        variant="up"
+                                        distance="1rem"
+                                        duration={460}
+                                        delay={80 + index * 32}
+                                        revealed={isPanelRevealed}
+                                        className={classes.other_projects__row}
+                                        {...{ 'data-expanded': isExpanded }}
+                                    >
                                         <button
                                             type="button"
                                             id={triggerId}
@@ -159,11 +199,11 @@ export function Projects() {
                                                 </div>
                                             </div>
                                         </div>
-                                    </li>
+                                    </Reveal>
                                 );
                             })}
                         </ul>
-                    </SlideUp>
+                    </Reveal>
                 </div>
 
                 <svg className={`band__wave-edge ${classes.other_projects__wave_bottom}`} viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">

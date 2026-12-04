@@ -1,3 +1,4 @@
+import { Reveal, useReveal } from '@animations';
 import { RiTwitterXFill } from 'react-icons/ri';
 import { TbBrandGithub, TbBrandInstagram, TbBrandLinkedin } from 'react-icons/tb';
 import { HyperLink, WithTooltip } from '@components';
@@ -26,13 +27,33 @@ const SOCIAL_LINKS = [
     }
 ];
 
-export function SocialLinks() {
+interface SocialLinksProps {
+    revealed?: boolean;
+    baseDelay?: number;
+}
+
+export function SocialLinks({ revealed, baseDelay = 0 }: SocialLinksProps) {
+    const [ref, observedRevealed] = useReveal<HTMLDivElement>({
+        immediate: revealed !== undefined
+    });
+    const isRevealed = revealed ?? observedRevealed;
+
     return (
-        <div className={classes.socials}>
-            {SOCIAL_LINKS.map(link => (
-                <HyperLink key={link.label} to={link.url} noUnderLine lone style={{ margin: 0 }} label={link.label} target="_blank">
-                    <WithTooltip tooltipText={link.label}>{link.icon}</WithTooltip>
-                </HyperLink>
+        <div ref={revealed === undefined ? ref : undefined} className={classes.socials}>
+            {SOCIAL_LINKS.map((link, index) => (
+                <Reveal
+                    key={link.label}
+                    variant="scale"
+                    scaleFrom={0.85}
+                    distance="1.2rem"
+                    duration={480}
+                    delay={baseDelay + index * 55}
+                    revealed={isRevealed}
+                >
+                    <HyperLink to={link.url} noUnderLine lone style={{ margin: 0 }} label={link.label} target="_blank">
+                        <WithTooltip tooltipText={link.label}>{link.icon}</WithTooltip>
+                    </HyperLink>
+                </Reveal>
             ))}
         </div>
     );
