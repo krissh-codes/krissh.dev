@@ -449,8 +449,10 @@
     }
 
     &__name {
+        font-family: var(--font-headings);
         font-weight: 600;
         font-size: var(--text-size-md);
+        letter-spacing: -0.03em;
         color: var(--on-band-fg);
     }
 
