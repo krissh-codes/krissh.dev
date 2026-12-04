@@ -1,163 +1,180 @@
-@use '../../styles/animations';
 @use '../../styles/mixins';
 
 .hero {
-    min-height: 72vh;
-    height: auto;
-    width: 100%;
+    position: relative;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-    position: relative;
-    padding-top: 12rem;
-    padding-bottom: 8rem;
+    padding: 11rem 0 7rem;
+    overflow: hidden;
 
-    @include mixins.respond(phone) {
-        min-height: auto;
-        padding-top: 10rem;
-        padding-bottom: 6rem;
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+        background-size: 2.8rem 2.8rem;
+        mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 35%, transparent 100%);
+        opacity: 0.65;
     }
 
-    .container {
-        position: relative;
+    &__glow {
+        position: absolute;
+        top: 12%;
+        left: 50%;
+        width: min(76rem, 92vw);
+        height: 42rem;
+        transform: translateX(-50%);
+        background: radial-gradient(circle, var(--primary-translucent-dark) 0%, var(--primary-translucent) 45%, transparent 72%);
+        filter: blur(56px);
+        opacity: 0.55;
+        pointer-events: none;
+    }
+
+    &__shapes {
+        position: absolute;
+        inset: 0;
+        max-width: 126rem;
+        margin: 0 auto;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    &__shape {
+        position: absolute;
+        color: var(--primary-translucent);
+        opacity: 0.9;
+
+        &_1 {
+            width: clamp(7rem, 11vw, 13rem);
+            top: 18%;
+            left: 5%;
+        }
+
+        &_2 {
+            width: clamp(5.5rem, 8vw, 9.5rem);
+            top: 22%;
+            right: 7%;
+            color: var(--primary-translucent-dark);
+            opacity: 0.32;
+        }
+
+        &_3 {
+            width: clamp(6rem, 9vw, 11rem);
+            bottom: 18%;
+            right: 9%;
+        }
+
+        &_4 {
+            width: clamp(4.8rem, 7vw, 8.2rem);
+            bottom: 22%;
+            left: 10%;
+            color: var(--primary-translucent-dark);
+            opacity: 0.28;
+        }
 
         @include mixins.respond(phone) {
-            margin-top: var(--gap-md);
-        }
-    }
+            &_2,
+            &_4 {
+                display: none;
+            }
 
-    .intro {
-        font: var(--text-size-msm) var(--font-mono);
-        animation-name: fadeAppear;
-        animation-duration: var(--animation-duration-long);
-        //animation-delay: 3.8s;
-    }
+            &_1 {
+                top: 14%;
+                left: -2rem;
+                width: 7.5rem;
+            }
 
-    .hero__name {
-        line-height: 1.2em;
-
-        animation-name: fadeAppear;
-        animation-duration: 1.3s;
-        //animation-delay: 3.8s;
-
-        .emphasize {
-            position: relative;
-
-            &::after {
-                content: '';
-                position: absolute;
-                bottom: -0.2rem;
-                left: 0;
-                width: 100%;
-                height: 0.8rem;
-                background-image: url("data:image/svg+xml,%3Csvg width='800' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q 5 0, 10 3 T 20 3 T 30 3 T 40 3 T 50 3 T 60 3 T 70 3 T 80 3 T 90 3 T 100 3 T 110 3 T 120 3 T 130 3 T 140 3 T 150 3' stroke='rgb(234, 88, 12)' fill='transparent' stroke-width='3'/%3E%3C/svg%3E");
-                background-repeat: repeat-x;
-                background-size: auto 100%;
-                animation-name: growHorizontal;
-                animation-duration: 1.3s;
-                animation-delay: 0.5s;
-                animation-timing-function: cubic-bezier(0.9, 0, 0.5, 0.9);
+            &_3 {
+                bottom: 14%;
+                right: -1.5rem;
+                width: 7rem;
             }
         }
     }
 
-    &__info {
-        font-size: var(--text-size-lg);
-        line-height: 1.35em;
-        margin-top: var(--gap-sm);
-        max-width: 58ch;
-        min-height: 2.7em;
-        color: var(--fg-2);
+    &__content {
+        position: relative;
+        z-index: 1;
         display: flex;
+        flex-direction: column;
         align-items: center;
-
-        animation-name: fadeAppear;
-        animation-duration: 1.8s;
-        animation-delay: var(--animation-duration-default);
-
-        @include mixins.respond(phone) {
-            font-size: 1.8rem;
-            min-height: 3.2em;
-        }
+        text-align: center;
     }
 
-    &__punchline {
-        display: inline-block;
-        transition:
-            opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-            transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-        opacity: 1;
-        transform: translateY(0);
+    &__name {
+        font-size: var(--text-size-2xl);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        color: var(--primary-main);
+        margin: 0;
+    }
 
-        &[data-fading='true'] {
-            opacity: 0;
-            transform: translateY(-8px);
-        }
+    &__catchphrase {
+        max-width: 60rem;
+        font-size: calc((var(--text-size-md) + var(--text-size-lg)) / 2);
+        color: var(--fg-2);
+        line-height: 1.45;
+        margin-top: .8rem;
     }
 
     &__cta {
-        margin-top: var(--gap-md);
-        font: var(--text-size-sm) var(--font-mono);
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 1em;
+        justify-content: center;
+        gap: 2.2rem;
+        margin-top: 1.8rem;
+    }
 
-        &__more {
+    &__cta_link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-family: var(--font-mono);
+        font-size: var(--text-size-sm);
+        color: var(--fg-2);
+        transition: color var(--animation-duration-default) ease;
+
+        svg {
+            font-size: 1.3rem;
+            transition: transform var(--animation-duration-default) ease;
+        }
+
+        &:hover {
+            color: var(--primary-main);
+
             svg {
-                width: 1em;
-                opacity: 0;
-                scale: 0;
-                translate: -0.5em 0.8em;
-                rotate: -45deg;
-                transition: all var(--animation-duration-default);
-            }
-
-            &:hover svg {
-                opacity: 1;
-                scale: 1;
-                translate: 0.3em 0.1em;
+                transform: translateX(0.35rem);
             }
         }
     }
 
-    .waterMark {
+    &__links {
         position: absolute;
-        font: 24.8rem var(--font-mono);
-        text-transform: uppercase;
-        opacity: 0.08;
-        z-index: -10;
-        display: inline-block;
-        word-wrap: anywhere;
+        bottom: 2.8rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        width: max-content;
+        max-width: calc(100% - 3.6rem);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 1.2rem;
+        font-family: var(--font-mono);
+        font-size: var(--text-size-xs);
+        color: var(--fg-3);
 
-        @include mixins.respond(tab-port) {
-            font-size: 16rem;
+        &_sep {
+            opacity: 0.4;
         }
 
         @include mixins.respond(phone) {
-            font-size: 10rem;
-        }
-
-        @include mixins.respond(xs) {
-            font-size: 8rem;
-        }
-    }
-
-    .quickContact {
-        position: absolute;
-        left: 0;
-        bottom: 4.8rem;
-        font: var(--text-size-sm) var(--font-mono);
-
-        animation-name: fadeAppear;
-        animation-duration: 2s;
-        animation-delay: 0.4s;
-
-        @include mixins.respond(phone) {
-            bottom: 3rem;
-
-            a {
-                padding: 1rem 0;
-            }
+            bottom: 2rem;
         }
     }
 }

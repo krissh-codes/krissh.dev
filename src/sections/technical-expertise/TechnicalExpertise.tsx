@@ -1,62 +1,64 @@
+import { useState } from 'react';
 import { LiaLaptopCodeSolid } from 'react-icons/lia';
 import { SlideUp } from '@animations';
-import { WithTooltip } from '@components';
-import { BENTO_CARDS } from './data';
+import { M3Shape } from '@components';
+import { SKILL_CATEGORIES, SKILLS_GRID, type SkillCategory } from './data';
 import classes from './skills.module.scss';
 
 export function TechnicalExpertise() {
+    const [activeCategory, setActiveCategory] = useState<SkillCategory>('all');
+
     return (
-        <section id="skills" className="section__plain">
-            <header>
-                <p className="section__eyebrow">
-                    <LiaLaptopCodeSolid /> Skills
-                </p>
-                <h2>Technical Expertise</h2>
-            </header>
+        <section id="skills" className={classes.skills}>
+            <div className={`section__container ${classes.skills__container}`}>
+                <header className="section__header-centered">
+                    <p className="section__eyebrow">
+                        <LiaLaptopCodeSolid aria-hidden="true" />
+                        <span>Skills</span>
+                    </p>
+                    <h2>Technical Expertise</h2>
+                </header>
 
-            <SlideUp damping={0.1} delay={0} triggerOnce={true}>
-                <div className={classes.bento_grid}>
-                    {BENTO_CARDS.map(card => (
-                        <div key={card.id} className={`${classes.bento_card} ${classes[`bento_card__${card.id}`]}`}>
-                            <div className={classes.bento_card__header}>
-                                <div className={classes.bento_card__icon_box}>
-                                    {card.icon}
-                                </div>
-                                <div className={classes.bento_card__title_group}>
-                                    <span className={classes.bento_card__badge}>{card.badge}</span>
-                                    <h3 className={classes.bento_card__title}>{card.title}</h3>
-                                </div>
-                            </div>
-
-                            <div className={classes.bento_card__tech_section}>
-                                <span className={classes.bento_card__section_label}>Technologies & Tools</span>
-                                <div className={classes.bento_card__tech_icons}>
-                                    {card.tech.map(tech => (
-                                        <WithTooltip key={tech.title} tooltipText={tech.title}>
-                                            <div className={classes.tech_icon_tile}>
-                                                {tech.icon}
-                                            </div>
-                                        </WithTooltip>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className={classes.bento_card__pills_section}>
-                                <span className={classes.bento_card__section_label}>Core Capabilities</span>
-                                <div className={classes.bento_card__pills}>
-                                    {card.pills.map(pill => (
-                                        <span key={pill} className={classes.bento_card__pill}>
-                                            {pill}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
+                <div className={classes.skills__filters} role="group" aria-label="Filter skills by category">
+                    {SKILL_CATEGORIES.map(category => (
+                        <button
+                            key={category.id}
+                            type="button"
+                            className={classes.skills__filter_btn}
+                            aria-pressed={activeCategory === category.id}
+                            onClick={() => setActiveCategory(category.id)}
+                        >
+                            {category.label}
+                        </button>
                     ))}
                 </div>
-            </SlideUp>
+
+                <SlideUp triggerOnce>
+                    <div className={classes.skills__stage}>
+                        <div className={`section__watermark ${classes.skills__watermark}`} aria-hidden="true">
+                            SKILLS
+                        </div>
+                        <M3Shape variant="arch" className={`${classes.skills__deco} ${classes.skills__deco_left}`} />
+                        <M3Shape variant="scallop" className={`${classes.skills__deco} ${classes.skills__deco_right}`} spin />
+
+                        <ul className={classes.skills__grid}>
+                            {SKILLS_GRID.map(skill => {
+                                const isDimmed = activeCategory !== 'all' && skill.category !== activeCategory;
+                                return (
+                                    <li key={skill.id} className={classes.skills__grid_item}>
+                                        <div className={classes.skills__tile} data-dimmed={isDimmed}>
+                                            <span className={classes.skills__icon} aria-hidden="true">
+                                                {skill.icon}
+                                            </span>
+                                            <span className={classes.skills__tile_label}>{skill.title}</span>
+                                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </div>
+                </SlideUp>
+            </div>
         </section>
     );
 }
-
-

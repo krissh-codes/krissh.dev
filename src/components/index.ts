@@ -3,6 +3,7 @@ export * from './Emoji';
 export * from './Footer';
 export * from './HyperLink';
 export * from './Inputs';
+export * from './M3Shapes';
 export * from './Nav';
 export * from './SocialLinks';
 export * from './TimeSince';

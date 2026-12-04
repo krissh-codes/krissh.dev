@@ -1,22 +1,29 @@
-@use '../../styles/mixins';
-
 .socials {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 1.4rem;
     font-size: var(--text-size-lg);
 
-    @include mixins.respond(phone-large) {
-        justify-content: center;
-    }
-
     a {
-        &:hover {
-            color: var(--primary-light);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 4rem;
+        height: 4rem;
+        border-radius: var(--radius-sm);
+        color: var(--fg-2);
+        transition:
+            color var(--animation-duration-default) ease,
+            background-color var(--animation-duration-default) ease,
+            transform var(--animation-duration-default) ease;
 
-            -webkit-filter: var(--glow);
-            filter: var(--glow);
+        &:hover,
+        &:focus-visible {
+            color: var(--primary-main);
+            background-color: var(--primary-translucent);
+            transform: translateY(-2px);
         }
     }
 }

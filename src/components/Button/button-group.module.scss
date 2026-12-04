@@ -1,65 +1,43 @@
 .button_group {
-    display: flex;
+    display: inline-flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    flex: 1;
+    padding: 0.35rem;
+    gap: 0.35rem;
+    background-color: var(--bg-3);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
 
     &__item {
-        border: 1px solid var(--translucent-dark);
-        min-width: 9rem;
-        padding: 1.1rem 1rem 1rem 1rem;
-        background-color: var(--translucent-dark);
+        border: 1px solid transparent;
+        min-width: 7.4rem;
+        padding: 0.75rem 1.4rem;
+        background-color: transparent;
+        color: var(--fg-2);
         font-family: var(--font-mono);
-        text-transform: lowercase;
+        font-size: var(--text-size-xs);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
         cursor: pointer;
-        border-radius: var(--radius-xs);
-
+        border-radius: var(--radius-sm);
         transition:
-            border-radius var(--animation-duration-default) cubic-bezier(0.2, 0.8, 0.2, 1),
             background-color var(--animation-duration-default) ease,
-            border-color var(--animation-duration-default) ease,
-            color var(--animation-duration-default) ease;
-
-        &:first-child {
-            border-top-left-radius: var(--radius-md);
-            border-bottom-left-radius: var(--radius-md);
-        }
-
-        &:last-child {
-            border-top-right-radius: var(--radius-md);
-            border-bottom-right-radius: var(--radius-md);
-        }
+            color var(--animation-duration-default) ease,
+            box-shadow var(--animation-duration-default) ease;
 
         &:hover,
         &:focus-visible {
-            background-color: var(--primary-light) !important;
-            color: var(--contrast-bg) !important;
-            border-radius: var(--radius-xs);
-
-            &:first-child {
-                border-top-left-radius: var(--radius-sm);
-                border-bottom-left-radius: var(--radius-sm);
-            }
-
-            &:last-child {
-                border-top-right-radius: var(--radius-sm);
-                border-bottom-right-radius: var(--radius-sm);
-            }
+            color: var(--fg-1);
+            background-color: var(--translucent-dark);
         }
 
         &[aria-pressed='true'] {
-            border-radius: var(--radius-lg);
-            border-color: var(--primary-light);
-            background-color: var(--primary-translucent);
-            color: var(--primary-light);
+            background-color: var(--bg-2);
+            color: var(--primary-main);
+            border-color: var(--border-subtle);
+            box-shadow: var(--shadow-tile);
             font-weight: 600;
-
-            &:first-child,
-            &:last-child {
-                border-radius: var(--radius-lg);
-            }
         }
     }
 }

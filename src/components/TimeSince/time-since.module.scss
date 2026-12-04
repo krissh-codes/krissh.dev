@@ -3,26 +3,28 @@
     display: inline-block;
     text-decoration: underline;
     text-decoration-style: dotted;
+    text-underline-offset: 0.3rem;
+    color: var(--primary-main);
+    font-weight: 500;
     cursor: pointer;
 
     &__text {
-        font: var(--text-size-sm) var(--font-mono);
+        font: 500 var(--text-size-xs) var(--font-mono);
         visibility: hidden;
         background-color: var(--fg-1);
-        color: var(--contrast-bg);
+        color: var(--bg-1);
         text-align: center;
-        padding: 0.4rem 0.8rem;
-        border-radius: var(--radius-sm);
+        padding: 0.45rem 0.85rem;
+        border-radius: var(--radius-xs);
         min-width: 10rem;
         width: max-content;
-
         position: absolute;
-        bottom: 125%;
+        bottom: calc(100% + 0.6rem);
         left: 50%;
         transform: translateX(-50%);
-        z-index: 1;
-
+        z-index: 10;
         opacity: 0;
+        pointer-events: none;
         transition: opacity var(--animation-duration-default);
     }
 
@@ -37,7 +39,8 @@
         border-color: var(--fg-1) transparent transparent transparent;
     }
 
-    &:hover &__text {
+    &:hover &__text,
+    &:focus-within &__text {
         visibility: visible;
         opacity: 1;
     }

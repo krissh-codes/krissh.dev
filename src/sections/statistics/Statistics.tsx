@@ -26,7 +26,6 @@ const buttonItems: ButtonItem[] = [
 const EMPTY_STATS: IGitHubStats = {
     followers: { count: 0 },
     following: { count: 0 },
-
     contributions: {
         repositories: 0,
         past_year: {
@@ -81,52 +80,50 @@ export function Statistics() {
     };
 
     return (
-        <SlideUp fraction={0.5} cascade={true} damping={0.3}>
-            <section id="statistics" className={`section__plain ${classes.statistics}`} ref={ref}>
-                <div className={classes.container}>
-                    <header className={classes.head}>
-                        <div className={classes.head__left}>
-                            <p className="section__eyebrow">
-                                <BiStats /> My GitHub profile
-                            </p>
-                            <h2 className={classes.heading}>Statistics</h2>
-                        </div>
-                        <div className={classes.stats_control}>
-                            <ButtonGroup buttonItems={buttonItems} onSelectedOptionChanged={changeSelectedStatsCalendar} />
-                        </div>
-                    </header>
+        <section id="statistics" className={classes.statistics} ref={ref}>
+            <div className={`section__container ${classes.statistics__container}`}>
+                <header className="section__header-centered">
+                    <p className="section__eyebrow">
+                        <BiStats aria-hidden="true" />
+                        <span>My GitHub Profile</span>
+                    </p>
+                    <h2>Statistics</h2>
 
-                    <div className={classes.statistics__container}>
-                        <div className={classes.visualization}>
+                    <div className={classes.statistics__controls}>
+                        <ButtonGroup buttonItems={buttonItems} onSelectedOptionChanged={changeSelectedStatsCalendar} />
+                    </div>
+                </header>
+
+                <SlideUp triggerOnce>
+                    <div className={classes.statistics__stage}>
+                        <div className={`section__watermark ${classes.statistics__watermark}`} aria-hidden="true">
+                            STATISTICS
+                        </div>
+
+                        <div className={classes.statistics__graph}>
                             <Graph
                                 data={stats.contributions[selectedStatsCalendar][getStatsCalendarCountKey(selectedStatsCalendar)]!.map((value, idx) =>
                                     statsMapper(value, idx, selectedStatsCalendar)
                                 )}
                             />
                         </div>
-                        <div className={classes.data}>
-                            <div className={classes.contributions}>
-                                <StatsCard data={stats.contributions.past_year.total} caption={'contributions this year'} />
-                                <StatsCard data={stats.contributions.past_week.total} caption={'contributions this week'} />
-                            </div>
-                            <div className={classes.stats}>
-                                <StatsCard data={stats.contributions.repositories} caption={'contributed repositories'} />
-                                <StatsCard data={stats.followers.count} caption={'followers'} />
-                                <StatsCard data={stats.following.count} caption={'following'} />
-                            </div>
-                        </div>
                     </div>
 
-                    <div className={classes.cta}>
-                        <Button link="/github" target="blank">
-                            <div className={classes.cta__button}>
-                                <FiGithub />
-                                <label>GitHub Profile</label>
-                            </div>
-                        </Button>
+                    <div className={classes.statistics__cards}>
+                        <StatsCard data={stats.contributions.past_year.total} caption="contributions this year" />
+                        <StatsCard data={stats.contributions.past_week.total} caption="contributions this week" />
+                        <StatsCard data={stats.contributions.repositories} caption="contributed repositories" />
+                        <StatsCard data={stats.followers.count} caption="followers" />
+                        <StatsCard data={stats.following.count} caption="following" />
                     </div>
+                </SlideUp>
+
+                <div className={classes.statistics__cta}>
+                    <Button link="/github" target="blank" tone="outline" specialIcon={<FiGithub />}>
+                        GitHub Profile
+                    </Button>
                 </div>
-            </section>
-        </SlideUp>
+            </div>
+        </section>
     );
 }

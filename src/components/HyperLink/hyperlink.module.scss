@@ -1,12 +1,10 @@
-@use '../../styles/mixins' as *;
-
 .link {
     display: inline-block;
     font-family: inherit;
     font-size: inherit;
     text-decoration: none;
-    color: var(--primary-light);
-    transition: 0.2s all;
+    color: var(--primary-main);
+    transition: color 0.2s ease;
     position: relative;
 
     &:not([data-style-modifier='noUnderLine'])::after {
@@ -14,27 +12,20 @@
         position: absolute;
         left: 0;
         bottom: -0.2rem;
-        height: 1px;
+        height: 1.5px;
         width: 100%;
         transform: scaleX(0);
         transform-origin: left;
-        background-color: var(--primary-dark);
-        transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-
-        @include theme(dark) {
-            background-color: var(--primary-light);
-        }
+        background-color: var(--primary-main);
+        transition: transform 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
     }
 
-    &:hover {
-        color: var(--primary-light) !important;
+    &:hover,
+    &:focus-visible {
+        color: var(--primary-main);
 
         &::after {
             transform: scaleX(1);
         }
-    }
-
-    &:not(:last-child) {
-        margin-right: 3rem;
     }
 }

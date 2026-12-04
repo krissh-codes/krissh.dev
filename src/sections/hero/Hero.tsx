@@ -1,79 +1,57 @@
-import { useEffect, useState } from 'react';
-import { FaArrowRight } from 'react-icons/fa6';
-import { LuMail } from 'react-icons/lu';
-import { Button, Emoji, HyperLink, NavBar } from '@components';
+import { FaArrowRight, FaRegFileLines } from 'react-icons/fa6';
+import { Button, HyperLink, M3Shape, NavBar } from '@components';
 import classes from './hero.module.scss';
 
-const PUNCHLINES = [
-    'I don’t fix systems, I make them unbreakable.',
-    'I don’t wait for scale, I’m already ahead of it.',
-    'Problems don’t reach production if I’ve seen them.',
-    'I don’t optimize, I eliminate the need to.',
-    'I don’t fix things, I make them bulletproof.',
-    'I don’t fight fires, I prevent them.',
-    'I don’t second-guess, I course-correct.',
-    'If my name’s on it, it lands.',
-    'I make clarity the default.',
-    'I don’t consider it done until each pixel is right where it belongs.',
-    'I make quality the baseline, not the upgrade.',
-    'I don’t ship “works”. I ship “correct”.'
-];
-
 export function Hero() {
-    const [punchlineIndex, setPunchlineIndex] = useState(0);
-    const [isFading, setIsFading] = useState(false);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setIsFading(true);
-            setTimeout(() => {
-                setPunchlineIndex(prev => (prev + 1) % PUNCHLINES.length);
-                setIsFading(false);
-            }, 300);
-        }, 3800);
-
-        return () => clearInterval(interval);
-    }, []);
-
     return (
-        <section className={`section__plain ${classes.hero}`}>
+        <section className={classes.hero}>
             <NavBar />
-            <div className={classes.container}>
-                <p className={classes.intro}>
-                    <Emoji character="👋" label="wave emoji" />
-                    Hi, this is
+
+            <div className={classes.hero__backdrop} aria-hidden="true" />
+            <div className={classes.hero__glow} aria-hidden="true" />
+
+            <div className={classes.hero__shapes} aria-hidden="true">
+                <M3Shape variant="scallop" className={`${classes.hero__shape} ${classes.hero__shape_1}`} spin />
+                <M3Shape variant="clover" className={`${classes.hero__shape} ${classes.hero__shape_2}`} />
+                <M3Shape variant="burst" className={`${classes.hero__shape} ${classes.hero__shape_3}`} spin />
+                <M3Shape variant="squircle" className={`${classes.hero__shape} ${classes.hero__shape_4}`} />
+            </div>
+
+            <div className={`section__container ${classes.hero__content}`}>
+                <h1 className={classes.hero__name}>Krishna Moorthy</h1>
+
+                <p className={classes.hero__catchphrase}>
+                    Building scalable, dependable web software, from system architecture to every pixel.
                 </p>
-                <h1 className={classes.hero__name}>
-                    <span className={classes.emphasize}>Krishna</span> Moorthy
-                </h1>
-                <div className={classes.hero__info} aria-live="polite">
-                    <span className={classes.hero__punchline} data-fading={isFading}>
-                        {PUNCHLINES[punchlineIndex]}
-                    </span>
-                </div>
+
                 <div className={classes.hero__cta}>
-                    <Button link="#contact" variant="sm" specialIcon={<LuMail />}>
-                        Get in touch
+                    <Button link="/resume" target="blank" specialIcon={<FaRegFileLines />}>
+                        Résumé
                     </Button>
 
-                    <HyperLink to="#skills" lone noUnderLine>
-                        <span className={classes.hero__cta__more}>
-                            Learn more
-                            <FaArrowRight />
+                    <HyperLink to="#contact" lone noUnderLine>
+                        <span className={classes.hero__cta_link}>
+                            Get in touch
+                            <FaArrowRight aria-hidden="true" />
                         </span>
                     </HyperLink>
                 </div>
             </div>
 
-            <div aria-hidden={true} className={classes.waterMark}>
-                Krissh
-            </div>
-
-            <div className={classes.quickContact}>
-                <HyperLink to="mailto: me@krissh.dev" lone target="_blank">
+            <div className={classes.hero__links}>
+                <HyperLink to="mailto:me@krissh.dev" target="_blank">
                     me@krissh.dev
                 </HyperLink>
-                <HyperLink to="/twitter" lone target="_blank">
+                <span className={classes.hero__links_sep} aria-hidden="true">
+                    /
+                </span>
+                <HyperLink to="/github" target="_blank">
+                    github/@krissh-codes
+                </HyperLink>
+                <span className={classes.hero__links_sep} aria-hidden="true">
+                    /
+                </span>
+                <HyperLink to="/twitter" target="_blank">
                     x/@krissh_tweets
                 </HyperLink>
             </div>

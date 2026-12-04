@@ -5,7 +5,7 @@ export default function CompanyLogo({ companyName, customSize = 150, className }
     const [themeMode, setThemeMode] = useState(BrowserThemeSettings.getCurrentThemeMode());
 
     useEffect(() => {
-        BrowserThemeSettings.onThemeChange(setThemeMode);
+        return BrowserThemeSettings.onThemeChange(setThemeMode);
     }, []);
 
     return (

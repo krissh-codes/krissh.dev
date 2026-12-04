@@ -1,78 +1,73 @@
-@use '../../styles/mixins';
-@use '../../styles/variables';
-
 .input {
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
 
     &__label {
-        position: absolute;
-        top: 0;
-        left: 1.2rem;
+        font-family: var(--font-mono);
+        font-size: var(--text-size-xs);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--fg-2);
         display: inline-flex;
-        text-transform: capitalize;
-        height: 4.5rem;
         align-items: center;
-        transition: all 0.2s;
+        gap: 0.3rem;
+        cursor: pointer;
     }
 
-    &__textarea {
-        min-height: 8em;
-        max-height: 16em;
-    }
-
-    &__field:focus + &__label,
-    &__textarea:focus + &__label,
-    &__field:not(:placeholder-shown) + &__label,
-    &__textarea:not(:placeholder-shown) + &__label {
-        top: -3.5rem;
-        left: 0;
-        font-size: var(--text-size-sm);
+    &__required {
+        color: var(--primary-main);
     }
 
     &__field,
     &__textarea {
         display: block;
         width: 100%;
-        max-width: 100%;
-        height: 4.8rem;
+        font-family: var(--font-body);
+        font-size: var(--text-size-md);
+        color: var(--fg-1);
+        background-color: var(--bg-2);
+        border: 1px solid var(--border-subtle);
+        border-bottom: 2px solid var(--border-strong);
+        border-radius: var(--radius-xs);
         padding: 1.2rem 1.4rem;
-        font: var(--text-size-msm) var(--font-mono);
-        color: inherit;
-        background: var(--bg-2);
-        -webkit-backdrop-filter: blur(8px) saturate(120%);
-        backdrop-filter: blur(8px) saturate(120%);
-        border: 1px solid var(--translucent-darker);
-        border-radius: var(--radius-md);
-        box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.05);
         transition:
-            border-radius var(--animation-duration-default) cubic-bezier(0.2, 0.8, 0.2, 1),
             border-color var(--animation-duration-default) ease,
             box-shadow var(--animation-duration-default) ease,
             background-color var(--animation-duration-default) ease;
 
         &::placeholder {
-            color: transparent;
-        }
-
-        &:not(:placeholder-shown):not(:focus):invalid {
-            background-color: rgba(variables.$red, 0.15);
-            border-color: var(--red);
-            box-shadow: 0 0 0.5rem rgba(variables.$red, 0.3) !important;
+            color: var(--fg-3);
+            opacity: 0.7;
         }
 
         &:hover {
-            border-color: var(--primary-light);
-            border-radius: var(--radius-sm);
-            box-shadow: 0 0 0.6rem var(--primary-translucent);
+            border-bottom-color: var(--primary-main);
         }
 
-        &:active,
         &:focus {
             outline: none;
-            border: 2px solid var(--primary-light);
-            border-radius: var(--radius-sm);
-            box-shadow: 0 0 0 1px var(--primary-light), 0 0 1.2rem var(--primary-translucent-dark);
-            background-color: var(--primary-translucent);
+            border-color: var(--border-subtle);
+            border-bottom-color: var(--primary-main);
+            box-shadow: 0 2px 0 0 var(--primary-main);
+            background-color: var(--bg-2);
         }
+
+        &:user-invalid {
+            border-bottom-color: var(--red);
+            box-shadow: 0 2px 0 0 var(--red);
+        }
+    }
+
+    &__field {
+        min-height: 4.6rem;
+    }
+
+    &__textarea {
+        min-height: 14rem;
+        max-height: 28rem;
+        resize: vertical;
+        line-height: 1.55;
     }
 }

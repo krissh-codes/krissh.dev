@@ -1,18 +1,13 @@
 import { RiTwitterXFill } from 'react-icons/ri';
-import { TbBrandBluesky, TbBrandInstagram, TbBrandLinkedin, TbBrandReddit } from 'react-icons/tb';
+import { TbBrandGithub, TbBrandInstagram, TbBrandLinkedin } from 'react-icons/tb';
 import { HyperLink, WithTooltip } from '@components';
 import classes from './social-links.module.scss';
 
 const SOCIAL_LINKS = [
     {
-        label: 'Bluesky',
-        url: '/bluesky',
-        icon: <TbBrandBluesky />
-    },
-    {
-        label: 'Twitter',
-        url: '/x',
-        icon: <RiTwitterXFill />
+        label: 'GitHub',
+        url: '/github',
+        icon: <TbBrandGithub />
     },
     {
         label: 'LinkedIn',
@@ -20,9 +15,9 @@ const SOCIAL_LINKS = [
         icon: <TbBrandLinkedin />
     },
     {
-        label: 'Reddit',
-        url: '/reddit',
-        icon: <TbBrandReddit />
+        label: 'Twitter',
+        url: '/x',
+        icon: <RiTwitterXFill />
     },
     {
         label: 'Instagram',
