@@ -81,6 +81,9 @@ export function Statistics() {
 
     return (
         <section id="statistics" className={classes.statistics} ref={ref}>
+            <M3Shape variant="oval" className={`${classes.statistics__deco} ${classes.statistics__deco_left}`} />
+            <M3Shape variant="scallop" className={`${classes.statistics__deco} ${classes.statistics__deco_right}`} spin />
+
             <div className={`section__container ${classes.statistics__container}`}>
                 <header className="section__header-centered">
                     <p className="section__eyebrow">
@@ -99,9 +102,6 @@ export function Statistics() {
                         <div className={`section__watermark ${classes.statistics__watermark}`} aria-hidden="true">
                             STATISTICS
                         </div>
-
-                        <M3Shape variant="oval" className={`${classes.statistics__deco} ${classes.statistics__deco_left}`} />
-                        <M3Shape variant="scallop" className={`${classes.statistics__deco} ${classes.statistics__deco_right}`} spin />
 
                         <div className={classes.statistics__graph}>
                             <Graph

@@ -17,14 +17,14 @@
         z-index: 0;
 
         &_left {
-            width: clamp(7.5rem, 10vw, 12rem);
-            bottom: -1.5rem;
+            width: clamp(7rem, 9vw, 10.5rem);
+            bottom: 2rem;
             left: 5%;
         }
 
         &_right {
-            width: clamp(8rem, 11vw, 13rem);
-            top: -1.5rem;
+            width: clamp(7.5rem, 9.5vw, 11rem);
+            top: 2rem;
             right: 5%;
         }
 
