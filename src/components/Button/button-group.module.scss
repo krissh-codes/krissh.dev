@@ -1,10 +1,12 @@
 .button_group {
+    --group-pad: 0.35rem;
+
     display: inline-flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    padding: 0.35rem;
-    gap: 0.35rem;
+    padding: var(--group-pad);
+    gap: var(--group-pad);
     background-color: var(--bg-3);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
@@ -20,7 +22,7 @@
         text-transform: uppercase;
         letter-spacing: 0.06em;
         cursor: pointer;
-        border-radius: var(--radius-sm);
+        border-radius: calc(var(--radius-md) - var(--group-pad) - 1px);
         transition:
             background-color var(--animation-duration-default) ease,
             color var(--animation-duration-default) ease,
