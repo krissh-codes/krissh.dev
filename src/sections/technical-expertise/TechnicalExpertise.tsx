@@ -50,7 +50,7 @@ export function TechnicalExpertise() {
                         reveal
                         revealed={isStageRevealed}
                         delay={200}
-                        easterEgg="27 skill tiles up there, and I still double-check CSS grid syntax on MDN."
+                        easterEgg={`${SKILLS_GRID.length} skill tiles up there, and I still double-check CSS grid syntax on MDN.`}
                     />
 
                     <ul className={classes.skills__grid}>
