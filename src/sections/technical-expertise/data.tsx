@@ -1,113 +1,45 @@
+import type { ReactNode } from 'react';
 import { DiRedis } from 'react-icons/di';
 import { FaNodeJs } from 'react-icons/fa';
-import { FiCode, FiDatabase, FiLayout, FiServer } from 'react-icons/fi';
 import { LiaReact } from 'react-icons/lia';
 import { RiJavaLine, RiJavascriptLine } from 'react-icons/ri';
-import { SiApachekafka, SiCsswizardry, SiDocker, SiExpress, SiNestjs, SiPostgresql, SiRabbitmq, SiSpringboot } from 'react-icons/si';
+import { SiApachekafka, SiDocker, SiExpress, SiNestjs, SiPostgresql, SiRabbitmq, SiSpringboot } from 'react-icons/si';
 import { TbBrandFigma, TbBrandGit, TbBrandHtml5, TbBrandMongodb, TbBrandSass, TbBrandTypescript } from 'react-icons/tb';
 
-export interface TechItem {
-    title: string;
-    icon: React.ReactNode;
-}
+export type SkillCategory = 'all' | 'languages' | 'frontend' | 'backend' | 'data';
 
-export interface BentoCardData {
+export interface SkillItem {
     id: string;
     title: string;
-    badge: string;
-    icon: React.ReactNode;
-    tech: TechItem[];
-    pills: string[];
+    category: Exclude<SkillCategory, 'all'>;
+    icon: ReactNode;
 }
 
-export const BENTO_CARDS: BentoCardData[] = [
-    {
-        id: 'languages',
-        title: 'Languages & Core Runtimes',
-        badge: 'Core Foundation',
-        icon: <FiCode />,
-        tech: [
-            { title: 'Java', icon: <RiJavaLine /> },
-            { title: 'TypeScript', icon: <TbBrandTypescript /> },
-            { title: 'JavaScript', icon: <RiJavascriptLine style={{ fontSize: '1.1em' }} /> },
-            { title: 'Node.js', icon: <FaNodeJs /> },
-            { title: 'HTML5', icon: <TbBrandHtml5 /> },
-            { title: 'CSS3', icon: <SiCsswizardry style={{ transform: 'scale(.75)' }} /> },
-            { title: 'Sass', icon: <TbBrandSass /> }
-        ],
-        pills: [
-            'Node.js Event Loop & Runtimes',
-            'SOLID Principles & Design Patterns',
-            'Object-Oriented Programming',
-            'Functional Programming',
-            'Type Safety',
-            'Performance Optimization'
-        ]
-    },
-    {
-        id: 'frontend',
-        title: 'Frontend & Web UI',
-        badge: 'Client Architecture',
-        icon: <FiLayout />,
-        tech: [
-            { title: 'React', icon: <LiaReact /> },
-            { title: 'Figma', icon: <TbBrandFigma /> },
-            { title: 'HTML5', icon: <TbBrandHtml5 /> },
-            { title: 'CSS3', icon: <SiCsswizardry style={{ transform: 'scale(.75)' }} /> },
-            { title: 'Sass', icon: <TbBrandSass /> }
-        ],
-        pills: [
-            'Component Architecture',
-            'UI/UX Prototyping',
-            'State Management',
-            'Single-Page Applications',
-            'Responsive UI/UX'
-        ]
-    },
-    {
-        id: 'backend',
-        title: 'Backend Services & Systems',
-        badge: 'Server Architecture & DevOps',
-        icon: <FiServer />,
-        tech: [
-            { title: 'Spring Boot', icon: <SiSpringboot style={{ transform: 'scale(.9)' }} /> },
-            { title: 'Nest.js', icon: <SiNestjs style={{ transform: 'scale(.85)' }} /> },
-            { title: 'Express', icon: <SiExpress /> },
-            { title: 'Apache Kafka', icon: <SiApachekafka /> },
-            { title: 'RabbitMQ', icon: <SiRabbitmq /> },
-            { title: 'Docker', icon: <SiDocker /> }
-        ],
-        pills: [
-            'Distributed Systems',
-            'Microservices Architecture',
-            'Containerization & Docker',
-            'Event-Driven Architecture',
-            'RESTful API Design',
-            'Message Queuing & Streaming'
-        ]
-    },
-    {
-        id: 'database',
-        title: 'Databases & Storage',
-        badge: 'Data Layer & Workflow',
-        icon: <FiDatabase />,
-        tech: [
-            { title: 'PostgreSQL', icon: <SiPostgresql /> },
-            { title: 'MongoDB', icon: <TbBrandMongodb /> },
-            { title: 'Redis', icon: <DiRedis style={{ transform: 'scale(1.3)' }} /> },
-            { title: 'Git', icon: <TbBrandGit /> }
-        ],
-        pills: [
-            'Database Management',
-            'Schema Normalization',
-            'Query Optimization',
-            'In-Memory Caching',
-            'Version Control (Git)',
-            'ACID Transactions'
-        ]
-    }
+export const SKILL_CATEGORIES: { id: SkillCategory; label: string }[] = [
+    { id: 'all', label: 'All' },
+    { id: 'languages', label: 'Languages' },
+    { id: 'frontend', label: 'Frontend' },
+    { id: 'backend', label: 'Backend' },
+    { id: 'data', label: 'Data & Tooling' }
 ];
 
-
-
-
+export const SKILLS_GRID: SkillItem[] = [
+    { id: 'java', title: 'Java', category: 'languages', icon: <RiJavaLine /> },
+    { id: 'typescript', title: 'TypeScript', category: 'languages', icon: <TbBrandTypescript /> },
+    { id: 'javascript', title: 'JavaScript', category: 'languages', icon: <RiJavascriptLine /> },
+    { id: 'nodejs', title: 'Node.js', category: 'languages', icon: <FaNodeJs /> },
+    { id: 'react', title: 'React', category: 'frontend', icon: <LiaReact /> },
+    { id: 'html5', title: 'HTML5', category: 'frontend', icon: <TbBrandHtml5 /> },
+    { id: 'sass', title: 'Sass / CSS3', category: 'frontend', icon: <TbBrandSass /> },
+    { id: 'figma', title: 'Figma', category: 'frontend', icon: <TbBrandFigma /> },
+    { id: 'springboot', title: 'Spring Boot', category: 'backend', icon: <SiSpringboot /> },
+    { id: 'nestjs', title: 'NestJS', category: 'backend', icon: <SiNestjs /> },
+    { id: 'express', title: 'Express', category: 'backend', icon: <SiExpress /> },
+    { id: 'kafka', title: 'Apache Kafka', category: 'backend', icon: <SiApachekafka /> },
+    { id: 'rabbitmq', title: 'RabbitMQ', category: 'backend', icon: <SiRabbitmq /> },
+    { id: 'docker', title: 'Docker', category: 'backend', icon: <SiDocker /> },
+    { id: 'postgresql', title: 'PostgreSQL', category: 'data', icon: <SiPostgresql /> },
+    { id: 'mongodb', title: 'MongoDB', category: 'data', icon: <TbBrandMongodb /> },
+    { id: 'redis', title: 'Redis', category: 'data', icon: <DiRedis style={{ transform: 'scale(1.25)' }} /> },
+    { id: 'git', title: 'Git', category: 'data', icon: <TbBrandGit /> }
+];

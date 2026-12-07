@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { BiStats } from 'react-icons/bi';
 import { FiGithub } from 'react-icons/fi';
-import { SlideUp } from '@animations';
+import { Reveal, SlideUp, useReveal } from '@animations';
 import type { IGitHubStats } from '@common-types/IGitHubStats';
-import { Button, ButtonGroup, type ButtonItem } from '@components';
+import { Button, ButtonGroup, type ButtonItem, M3Shape } from '@components';
 import { useVisibilityObserver } from '@hooks';
 import { Graph, StatsCard } from './components';
 import classes from './statistics.module.scss';
@@ -26,7 +26,6 @@ const buttonItems: ButtonItem[] = [
 const EMPTY_STATS: IGitHubStats = {
     followers: { count: 0 },
     following: { count: 0 },
-
     contributions: {
         repositories: 0,
         past_year: {
@@ -45,6 +44,7 @@ export function Statistics() {
     const [hasHydratedStats, setHasHydratedStats] = useState(false);
     const [selectedStatsCalendar, setSelectedStatsCalendar] = useState<TStatsCalendar>(StatsCalendar[0]);
     const [ref, isVisible] = useVisibilityObserver();
+    const [cardsRef, isCardsRevealed] = useReveal<HTMLDivElement>({ threshold: 0.08 });
 
     const statsMapper = (value: number, idx: number, cal: TStatsCalendar) => ({
         contributions: value,
@@ -80,53 +80,69 @@ export function Statistics() {
         setSelectedStatsCalendar(selectedButtonItem.id as TStatsCalendar);
     };
 
+    const statCards = [
+        { data: stats.contributions.past_year.total, caption: 'contributions this year' },
+        { data: stats.contributions.past_week.total, caption: 'contributions this week' },
+        { data: stats.contributions.repositories, caption: 'contributed repositories' },
+        { data: stats.followers.count, caption: 'followers' },
+        { data: stats.following.count, caption: 'following' }
+    ];
+
     return (
-        <SlideUp fraction={0.5} cascade={true} damping={0.3}>
-            <section id="statistics" className={`section__plain ${classes.statistics}`} ref={ref}>
-                <div className={classes.container}>
-                    <header className={classes.head}>
-                        <div className={classes.head__left}>
-                            <p className="section__eyebrow">
-                                <BiStats /> My GitHub profile
-                            </p>
-                            <h2 className={classes.heading}>Statistics</h2>
-                        </div>
-                        <div className={classes.stats_control}>
+        <section id="statistics" className={classes.statistics} ref={ref}>
+            <M3Shape variant="oval" className={`${classes.statistics__deco} ${classes.statistics__deco_left}`} reveal delay={100} />
+            <M3Shape
+                variant="scallop"
+                className={`${classes.statistics__deco} ${classes.statistics__deco_right}`}
+                spin
+                reveal
+                delay={180}
+                easterEgg="Contribution squares go brrr (in purple, obviously)."
+            />
+
+            <div className={`section__container ${classes.statistics__container}`}>
+                <SlideUp distance="2rem">
+                    <header className="section__header-centered">
+                        <p className="section__eyebrow">
+                            <BiStats aria-hidden="true" />
+                            <span>My GitHub Profile</span>
+                        </p>
+                        <h2>Statistics</h2>
+
+                        <div className={classes.statistics__controls}>
                             <ButtonGroup buttonItems={buttonItems} onSelectedOptionChanged={changeSelectedStatsCalendar} />
                         </div>
                     </header>
+                </SlideUp>
 
-                    <div className={classes.statistics__container}>
-                        <div className={classes.visualization}>
-                            <Graph
-                                data={stats.contributions[selectedStatsCalendar][getStatsCalendarCountKey(selectedStatsCalendar)]!.map((value, idx) =>
-                                    statsMapper(value, idx, selectedStatsCalendar)
-                                )}
-                            />
-                        </div>
-                        <div className={classes.data}>
-                            <div className={classes.contributions}>
-                                <StatsCard data={stats.contributions.past_year.total} caption={'contributions this year'} />
-                                <StatsCard data={stats.contributions.past_week.total} caption={'contributions this week'} />
-                            </div>
-                            <div className={classes.stats}>
-                                <StatsCard data={stats.contributions.repositories} caption={'contributed repositories'} />
-                                <StatsCard data={stats.followers.count} caption={'followers'} />
-                                <StatsCard data={stats.following.count} caption={'following'} />
-                            </div>
-                        </div>
-                    </div>
+                <div className={classes.statistics__stage}>
+                    <Reveal variant="fade" duration={700} className={`section__watermark ${classes.statistics__watermark}`} aria-hidden="true">
+                        STATISTICS
+                    </Reveal>
 
-                    <div className={classes.cta}>
-                        <Button link="/github" target="blank">
-                            <div className={classes.cta__button}>
-                                <FiGithub />
-                                <label>GitHub Profile</label>
-                            </div>
-                        </Button>
-                    </div>
+                    <SlideUp distance="2rem" delay={100} className={classes.statistics__graph}>
+                        <Graph
+                            data={stats.contributions[selectedStatsCalendar][getStatsCalendarCountKey(selectedStatsCalendar)]!.map((value, idx) =>
+                                statsMapper(value, idx, selectedStatsCalendar)
+                            )}
+                        />
+                    </SlideUp>
                 </div>
-            </section>
-        </SlideUp>
+
+                <div ref={cardsRef} className={classes.statistics__cards}>
+                    {statCards.map((card, index) => (
+                        <Reveal key={card.caption} variant="scale" scaleFrom={0.9} distance="1.6rem" duration={520} delay={index * 60} revealed={isCardsRevealed}>
+                            <StatsCard data={card.data} caption={card.caption} />
+                        </Reveal>
+                    ))}
+                </div>
+
+                <SlideUp distance="1.6rem" delay={140} className={classes.statistics__cta}>
+                    <Button link="/github" target="blank" tone="outline" specialIcon={<FiGithub />}>
+                        GitHub Profile
+                    </Button>
+                </SlideUp>
+            </div>
+        </section>
     );
 }

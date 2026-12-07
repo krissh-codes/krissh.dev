@@ -1,62 +1,85 @@
+import { useState } from 'react';
 import { LiaLaptopCodeSolid } from 'react-icons/lia';
-import { SlideUp } from '@animations';
-import { WithTooltip } from '@components';
-import { BENTO_CARDS } from './data';
+import { Reveal, SlideUp, useReveal } from '@animations';
+import { M3Shape } from '@components';
+import { SKILL_CATEGORIES, type SkillCategory, SKILLS_GRID } from './data';
 import classes from './skills.module.scss';
 
 export function TechnicalExpertise() {
+    const [activeCategory, setActiveCategory] = useState<SkillCategory>('all');
+    const [stageRef, isStageRevealed] = useReveal<HTMLDivElement>({ threshold: 0.08 });
+
     return (
-        <section id="skills" className="section__plain">
-            <header>
-                <p className="section__eyebrow">
-                    <LiaLaptopCodeSolid /> Skills
-                </p>
-                <h2>Technical Expertise</h2>
-            </header>
+        <section id="skills" className={classes.skills}>
+            <div className={`section__container ${classes.skills__container}`}>
+                <SlideUp distance="2rem">
+                    <header className="section__header-centered">
+                        <p className="section__eyebrow">
+                            <LiaLaptopCodeSolid aria-hidden="true" />
+                            <span>Skills</span>
+                        </p>
+                        <h2>Technical Expertise</h2>
+                    </header>
+                </SlideUp>
 
-            <SlideUp damping={0.1} delay={0} triggerOnce={true}>
-                <div className={classes.bento_grid}>
-                    {BENTO_CARDS.map(card => (
-                        <div key={card.id} className={`${classes.bento_card} ${classes[`bento_card__${card.id}`]}`}>
-                            <div className={classes.bento_card__header}>
-                                <div className={classes.bento_card__icon_box}>
-                                    {card.icon}
-                                </div>
-                                <div className={classes.bento_card__title_group}>
-                                    <span className={classes.bento_card__badge}>{card.badge}</span>
-                                    <h3 className={classes.bento_card__title}>{card.title}</h3>
-                                </div>
-                            </div>
+                <SlideUp distance="1.6rem" delay={80}>
+                    <div className={classes.skills__filters} role="group" aria-label="Filter skills by category">
+                        {SKILL_CATEGORIES.map(category => (
+                            <button
+                                key={category.id}
+                                type="button"
+                                className={classes.skills__filter_btn}
+                                aria-pressed={activeCategory === category.id}
+                                onClick={() => setActiveCategory(category.id)}
+                            >
+                                {category.label}
+                            </button>
+                        ))}
+                    </div>
+                </SlideUp>
 
-                            <div className={classes.bento_card__tech_section}>
-                                <span className={classes.bento_card__section_label}>Technologies & Tools</span>
-                                <div className={classes.bento_card__tech_icons}>
-                                    {card.tech.map(tech => (
-                                        <WithTooltip key={tech.title} tooltipText={tech.title}>
-                                            <div className={classes.tech_icon_tile}>
-                                                {tech.icon}
-                                            </div>
-                                        </WithTooltip>
-                                    ))}
-                                </div>
-                            </div>
+                <div ref={stageRef} className={classes.skills__stage}>
+                    <Reveal variant="fade" duration={700} revealed={isStageRevealed} className={`section__watermark ${classes.skills__watermark}`} aria-hidden="true">
+                        SKILLS
+                    </Reveal>
+                    <M3Shape variant="arch" className={`${classes.skills__deco} ${classes.skills__deco_left}`} reveal revealed={isStageRevealed} delay={120} />
+                    <M3Shape
+                        variant="scallop"
+                        className={`${classes.skills__deco} ${classes.skills__deco_right}`}
+                        spin
+                        reveal
+                        revealed={isStageRevealed}
+                        delay={200}
+                        easterEgg={`${SKILLS_GRID.length} skill tiles up there, and I still double-check CSS grid syntax on MDN.`}
+                    />
 
-                            <div className={classes.bento_card__pills_section}>
-                                <span className={classes.bento_card__section_label}>Core Capabilities</span>
-                                <div className={classes.bento_card__pills}>
-                                    {card.pills.map(pill => (
-                                        <span key={pill} className={classes.bento_card__pill}>
-                                            {pill}
+                    <ul className={classes.skills__grid}>
+                        {SKILLS_GRID.map((skill, index) => {
+                            const isDimmed = activeCategory !== 'all' && skill.category !== activeCategory;
+                            return (
+                                <Reveal
+                                    key={skill.id}
+                                    as="li"
+                                    variant="scale"
+                                    scaleFrom={0.86}
+                                    distance="1.4rem"
+                                    duration={480}
+                                    delay={index * 28}
+                                    revealed={isStageRevealed}
+                                    className={classes.skills__grid_item}
+                                >
+                                    <div className={classes.skills__tile} data-dimmed={isDimmed}>
+                                        <span className={classes.skills__icon} aria-hidden="true">
+                                            {skill.icon}
                                         </span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
+                                        <span className={classes.skills__tile_label}>{skill.title}</span>
+                                    </div>
+                                </Reveal>
+                            );
+                        })}
+                    </ul>
                 </div>
-            </SlideUp>
+            </div>
         </section>
     );
 }
-
-

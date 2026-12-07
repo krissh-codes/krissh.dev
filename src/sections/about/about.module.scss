@@ -1,99 +1,129 @@
 @use '../../styles/mixins';
-@use '../../styles/variables';
 
 .about {
-    position: relative;
+    &__watermark {
+        top: 6rem;
+        font-size: clamp(8rem, 16vw, 19rem);
+    }
 
-    &__content {
-        display: grid;
-        grid-template-columns: minmax(30%, 1fr) minmax(min-content, 65%);
-        align-items: center;
-        grid-gap: 3.2rem;
-        margin-bottom: 6rem;
-        justify-content: space-between;
+    &__deco {
+        position: absolute;
+        color: var(--on-band-surface);
+        z-index: 0;
+
+        &_left {
+            width: clamp(9rem, 12vw, 16rem);
+            bottom: 8%;
+            left: 4%;
+        }
+
+        &_right {
+            width: clamp(8rem, 10vw, 13rem);
+            top: 16%;
+            right: 5%;
+        }
 
         @include mixins.respond(phone) {
-            grid-template-columns: 1fr;
-        }
-
-        div:not(:last-child) > .description {
-            margin-bottom: 1.4em;
-        }
-
-        .description {
-            font-size: var(--text-size-md);
-            line-height: 1.55em;
-            color: var(--fg-2);
-
-            &__lead {
-                font-size: 1.85rem;
-                line-height: 1.5em;
-                color: var(--fg-1);
-
-                @include mixins.respond(phone) {
-                    font-size: 1.7rem;
-                }
-            }
-        }
-
-        .profile {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-
-            img {
-                border-radius: var(--radius-xl);
-                background-color: var(--translucent-dark);
-                transition:
-                    border-radius 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-                    background-color 0.35s ease,
-                    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-            }
-
-            &:hover img {
-                background-color: var(--translucent-darker);
-                border-radius: var(--radius-lg);
-            }
-
-            &__wand {
-                position: absolute;
-                bottom: var(--gap-md);
-                right: var(--gap-md);
-                width: var(--gap-lg);
-                height: var(--gap-lg);
-                backdrop-filter: blur(6px);
-                border-radius: var(--radius-md);
-                scale: 0;
-                display: grid;
-                place-content: center;
-                background-color: var(--primary-translucent);
-                color: var(--primary-dark);
-                transition:
-                    scale var(--animation-duration-default) cubic-bezier(0.2, 0.8, 0.2, 1),
-                    border-radius var(--animation-duration-default) cubic-bezier(0.2, 0.8, 0.2, 1),
-                    background-color var(--animation-duration-default) ease,
-                    box-shadow var(--animation-duration-default) ease;
-            }
-        }
-
-        .profile:hover {
-            .profile__wand {
-                scale: 1;
-
-                &:hover {
-                    background-color: var(--primary-light);
-                    border-radius: var(--radius-sm);
-                    box-shadow: var(--glow);
-                    color: var(--color-white);
-                }
-            }
+            display: none;
         }
     }
 
-    .socialLinks {
-        @include mixins.respond(phone) {
-            text-align: center;
+    &__container {
+        position: relative;
+        z-index: 1;
+        padding-top: 6.5rem;
+        pointer-events: none;
+
+        > * {
+            pointer-events: auto;
         }
+    }
+
+    &__card {
+        position: relative;
+        max-width: 88rem;
+        margin: 0 auto;
+        padding: 9rem 5.4rem 4.4rem;
+        border-radius: 3.4rem;
+        background-color: var(--bg-2);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
+        text-align: center;
+
+        @include mixins.respond(phone) {
+            padding: 7.5rem 2.2rem 3.2rem;
+            border-radius: 2.6rem;
+        }
+    }
+
+    &__avatar {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 13.6rem;
+        height: 13.6rem;
+        border-radius: 50%;
+        padding: 0.55rem;
+        background-color: var(--bg-2);
+        box-shadow: var(--shadow-card);
+
+        @include mixins.respond(phone) {
+            width: 11.2rem;
+            height: 11.2rem;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 50%;
+            background-color: var(--primary-translucent);
+            display: block;
+        }
+    }
+
+    &__header {
+        margin-bottom: 2.2rem;
+    }
+
+    &__eyebrow {
+        font-family: var(--font-mono);
+        font-size: var(--text-size-xs);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--primary-main);
+        margin-bottom: 0.6rem;
+    }
+
+    &__heading {
+        margin: 0;
+        font-size: var(--text-size-xl);
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 1.4rem;
+        max-width: 72rem;
+        margin: 0 auto;
+
+        p {
+            font-size: var(--text-size-md);
+            line-height: 1.72;
+            color: var(--fg-2);
+        }
+    }
+
+    &__lead {
+        color: var(--fg-1) !important;
+        font-weight: 500;
+    }
+
+    &__socials {
+        margin-top: 2.8rem;
+        padding-top: 2.2rem;
+        border-top: 1px solid var(--border-subtle);
     }
 }

@@ -1,83 +1,186 @@
 @use '../../styles/mixins';
 
 .experience {
-    @include mixins.respond(tab-port) {
-        header {
-            text-align: center;
-        }
+    position: relative;
+    padding: var(--gap-xl) 0 var(--gap-xxl);
+    overflow: hidden;
+
+    &__watermark {
+        top: 5rem;
+        font-size: clamp(6.4rem, 12.5vw, 14.5rem);
     }
 
     &__container {
-        display: flex;
-        gap: 4rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    &__card {
+        position: relative;
+        overflow: hidden;
+        max-width: 100rem;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 24rem minmax(0, 1fr);
+        gap: 4.8rem;
+        padding: 4.8rem 5rem;
+        border-radius: 3.2rem;
+        background-color: var(--bg-2);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
 
         @include mixins.respond(tab-port) {
-            flex-direction: column;
-            gap: 2rem;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            padding: 3.2rem;
+            border-radius: 2.6rem;
+        }
+
+        @include mixins.respond(phone) {
+            padding: 2.4rem 2rem;
+            border-radius: 2.2rem;
         }
     }
 
-    &__left {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--gap-md);
+    &__card_deco {
+        position: absolute;
+        bottom: -3.2rem;
+        right: -2.8rem;
+        width: 13rem;
+        color: var(--primary-translucent);
+        z-index: 0;
     }
 
-    &__caption {
+    &__sidebar {
         display: flex;
-        gap: var(--gap-xs);
         flex-direction: column;
+        gap: 2rem;
+        padding-right: 3rem;
+        border-right: 1px solid var(--border-subtle);
 
-        &__details {
-            display: flex;
-            gap: 0.6rem;
+        @include mixins.respond(tab-port) {
             align-items: center;
-            font: var(--text-size-sm) var(--font-mono);
-            color: var(--fg-3);
-
-            &_icon {
-                font-size: var(--text-size-md);
-            }
+            text-align: center;
+            padding-right: 0;
+            padding-bottom: 2.2rem;
+            border-right: none;
+            border-bottom: 1px solid var(--border-subtle);
         }
+    }
+
+    &__logo_wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.8rem 2.2rem;
+        border-radius: var(--radius-md);
+        background-color: var(--bg-3);
+        border: 1px solid var(--border-subtle);
+        max-width: 20rem;
+    }
+
+    &__logo {
+        width: 14rem;
+        height: auto;
+        display: block;
+    }
+
+    &__meta {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
 
         @include mixins.respond(tab-port) {
             flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 2rem;
+        }
+    }
+
+    &__meta_row {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.85rem;
+        font-family: var(--font-mono);
+        font-size: var(--text-size-xs);
+        color: var(--fg-2);
+    }
+
+    &__meta_icon {
+        color: var(--primary-main);
+        font-size: 1.6rem;
+        flex-shrink: 0;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 2.8rem;
+        position: relative;
+        z-index: 1;
+        pointer-events: none;
+
+        > * {
+            pointer-events: auto;
+        }
+    }
+
+    &__role_header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+
+        @include mixins.respond(tab-port) {
             align-items: center;
+            text-align: center;
         }
     }
 
     &__title {
-        margin-bottom: 0;
-
-        @include mixins.respond(tab-port) {
-            text-align: center;
-            margin-bottom: 1rem;
-        }
+        margin: 0;
+        font-size: var(--text-size-lg);
+        font-weight: 700;
+        color: var(--fg-1);
     }
 
     &__company {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: var(--gap-xs);
+        gap: 0.75rem;
+        font-family: var(--font-mono);
+        font-size: var(--text-size-sm);
+        color: var(--primary-main);
+
+        svg {
+            flex-shrink: 0;
+        }
 
         @include mixins.respond(tab-port) {
-            display: flex;
             justify-content: center;
         }
     }
 
     &__points {
-        margin-top: 2rem;
-
-        & > div:not(:last-child) {
-            margin-bottom: 0.8rem;
-        }
+        display: flex;
+        flex-direction: column;
+        gap: 1.6rem;
     }
 
     &__point {
-        &_bullet {
-            @include mixins.bullet_point;
-        }
+        display: flex;
+        align-items: flex-start;
+        gap: 1.1rem;
+        margin-bottom: 0 !important;
+        font-size: var(--text-size-md);
+        line-height: 1.7;
+        color: var(--fg-2);
+    }
+
+    &__point_bullet {
+        margin-top: 0.55rem;
+        color: var(--primary-main);
+        font-size: 1.6rem;
+        flex-shrink: 0;
     }
 }

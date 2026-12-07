@@ -14,17 +14,23 @@ export function useMailer(): [MailerStates, typeof sendMail] {
     async function sendMail(payload: MessagePayload) {
         setStatus(MailerStates.IN_PROGRESS);
         try {
-            await fetch('/api/message', {
+            const response = await fetch('/api/message', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(payload)
             });
+
+            if (!response.ok) {
+                throw new Error(`Request failed with status ${response.status}`);
+            }
+
             setStatus(MailerStates.SUCCESS);
+            setTimeout(() => setStatus(MailerStates.READY), 5000);
         } catch (error) {
             setStatus(MailerStates.FAILURE);
-            setTimeout(() => setStatus(MailerStates.READY), 3000);
+            setTimeout(() => setStatus(MailerStates.READY), 4000);
             console.error(error);
         }
     }

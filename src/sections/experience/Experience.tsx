@@ -4,89 +4,108 @@ import { GoOrganization } from 'react-icons/go';
 import { HiOutlineLocationMarker } from 'react-icons/hi';
 import { MdWorkOutline } from 'react-icons/md';
 import { TbCalendarSmile } from 'react-icons/tb';
-import { SlideUp } from '@animations';
+import { Reveal, SlideUp, useReveal } from '@animations';
+import { M3Shape } from '@components';
 import CompanyLogo from './CompanyLogo';
 import classes from './experience.module.scss';
 
-function ExperiencePoint({ children }: { children: ReactNode }) {
+function ExperiencePoint({ children, delay, revealed }: { children: ReactNode; delay: number; revealed: boolean }) {
     return (
-        <li className={classes.experience__point}>
-            <FiChevronRight className={classes.experience__point_bullet} /> <span>{children}</span>
-        </li>
+        <Reveal as="li" variant="up" distance="1.4rem" duration={520} delay={delay} revealed={revealed} className={classes.experience__point}>
+            <FiChevronRight className={classes.experience__point_bullet} aria-hidden="true" />
+            <span>{children}</span>
+        </Reveal>
     );
 }
 
+const EXPERIENCE_POINTS = [
+    <>
+        <strong>Designed scalable database schemas and architecture diagrams</strong> to align teams early and ship maintainable features.
+    </>,
+    <>
+        <strong>Built RESTful APIs and background services</strong>, including scheduled cleanup jobs and bulk export pipelines.
+    </>,
+    <>
+        <strong>Profiled heap dumps and flame graphs</strong> to isolate and resolve production performance bottlenecks.
+    </>,
+    <>
+        <strong>Modernized legacy code paths and UI workflows</strong> with reusable front-end modules and current standards.
+    </>,
+    <>
+        <strong>Partnered with cross-functional teams</strong> to upgrade core product modules and resolve critical customer issues.
+    </>
+];
+
 export function Experience() {
+    const [cardRef, isCardRevealed] = useReveal<HTMLElement>({ threshold: 0.08 });
+
     return (
-        <section id="experience" className="section__boxed">
-            <SlideUp cascade={true}>
-                <div className={classes.experience}>
-                    <header>
+        <section id="experience" className={classes.experience}>
+            <Reveal variant="fade" duration={750} className={`section__watermark ${classes.experience__watermark}`} aria-hidden="true">
+                EXPERIENCE
+            </Reveal>
+
+            <div className={`section__container ${classes.experience__container}`}>
+                <SlideUp distance="2rem">
+                    <header className="section__header-centered">
                         <p className="section__eyebrow">
-                            <MdWorkOutline />
-                            The Stack Trace
+                            <MdWorkOutline aria-hidden="true" />
+                            <span>The Stack Trace</span>
                         </p>
                         <h2>Experience</h2>
                     </header>
+                </SlideUp>
 
-                    <div className={classes.experience__container}>
-                        <figure className={classes.experience__left}>
-                            <CompanyLogo companyName="zoho" className={classes.experience__logo} />
-                            <figcaption className={classes.experience__caption}>
-                                <div className={classes.experience__caption__details}>
-                                    <TbCalendarSmile className={classes.experience__caption__details_icon} /> <time>2022</time> to <time>Present</time>
-                                </div>
-                                <div className={classes.experience__caption__details}>
-                                    <HiOutlineLocationMarker className={classes.experience__caption__details_icon} /> Chennai, India
-                                </div>
-                            </figcaption>
-                        </figure>
+                <Reveal variant="scale" scaleFrom={0.96} distance="2.4rem" duration={620} revealed={isCardRevealed}>
+                    <article ref={cardRef} className={classes.experience__card}>
+                        <M3Shape
+                            variant="clover"
+                            className={classes.experience__card_deco}
+                            reveal
+                            revealed={isCardRevealed}
+                            delay={220}
+                            easterEgg="Four-leaf clover for good luck before opening a production heap dump."
+                        />
 
-                        <div className={classes.experience__description}>
-                            <h3 className={classes.experience__title}>Member Technical Staff (Software Engineer)</h3>
-                            <div className={classes.experience__company}>
-                                <GoOrganization /> Zoho Corporation, Private Limited.
+                        <Reveal as="aside" variant="up" distance="1.8rem" delay={80} revealed={isCardRevealed} className={classes.experience__sidebar}>
+                            <div className={classes.experience__logo_wrap}>
+                                <CompanyLogo companyName="zoho" className={classes.experience__logo} />
                             </div>
 
+                            <div className={classes.experience__meta}>
+                                <div className={classes.experience__meta_row}>
+                                    <TbCalendarSmile className={classes.experience__meta_icon} aria-hidden="true" />
+                                    <span>
+                                        <time dateTime="2022">2022</time> – Present
+                                    </span>
+                                </div>
+                                <div className={classes.experience__meta_row}>
+                                    <HiOutlineLocationMarker className={classes.experience__meta_icon} aria-hidden="true" />
+                                    <span>Chennai, India</span>
+                                </div>
+                            </div>
+                        </Reveal>
+
+                        <div className={classes.experience__content}>
+                            <Reveal variant="up" distance="1.6rem" delay={140} revealed={isCardRevealed} className={classes.experience__role_header}>
+                                <h3 className={classes.experience__title}>Member Technical Staff (Software Engineer)</h3>
+                                <p className={classes.experience__company}>
+                                    <GoOrganization aria-hidden="true" />
+                                    <span>Zoho Corporation, Private Limited.</span>
+                                </p>
+                            </Reveal>
+
                             <ul className={classes.experience__points}>
-                                <SlideUp cascade={true} damping={0.1} delay={0}>
-                                    <ExperiencePoint>
-                                        <strong>Designed and optimized database schemas</strong> for scalable product features, with a focus on clean data modeling and long-term
-                                        maintainability.
+                                {EXPERIENCE_POINTS.map((point, index) => (
+                                    <ExperiencePoint key={index} delay={200 + index * 60} revealed={isCardRevealed}>
+                                        {point}
                                     </ExperiencePoint>
-                                    <ExperiencePoint>
-                                        <strong>Created architecture, flow, and class diagrams</strong> to align teams early, reduce implementation ambiguity, and speed up
-                                        delivery.
-                                    </ExperiencePoint>
-                                    <ExperiencePoint>
-                                        <strong>Enhanced and maintained complex product modules</strong> by shipping feature upgrades and reliability improvements across release
-                                        cycles.
-                                    </ExperiencePoint>
-                                    <ExperiencePoint>
-                                        <strong>Collaborated with cross-functional teams</strong> to deliver new capabilities, resolve production issues, and support critical
-                                        customer use cases.
-                                    </ExperiencePoint>
-                                    <ExperiencePoint>
-                                        <strong>Modernized legacy code paths</strong> by adopting current frameworks and coding standards, improving developer velocity and code
-                                        health.
-                                    </ExperiencePoint>
-                                    <ExperiencePoint>
-                                        <strong>Built and maintained RESTful APIs and background services</strong>, including scheduled cleanup flows and bulk export operations.
-                                    </ExperiencePoint>
-                                    <ExperiencePoint>
-                                        <strong>Performed performance investigations</strong> using profiling techniques such as heap dump and flame graph analysis to identify and
-                                        resolve bottlenecks.
-                                    </ExperiencePoint>
-                                    <ExperiencePoint>
-                                        <strong>Revamped UI components and built reusable front-end modules</strong> to improve consistency, scalability, and maintainability of
-                                        client-facing workflows.
-                                    </ExperiencePoint>
-                                </SlideUp>
+                                ))}
                             </ul>
                         </div>
-                    </div>
-                </div>
-            </SlideUp>
+                    </article>
+                </Reveal>
+            </div>
         </section>
     );
 }

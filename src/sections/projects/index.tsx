@@ -1,3 +1,1 @@
-export function Projects() {
-    return <section></section>;
-}
+export { Projects } from './Projects';

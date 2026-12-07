@@ -1,30 +1,29 @@
-@use '../../styles/variables';
 @use '../../styles/mixins';
 
 .button {
+    --pad-y: var(--text-size-sm);
+    --pad-x: calc(1.5 * var(--pad-y) + (1lh - 1em));
+
     position: relative;
-    display: flex;
+    display: inline-flex;
     max-width: max-content;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    font: var(--text-size-sm) var(--font-mono);
-
-    padding: var(--text-size-sm) var(--text-size-md);
+    font: 500 var(--text-size-sm) / 1.2 var(--font-mono);
+    padding: var(--pad-y) var(--pad-x);
     min-width: 12rem;
     max-height: 4.4rem;
     background-clip: padding-box;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     box-shadow: 0 0 0.3rem var(--primary-translucent);
     color: var(--fg-1);
     background-size: 250%;
-    border: 2px solid var(--primary-dark);
+    border: 1px solid var(--primary-main);
     background-color: var(--primary-translucent);
-    background-image: linear-gradient(120deg, transparent 0%, transparent 50%, var(--primary-dark) 50%);
+    background-image: linear-gradient(120deg, transparent 0%, transparent 50%, var(--primary-main) 50%);
 
     transition:
-        transform var(--animation-duration-default) cubic-bezier(0.2, 0.8, 0.2, 1),
-        border-radius var(--animation-duration-default) cubic-bezier(0.2, 0.8, 0.2, 1),
         background-position var(--animation-duration-default) ease-in-out,
         box-shadow var(--animation-duration-default) ease-in-out,
         border-color var(--animation-duration-default) ease-in-out,
@@ -48,58 +47,61 @@
     &:focus-visible,
     &:active {
         background-position: 99%;
-        box-shadow: 0 0 1rem var(--primary-dark);
-        border-radius: var(--radius-sm);
+        box-shadow: 0 0 1rem var(--primary-main);
         color: var(--contrast-bg);
-
-        @include mixins.theme(light) {
-            border-color: var(--primary-dark);
-        }
     }
 
-    @include mixins.theme(dark) {
-        border-color: var(--primary-light);
-        background-image: linear-gradient(120deg, transparent 0%, transparent 50%, var(--primary-light) 50%);
+    &__on_band {
+        color: #ffffff;
+        background-color: var(--on-band-surface);
+        border-color: var(--on-band-border);
+        background-image: linear-gradient(120deg, transparent 0%, transparent 50%, #ffffff 50%);
+
+        &:hover,
+        &:focus-visible,
+        &:active {
+            border-color: #ffffff;
+            color: var(--accent-start);
+            box-shadow: 0 0 1rem rgba(255, 255, 255, 0.35);
+        }
     }
 
     &[disabled],
     &[aria-disabled='true'] {
         pointer-events: none;
         background-position: 100%;
-        box-shadow: 0 0 0 var(--primary-dark);
-
+        box-shadow: 0 0 0 var(--primary-main);
         color: inherit;
-
-        background-image: linear-gradient(120deg, transparent 33%, var(--primary-dark) 33%, var(--primary-dark) 66%, transparent 66%);
-
+        background-image: linear-gradient(120deg, transparent 33%, var(--primary-main) 33%, var(--primary-main) 66%, transparent 66%);
         animation-name: load;
         animation-duration: var(--animation-duration-long);
         animation-iteration-count: infinite;
-
-        @include mixins.theme(dark) {
-            background-image: linear-gradient(120deg, transparent 33%, var(--primary-light) 33%, var(--primary-light) 66%, transparent 66%);
-        }
     }
 
     &__small {
-        padding: var(--text-size-xs) var(--text-size-sm);
+        --pad-y: var(--text-size-xs);
         font-size: var(--text-size-sm);
     }
 
     &__medium {
-        padding: var(--text-size-sm) var(--text-size-sm);
+        --pad-y: var(--text-size-sm);
     }
 
     &__specialIcon {
         max-width: 0;
         opacity: 0;
         display: flex;
+        align-items: center;
         margin-right: 0;
-        transition: all 0.3s;
+        overflow: hidden;
+        transition:
+            max-width 0.3s ease,
+            opacity 0.3s ease,
+            margin-right 0.3s ease;
     }
 
     &:hover &__specialIcon,
-    &:focus &__specialIcon,
+    &:focus-visible &__specialIcon,
     &:active &__specialIcon {
         max-width: 2rem;
         opacity: 1;

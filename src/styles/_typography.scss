@@ -1,7 +1,7 @@
 @use 'mixins';
 
 * {
-    line-height: 1;
+    line-height: 1.2;
 }
 
 h1,
@@ -17,38 +17,41 @@ h6 {
 h2,
 h3,
 h4 {
-    margin-top: 0.2em;
-    margin-bottom: 0.75em;
+    margin-top: 0.15em;
+    margin-bottom: 0.65em;
 }
 
 h1 {
-    font-size: var(--text-size-xxxl);
+    font-size: var(--text-size-2xl);
     font-weight: 800;
     color: var(--fg-1);
+    line-height: 1.05;
 }
 
 h2 {
-    font-size: var(--text-size-xxl);
-    font-weight: 600;
+    font-size: var(--text-size-xl);
+    font-weight: 700;
     color: var(--fg-1);
+    line-height: 1.15;
 }
 
 h3 {
-    font-size: var(--text-size-xl);
-    font-weight: 600;
+    font-size: var(--text-size-lg);
+    font-weight: 700;
     color: var(--fg-1);
+    line-height: 1.2;
 }
 
 h4 {
-    font-size: var(--text-size-lg);
-    font-weight: 500;
+    font-size: var(--text-size-md);
+    font-weight: 600;
     color: var(--fg-2);
 }
 
 h5,
 h6 {
-    font: normal var(--text-size-msm) var(--font-mono);
-    color: var(--primary-light);
+    font: normal var(--text-size-xs) var(--font-mono);
+    color: var(--primary-main);
     text-transform: uppercase;
 }
 
@@ -56,7 +59,7 @@ p,
 div,
 body {
     font-size: var(--text-size-md);
-    line-height: 1.6em;
+    line-height: 1.65;
     color: var(--fg-2);
 }
 
@@ -74,10 +77,10 @@ small {
 li {
     font-size: var(--text-size-md);
     list-style: none;
-    line-height: 1.4;
+    line-height: 1.5;
     color: var(--fg-2);
 
     &:not(:last-child) {
-        margin-bottom: 1rem;
+        margin-bottom: 0.85rem;
     }
 }

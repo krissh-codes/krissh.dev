@@ -1,33 +1,134 @@
 @use '../../styles/mixins';
 
 .contact {
-    max-width: 60rem !important;
-    margin: 0 auto !important;
-    text-align: center;
+    position: relative;
+    overflow: hidden;
 
-    @include mixins.respond(phone-large) {
-        max-width: 90% !important;
+    &__banner {
+        position: relative;
+    }
+
+    &__banner_deco {
+        position: absolute;
+        color: var(--on-band-surface);
+        z-index: 0;
+
+        &_left {
+            width: clamp(7rem, 9vw, 10.5rem);
+            bottom: 26%;
+            left: 5%;
+        }
+
+        &_right {
+            width: clamp(7.5rem, 9.5vw, 11rem);
+            top: 26%;
+            right: 6%;
+        }
+
+        @include mixins.respond(phone) {
+            display: none;
+        }
+    }
+
+    &__watermark {
+        top: 56%;
+        transform: translate(-50%, -50%);
+        font-size: clamp(7rem, 14.5vw, 17rem);
+    }
+
+    &__banner_inner {
+        position: relative;
+        z-index: 1;
+        padding-top: 3.5rem;
+        padding-bottom: 4.5rem;
+    }
+
+    &__form_wrap {
+        position: relative;
+        padding-top: 4rem;
+        padding-bottom: var(--gap-xxl);
+    }
+
+    &__deco {
+        position: absolute;
+        color: var(--primary-translucent);
+        z-index: 0;
+
+        &_left {
+            width: 9.5rem;
+            top: 6rem;
+            left: 4rem;
+            transform: rotate(-14deg);
+        }
+
+        &_right {
+            width: 10.5rem;
+            bottom: var(--gap-xxl);
+            right: 3.5rem;
+        }
+
+        @include mixins.respond(tab-port) {
+            display: none;
+        }
     }
 
     &__form {
+        position: relative;
+        z-index: 1;
+        max-width: 62rem;
+        margin: 0 auto;
         display: flex;
         flex-direction: column;
-        gap: 4rem;
+        gap: 2.2rem;
+        padding: 3.8rem;
+        border-radius: var(--radius-xl);
+        background-color: var(--bg-2);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
 
-        div:nth-last-of-type(2) {
-            display: none;
+        @include mixins.respond(phone) {
+            padding: 2.4rem 1.8rem;
+            border-radius: var(--radius-lg);
+        }
+    }
+
+    &__bt1201307 {
+        position: absolute;
+        left: -9999px;
+        opacity: 0;
+        pointer-events: none;
+        width: 0;
+        height: 0;
+    }
+
+    &__status {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.2rem 1.4rem;
+        border-radius: var(--radius-sm);
+        font-size: var(--text-size-sm);
+        border: 1px solid currentColor;
+
+        svg {
+            font-size: 1.8rem;
+            flex-shrink: 0;
         }
 
-        div:nth-last-of-type(1) {
-            align-self: center;
+        &[data-status='success'] {
+            color: var(--green);
+            background-color: color-mix(in oklab, var(--green) 10%, transparent);
         }
 
-        button[type='submit'] svg {
-            transition: translate 0.2s ease;
+        &[data-status='error'] {
+            color: var(--red);
+            background-color: color-mix(in oklab, var(--red) 10%, transparent);
         }
+    }
 
-        button[type='submit']:hover svg {
-            translate: 0.6rem 0;
-        }
+    &__submit {
+        display: flex;
+        justify-content: center;
+        margin-top: 0.6rem;
     }
 }

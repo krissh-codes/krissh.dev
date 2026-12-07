@@ -1,53 +1,43 @@
-@use '../../../../styles/animations';
-@use '../../../../styles/mixins';
-
 .card {
-    display: inline-flex;
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    background: var(--bg-2);
-    -webkit-backdrop-filter: blur(10px) saturate(130%);
-    backdrop-filter: blur(10px) saturate(130%);
-    border: 1px solid var(--translucent-darker);
-    box-shadow: var(--shadow-card), var(--card-inset-highlight);
-    padding: 1.8rem 1.6rem;
-    border-radius: var(--radius-lg);
-    cursor: default;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.6rem;
+    padding: 2rem 1.4rem;
+    border-radius: 2rem;
+    background-color: var(--bg-2);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-tile);
     transition:
-        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-        border-radius 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-        border-color 0.3s ease,
-        box-shadow 0.3s ease,
-        background-color var(--animation-duration-default);
-
-    @include mixins.respond(tab-port) {
-        -webkit-backdrop-filter: blur(6px) saturate(120%);
-        backdrop-filter: blur(6px) saturate(120%);
-    }
-
-    & > * {
-        transition: color var(--animation-duration-default);
-    }
+        background-color var(--animation-duration-default) ease,
+        box-shadow var(--animation-duration-default) ease;
 
     &:hover {
-        transform: translateY(-4px);
-        border-radius: var(--radius-md);
-        border-color: var(--primary-dark);
-        box-shadow: var(--shadow-card-hover), 0 0 12px -4px var(--primary-translucent), var(--card-inset-highlight);
-        background-color: var(--primary-translucent);
-
-        @include mixins.theme(dark) {
-            border-color: var(--primary-light);
-        }
+        background-color: color-mix(in oklab, var(--bg-2) 94%, var(--primary-main));
+        box-shadow: var(--shadow-card);
     }
 
     &__data {
-        font-size: var(--text-size-xxl);
-        color: var(--primary-light);
+        font-family: var(--font-headings);
+        font-size: var(--text-size-xl);
+        font-weight: 400;
+        color: var(--fg-1);
+        line-height: 1;
+        transition: color var(--animation-duration-default) ease;
+    }
+
+    &:hover &__data {
+        color: var(--primary-main);
     }
 
     &__caption {
-        font: var(--text-size-sm) var(--font-mono);
+        font-family: var(--font-body);
+        font-size: var(--text-size-xs);
+        text-transform: lowercase;
+        letter-spacing: 0.06em;
         color: var(--fg-3);
+        line-height: 1.35;
     }
 }
