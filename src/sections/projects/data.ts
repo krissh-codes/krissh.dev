@@ -1,6 +1,7 @@
 export interface FeaturedProject {
     id: string;
     title: string;
+    status?: string;
     description: string;
     highlights: [string, string, string, string];
     repoUrl?: string;
@@ -40,6 +41,16 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
         imageOrientation: 'landscape'
     },
     {
+        id: 'rp-iron-clad',
+        title: 'RP Iron Clad',
+        status: 'In Development',
+        description:
+            'A specialized gym management console built exclusively for a single client to manage members, memberships, plans, staff, income & expenses, and diet & workout tracking.',
+        highlights: ['Bespoke Single-Client Console', 'Revenue & Expense Analytics', 'Members, Plans & Staff', 'Diet & Workout Management'],
+        image: '/images/projects/rp-iron-clad.webp',
+        imageOrientation: 'landscape'
+    },
+    {
         id: 'the-secret-store',
         title: 'The Secret Store',
         description:
@@ -47,17 +58,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
         highlights: ['Nx Monorepo · NestJS', 'React JS & CLI', 'AES-256 Encryption', 'Google OAuth & RBAC'],
         repoUrl: 'https://github.com/the-secret-store/monorepo',
         image: '/images/projects/the-secret-store.png',
-        imageOrientation: 'landscape'
-    },
-    {
-        id: 'infinite-loop-club',
-        title: 'Infinite Loop Club',
-        description:
-            'The official website of the Infinite Loop Club of Anna University, Trichy. Worked across both the frontend and backend and designed most of the interface elements.',
-        highlights: ['React · Express · MongoDB', 'Registration & Online IDs', 'Post Sharing', 'Online Polling System'],
-        repoUrl: 'https://github.com/Infinite-Loop-Club/club-site',
-        liveUrl: 'https://infinite-loop-club.netlify.app/',
-        image: '/images/projects/infinite-loop-club.webp',
         imageOrientation: 'landscape'
     },
     {
@@ -97,6 +97,15 @@ export const OTHER_PROJECTS: OtherProject[] = [
         stack: 'Zen Browser · CSS',
         year: '2025',
         url: 'https://github.com/krissh-codes/zen-themes'
+    },
+    {
+        id: 'infinite-loop-club',
+        title: 'Infinite Loop Club',
+        description:
+            'The official website of the Infinite Loop Club of Anna University, Trichy, featuring member registration with online IDs, post sharing, and an online polling system.',
+        stack: 'React · Express · MongoDB',
+        year: '2021',
+        url: 'https://infinite-loop-club.netlify.app/'
     },
     {
         id: 'babel-express-template',
@@ -151,7 +160,7 @@ export const OTHER_PROJECTS: OtherProject[] = [
     {
         id: 'ya-image-converter',
         title: 'YA Image Converter',
-        description: 'Yet Another Image Converter — a Java Swing desktop utility that converts RGB color images into grayscale and black-and-white outputs.',
+        description: 'Yet Another Image Converter, a Java Swing desktop utility that converts RGB color images into grayscale and black-and-white outputs.',
         stack: 'Java · Swing',
         year: '2019',
         url: 'https://github.com/krissh-codes/ya-image-converter'

@@ -17,10 +17,18 @@ function FeaturedProjectRow({ project, index }: { project: FeaturedProject; inde
             <ProjectPreview project={project} revealed={isRowRevealed} />
 
             <Reveal variant="up" distance="2rem" delay={90} duration={620} revealed={isRowRevealed} className={classes.project__details}>
-                <span className={classes.project__index_badge}>
-                    <M3Shape variant={INDEX_SHAPES[index % INDEX_SHAPES.length]} className={classes.project__index_shape} />
-                    <span className={classes.project__index}>0{index + 1}</span>
-                </span>
+                <div className={classes.project__header_meta}>
+                    <span className={classes.project__index_badge}>
+                        <M3Shape variant={INDEX_SHAPES[index % INDEX_SHAPES.length]} className={classes.project__index_shape} />
+                        <span className={classes.project__index}>0{index + 1}</span>
+                    </span>
+                    {project.status && (
+                        <span className={classes.project__status}>
+                            <span className={classes.project__status_dot} aria-hidden="true" />
+                            <span>{project.status}</span>
+                        </span>
+                    )}
+                </div>
                 <h3 className={classes.project__title}>{project.title}</h3>
                 <p className={classes.project__description}>{project.description}</p>
 
