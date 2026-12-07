@@ -119,6 +119,11 @@
         gap: 2.8rem;
         position: relative;
         z-index: 1;
+        pointer-events: none;
+
+        > * {
+            pointer-events: auto;
+        }
     }
 
     &__role_header {

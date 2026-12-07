@@ -1,8 +1,8 @@
-import { Reveal, SlideUp } from '@animations';
 import { IoCodeSlashSharp } from 'react-icons/io5';
 import { MdOutlineDesignServices } from 'react-icons/md';
 import { TbBrandReact } from 'react-icons/tb';
 import { TiHeartOutline } from 'react-icons/ti';
+import { Reveal, SlideUp } from '@animations';
 import { M3Shape, SocialLinks } from '@components';
 import classes from './footer.module.scss';
 
@@ -19,17 +19,19 @@ export function Footer() {
     return (
         <footer className={classes.footer}>
             <div className={`band__wave ${classes.footer__band}`}>
-                <Reveal
-                    variant="fade"
-                    duration={700}
-                    className={`section__watermark section__watermark--on-band ${classes.footer__watermark}`}
-                    aria-hidden="true"
-                >
+                <Reveal variant="fade" duration={700} className={`section__watermark section__watermark--on-band ${classes.footer__watermark}`} aria-hidden="true">
                     KRISSH
                 </Reveal>
 
                 <M3Shape variant="oval" className={`${classes.footer__deco} ${classes.footer__deco_left}`} reveal delay={100} />
-                <M3Shape variant="clover" className={`${classes.footer__deco} ${classes.footer__deco_right}`} spin reveal delay={180} />
+                <M3Shape
+                    variant="clover"
+                    className={`${classes.footer__deco} ${classes.footer__deco_right}`}
+                    spin
+                    reveal
+                    delay={180}
+                    easterEgg="Scrolled all the way down and clicked the footer shape. Respect."
+                />
 
                 <div className={`section__container ${classes.footer__content}`}>
                     <SlideUp distance="1.8rem">

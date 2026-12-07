@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { LiaLaptopCodeSolid } from 'react-icons/lia';
 import { Reveal, SlideUp, useReveal } from '@animations';
 import { M3Shape } from '@components';
-import { SKILL_CATEGORIES, SKILLS_GRID, type SkillCategory } from './data';
+import { SKILL_CATEGORIES, type SkillCategory, SKILLS_GRID } from './data';
 import classes from './skills.module.scss';
 
 export function TechnicalExpertise() {
@@ -50,6 +50,7 @@ export function TechnicalExpertise() {
                         reveal
                         revealed={isStageRevealed}
                         delay={200}
+                        easterEgg="27 skill tiles up there, and I still double-check CSS grid syntax on MDN."
                     />
 
                     <ul className={classes.skills__grid}>

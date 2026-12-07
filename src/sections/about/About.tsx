@@ -7,16 +7,18 @@ export function About() {
 
     return (
         <section className={`band__slanted ${classes.about}`} id="about">
-            <Reveal
-                variant="fade"
-                duration={750}
-                className={`section__watermark section__watermark--on-band ${classes.about__watermark}`}
-                aria-hidden="true"
-            >
+            <Reveal variant="fade" duration={750} className={`section__watermark section__watermark--on-band ${classes.about__watermark}`} aria-hidden="true">
                 ABOUT
             </Reveal>
 
-            <M3Shape variant="cookie" className={`${classes.about__deco} ${classes.about__deco_left}`} spin reveal delay={120} />
+            <M3Shape
+                variant="cookie"
+                className={`${classes.about__deco} ${classes.about__deco_left}`}
+                spin
+                reveal
+                delay={120}
+                easterEgg="This is a Material 3 cookie, not a browser cookie. Zero tracking here."
+            />
             <M3Shape variant="oval" className={`${classes.about__deco} ${classes.about__deco_right}`} reveal delay={200} />
 
             <div className={`section__container ${classes.about__container}`}>
@@ -29,14 +31,7 @@ export function About() {
                                     srcSet="/images/Krissh/Pro/Krissh-320.webp 320w, /images/Krissh/Pro/Krissh-480.webp 480w, /images/Krissh/Pro/Krissh-605.webp 605w"
                                     sizes="160px"
                                 />
-                                <img
-                                    src="/images/Krissh/Pro/Krissh.png"
-                                    alt="Portrait of Krishna Moorthy"
-                                    width={160}
-                                    height={160}
-                                    loading="lazy"
-                                    decoding="async"
-                                />
+                                <img src="/images/Krissh/Pro/Krissh.png" alt="Portrait of Krishna Moorthy" width={160} height={160} loading="lazy" decoding="async" />
                             </picture>
                         </figure>
 
@@ -47,13 +42,13 @@ export function About() {
 
                         <div className={classes.about__body}>
                             <Reveal as="p" variant="up" distance="1.4rem" delay={140} revealed={isCardRevealed} className={classes.about__lead}>
-                                <Emoji character="👋🏽" label="wave" /> Hello, world! I am Krissh, a Software Engineer crafting scalable, high-performance web applications,
-                                with <TimeSince date={new Date('2020-02-01')} tooltip /> of programming experience and{' '}
-                                <TimeSince date={new Date('2022-04-04')} tooltip /> of professional experience in enterprise product development.
+                                <Emoji character="👋🏽" label="wave" /> Hello, world! I am Krissh, a Software Engineer crafting scalable, high-performance web applications, with{' '}
+                                <TimeSince date={new Date('2020-02-01')} tooltip /> of programming experience and <TimeSince date={new Date('2022-04-04')} tooltip /> of
+                                professional experience in enterprise product development.
                             </Reveal>
                             <Reveal as="p" variant="up" distance="1.4rem" delay={195} revealed={isCardRevealed}>
-                                I build scalable, reliable software solutions across the stack. My work includes designing system architecture, modeling efficient database
-                                schemas, and improving application performance for real-world product workloads.
+                                I build scalable, reliable software solutions across the stack. My work includes designing system architecture, modeling efficient database schemas,
+                                and improving application performance for real-world product workloads.
                             </Reveal>
                             <Reveal as="p" variant="up" distance="1.4rem" delay={250} revealed={isCardRevealed}>
                                 I care deeply about code quality and maintainability, from clean architecture and design patterns to meaningful commit history and review-ready

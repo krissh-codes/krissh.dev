@@ -32,6 +32,11 @@
         position: relative;
         z-index: 1;
         padding-top: 6.5rem;
+        pointer-events: none;
+
+        > * {
+            pointer-events: auto;
+        }
     }
 
     &__card {

@@ -385,6 +385,11 @@
         z-index: 1;
         padding-top: 4.5rem;
         padding-bottom: 5.5rem;
+        pointer-events: none;
+
+        > * {
+            pointer-events: auto;
+        }
     }
 
     &__panel {

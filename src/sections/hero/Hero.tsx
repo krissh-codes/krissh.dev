@@ -1,5 +1,5 @@
-import { Reveal } from '@animations';
 import { FaArrowRight, FaRegFileLines } from 'react-icons/fa6';
+import { Reveal } from '@animations';
 import { Button, HyperLink, M3Shape, NavBar } from '@components';
 import classes from './hero.module.scss';
 
@@ -11,10 +11,30 @@ export function Hero() {
             <Reveal variant="fade" immediate delay={40} duration={850} className={classes.hero__backdrop} aria-hidden="true" />
             <Reveal variant="fade" immediate delay={80} duration={950} className={classes.hero__glow} aria-hidden="true" />
 
-            <div className={classes.hero__shapes} aria-hidden="true">
-                <M3Shape variant="scallop" className={`${classes.hero__shape} ${classes.hero__shape_1}`} spin reveal immediate delay={180} />
+            <div className={classes.hero__shapes}>
+                <M3Shape
+                    variant="scallop"
+                    className={`${classes.hero__shape} ${classes.hero__shape_1}`}
+                    spin
+                    reveal
+                    immediate
+                    delay={180}
+                    easterEgg={{
+                        badge: 'Plot twist',
+                        message: "My fav color is actually purple, AI didn't choose it.",
+                        accentColor: '#8b5cf6'
+                    }}
+                />
                 <M3Shape variant="clover" className={`${classes.hero__shape} ${classes.hero__shape_2}`} reveal immediate delay={260} />
-                <M3Shape variant="oval" className={`${classes.hero__shape} ${classes.hero__shape_3}`} spin reveal immediate delay={320} />
+                <M3Shape
+                    variant="oval"
+                    className={`${classes.hero__shape} ${classes.hero__shape_3}`}
+                    spin
+                    reveal
+                    immediate
+                    delay={320}
+                    easterEgg="Psst, these M3 shapes aren't just decoration. Keep poking around."
+                />
                 <M3Shape variant="squircle" className={`${classes.hero__shape} ${classes.hero__shape_4}`} reveal immediate delay={380} />
             </div>
 

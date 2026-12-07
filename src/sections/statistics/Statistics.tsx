@@ -91,7 +91,14 @@ export function Statistics() {
     return (
         <section id="statistics" className={classes.statistics} ref={ref}>
             <M3Shape variant="oval" className={`${classes.statistics__deco} ${classes.statistics__deco_left}`} reveal delay={100} />
-            <M3Shape variant="scallop" className={`${classes.statistics__deco} ${classes.statistics__deco_right}`} spin reveal delay={180} />
+            <M3Shape
+                variant="scallop"
+                className={`${classes.statistics__deco} ${classes.statistics__deco_right}`}
+                spin
+                reveal
+                delay={180}
+                easterEgg="Contribution squares go brrr (in purple, obviously)."
+            />
 
             <div className={`section__container ${classes.statistics__container}`}>
                 <SlideUp distance="2rem">

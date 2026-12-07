@@ -46,6 +46,11 @@
         flex-direction: column;
         align-items: center;
         gap: 2rem;
+        pointer-events: none;
+
+        > * {
+            pointer-events: auto;
+        }
     }
 
     &__credits {

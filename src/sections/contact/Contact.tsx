@@ -34,12 +34,7 @@ export function Contact() {
                     <path d="M0,0 L1440,0 L1440,26 C1100,90 340,90 0,26 Z" />
                 </svg>
 
-                <Reveal
-                    variant="fade"
-                    duration={750}
-                    className={`section__watermark section__watermark--on-band ${classes.contact__watermark}`}
-                    aria-hidden="true"
-                >
+                <Reveal variant="fade" duration={750} className={`section__watermark section__watermark--on-band ${classes.contact__watermark}`} aria-hidden="true">
                     CONTACT
                 </Reveal>
 
@@ -65,7 +60,14 @@ export function Contact() {
 
             <div className={`section__container ${classes.contact__form_wrap}`}>
                 <M3Shape variant="arch" className={`${classes.contact__deco} ${classes.contact__deco_left}`} reveal delay={120} />
-                <M3Shape variant="cookie" className={`${classes.contact__deco} ${classes.contact__deco_right}`} spin reveal delay={200} />
+                <M3Shape
+                    variant="cookie"
+                    className={`${classes.contact__deco} ${classes.contact__deco_right}`}
+                    spin
+                    reveal
+                    delay={200}
+                    easterEgg="Snooping for secrets? The only trap here is the spam honeypot in that form."
+                />
 
                 <Reveal variant="scale" scaleFrom={0.96} distance="2.2rem" duration={620} delay={60}>
                     <form ref={formRef} className={classes.contact__form} onSubmit={handleSubmit}>
@@ -74,24 +76,10 @@ export function Contact() {
                         <TextArea name="message" id="message" label="Message" placeholder="Tell me about your project or idea..." required minLength={20} />
 
                         {/* Spam prevention honeypot */}
-                        <input
-                            inert
-                            aria-hidden="true"
-                            tabIndex={-1}
-                            autoComplete="off"
-                            id="bt1201307"
-                            name="1201307"
-                            type="text"
-                            className={classes.contact__bt1201307}
-                        />
+                        <input inert aria-hidden="true" tabIndex={-1} autoComplete="off" id="bt1201307" name="1201307" type="text" className={classes.contact__bt1201307} />
 
                         {(isSuccess || isFailure) && (
-                            <div
-                                className={classes.contact__status}
-                                data-status={isSuccess ? 'success' : 'error'}
-                                role="status"
-                                aria-live="polite"
-                            >
+                            <div className={classes.contact__status} data-status={isSuccess ? 'success' : 'error'} role="status" aria-live="polite">
                                 {isSuccess ? (
                                     <>
                                         <LuCircleCheck aria-hidden="true" />

@@ -58,7 +58,14 @@ export function Experience() {
 
                 <Reveal variant="scale" scaleFrom={0.96} distance="2.4rem" duration={620} revealed={isCardRevealed}>
                     <article ref={cardRef} className={classes.experience__card}>
-                        <M3Shape variant="clover" className={classes.experience__card_deco} reveal revealed={isCardRevealed} delay={220} />
+                        <M3Shape
+                            variant="clover"
+                            className={classes.experience__card_deco}
+                            reveal
+                            revealed={isCardRevealed}
+                            delay={220}
+                            easterEgg="Four-leaf clover for good luck before opening a production heap dump."
+                        />
 
                         <Reveal as="aside" variant="up" distance="1.8rem" delay={80} revealed={isCardRevealed} className={classes.experience__sidebar}>
                             <div className={classes.experience__logo_wrap}>

@@ -3,7 +3,7 @@ import { FiExternalLink, FiGithub, FiLayers } from 'react-icons/fi';
 import { HiChevronRight } from 'react-icons/hi';
 import { Reveal, SlideUp, useReveal } from '@animations';
 import { HyperLink, M3Shape, type M3ShapeVariant } from '@components';
-import { type FeaturedProject, FEATURED_PROJECTS, OTHER_PROJECTS } from './data';
+import { FEATURED_PROJECTS, type FeaturedProject, OTHER_PROJECTS } from './data';
 import { ProjectPreview } from './ProjectPreview';
 import classes from './projects.module.scss';
 
@@ -91,12 +91,7 @@ export function Projects() {
         <section id="projects" className={classes.projects}>
             {/* Slanted Banner Header */}
             <div className={`band__slanted ${classes.projects__banner}`}>
-                <Reveal
-                    variant="fade"
-                    duration={750}
-                    className={`section__watermark section__watermark--on-band ${classes.projects__watermark}`}
-                    aria-hidden="true"
-                >
+                <Reveal variant="fade" duration={750} className={`section__watermark section__watermark--on-band ${classes.projects__watermark}`} aria-hidden="true">
                     PROJECTS
                 </Reveal>
 
@@ -129,16 +124,18 @@ export function Projects() {
                     <path d="M0,0 L1440,0 L1440,28 C1100,92 340,92 0,28 Z" />
                 </svg>
 
-                <Reveal
-                    variant="fade"
-                    duration={750}
-                    className={`section__watermark section__watermark--on-band ${classes.other_projects__watermark}`}
-                    aria-hidden="true"
-                >
+                <Reveal variant="fade" duration={750} className={`section__watermark section__watermark--on-band ${classes.other_projects__watermark}`} aria-hidden="true">
                     OTHER PROJECTS
                 </Reveal>
 
-                <M3Shape variant="cookie" className={`${classes.other_projects__deco} ${classes.other_projects__deco_left}`} spin reveal delay={100} />
+                <M3Shape
+                    variant="cookie"
+                    className={`${classes.other_projects__deco} ${classes.other_projects__deco_left}`}
+                    spin
+                    reveal
+                    delay={100}
+                    easterEgg="Yes, I really built an Android app called Meow Meow Cat in 2019."
+                />
                 <M3Shape variant="squircle" className={`${classes.other_projects__deco} ${classes.other_projects__deco_right}`} reveal delay={180} />
 
                 <div className={`section__container ${classes.other_projects__container}`}>
