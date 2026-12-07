@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-accent="violet">
+<html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="color-scheme" content="light dark" />
@@ -9,10 +9,6 @@
                 if (savedScheme === 'light' || savedScheme === 'dark') {
                     document.querySelector('meta[name="color-scheme"]').content = savedScheme;
                     document.documentElement.style.colorScheme = savedScheme;
-                }
-                var savedAccent = localStorage.getItem('theme-accent');
-                if (savedAccent === 'violet' || savedAccent === 'ocean' || savedAccent === 'emerald' || savedAccent === 'sunset' || savedAccent === 'rose') {
-                    document.documentElement.dataset.accent = savedAccent;
                 }
             } catch (e) {}
         </script>
@@ -75,22 +71,6 @@
             :root:has(> head > meta[name='color-scheme'][content='light']) {
                 color-scheme: light;
             }
-            :root[data-accent='ocean'] {
-                --preloader-accent: #2563eb;
-                --preloader-glow: rgba(37, 99, 235, 0.42);
-            }
-            :root[data-accent='emerald'] {
-                --preloader-accent: #059669;
-                --preloader-glow: rgba(5, 150, 105, 0.42);
-            }
-            :root[data-accent='sunset'] {
-                --preloader-accent: #f97316;
-                --preloader-glow: rgba(249, 115, 22, 0.42);
-            }
-            :root[data-accent='rose'] {
-                --preloader-accent: #e11d48;
-                --preloader-glow: rgba(225, 29, 72, 0.42);
-            }
 
             #app-preloader {
                 position: fixed;
@@ -102,7 +82,9 @@
                 background-color: light-dark(#f4f4f8, #09090f);
                 opacity: 1;
                 visibility: visible;
-                transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+                transition:
+                    opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                    visibility 0.45s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
             #app-preloader.fade-out {

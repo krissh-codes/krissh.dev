@@ -47,7 +47,7 @@
     --on-band-surface-hover: light-dark(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.11));
     --on-band-border: light-dark(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.12));
 
-    /* Default Accent: Violet (matching design mockup) */
+    /* Accent */
     --accent-start: light-dark(#5b21b6, #281a4b);
     --accent-mid: light-dark(#7c3aed, #372466);
     --accent-end: light-dark(#9333ea, #452b78);
@@ -92,51 +92,6 @@
 
     accent-color: var(--primary-main);
     scrollbar-color: light-dark(#9b9bb2, #46465e) transparent;
-}
-
-/* Accent Themes */
-:root[data-accent='ocean'] {
-    --accent-start: light-dark(#1e40af, #13264a);
-    --accent-mid: light-dark(#2563eb, #1a3563);
-    --accent-end: light-dark(#0284c7, #17436b);
-    --primary-main: light-dark(#1d4ed8, #60a5fa);
-    --primary-light: light-dark(#2563eb, #93c5fd);
-    --primary-dark: light-dark(#1e40af, #3b82f6);
-    --primary-translucent: light-dark(rgba(29, 78, 216, 0.1), rgba(96, 165, 250, 0.16));
-    --primary-translucent-dark: light-dark(rgba(29, 78, 216, 0.28), rgba(96, 165, 250, 0.36));
-}
-
-:root[data-accent='emerald'] {
-    --accent-start: light-dark(#065f46, #0e2f28);
-    --accent-mid: light-dark(#059669, #134237);
-    --accent-end: light-dark(#0d9488, #154c46);
-    --primary-main: light-dark(#047857, #34d399);
-    --primary-light: light-dark(#059669, #6ee7b7);
-    --primary-dark: light-dark(#065f46, #10b981);
-    --primary-translucent: light-dark(rgba(4, 120, 87, 0.1), rgba(52, 211, 153, 0.16));
-    --primary-translucent-dark: light-dark(rgba(4, 120, 87, 0.28), rgba(52, 211, 153, 0.36));
-}
-
-:root[data-accent='sunset'] {
-    --accent-start: light-dark(#c2410c, #4a1e0e);
-    --accent-mid: light-dark(#ea580c, #5e2812);
-    --accent-end: light-dark(#d97706, #633513);
-    --primary-main: light-dark(#ea580c, #fb923c);
-    --primary-light: light-dark(#ea580c, #fdba74);
-    --primary-dark: light-dark(#c2410c, #f97316);
-    --primary-translucent: light-dark(rgba(234, 88, 12, 0.1), rgba(251, 146, 60, 0.16));
-    --primary-translucent-dark: light-dark(rgba(234, 88, 12, 0.28), rgba(251, 146, 60, 0.36));
-}
-
-:root[data-accent='rose'] {
-    --accent-start: light-dark(#9f1239, #471324);
-    --accent-mid: light-dark(#e11d48, #5c1931);
-    --accent-end: light-dark(#db2777, #591a3d);
-    --primary-main: light-dark(#e11d48, #fb7185);
-    --primary-light: light-dark(#e11d48, #fda4af);
-    --primary-dark: light-dark(#be123c, #f43f5e);
-    --primary-translucent: light-dark(rgba(225, 29, 72, 0.1), rgba(251, 113, 133, 0.16));
-    --primary-translucent-dark: light-dark(rgba(225, 29, 72, 0.28), rgba(251, 113, 133, 0.36));
 }
 
 @include mixins.respond(tab-port) {
