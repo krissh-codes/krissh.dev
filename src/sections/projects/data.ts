@@ -22,13 +22,15 @@ export interface OtherProject {
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
     {
-        id: 'collegemate',
-        title: 'Collegemate',
-        description: 'A MERN stack Progressive Web App (PWA) built for students and teaching faculties to easily share materials, homework, assignments, and notes.',
-        highlights: ['React · Express · MongoDB', 'Progressive Web App', 'Auth & Email Alerts', 'Time-Based Scheduling'],
-        liveUrl: 'https://collegemate.herokuapp.com/',
-        image: '/images/projects/collegemate.webp',
-        imageOrientation: 'portrait'
+        id: 'gutbook',
+        title: 'GutBook',
+        status: 'In Development',
+        description:
+            'An offline-first Flutter food and gut diary app for Android. Log meals, portions, post-meal feelings, and daily water intake locally, review history, and export clean A4 PDF reports for doctor visits.',
+        highlights: ['Flutter · Local SQLite', 'Meals, Water & Feelings', 'Doctor A4 PDF Export', 'JSON Backup & Reminders'],
+        repoUrl: 'https://github.com/krissh-codes/gutbook',
+        image: '/images/projects/gutbook.webp',
+        imageOrientation: 'landscape'
     },
     {
         id: 'a-design-co',
@@ -97,6 +99,14 @@ export const OTHER_PROJECTS: OtherProject[] = [
         stack: 'Zen Browser · CSS',
         year: '2025',
         url: 'https://github.com/krissh-codes/zen-themes'
+    },
+    {
+        id: 'collegemate',
+        title: 'Collegemate',
+        description: 'A MERN stack Progressive Web App (PWA) built for students and teaching faculties to easily share materials, homework, assignments, and notes.',
+        stack: 'React · Express · MongoDB',
+        year: '2021',
+        url: 'https://collegemate.herokuapp.com/'
     },
     {
         id: 'infinite-loop-club',
