@@ -33,13 +33,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
         imageOrientation: 'landscape'
     },
     {
-        id: 'a-design-co',
-        title: 'a design co.',
+        id: 'lock-my-slot',
+        title: 'Lock My Slot',
+        status: 'In Development',
         description:
-            'Official portfolio website for a design co., a Chennai-based architecture and interior design studio recognized in Architectural Digest India’s AD100, featuring project galleries, press coverage, and studio details.',
-        highlights: ['React · TanStack Router', 'Responsive WebP Media', 'Pan & Zoom Image Viewer', 'Touch & Key Carousel'],
-        liveUrl: 'https://adesignco.in/',
-        image: '/images/projects/a-design-co.webp',
+            'A cross-platform Flutter and NestJS app for group-based shared resource and time-slot booking. Create or join groups via invite codes, browse resource rules, quick-book slots, and track maintenance.',
+        highlights: ['Flutter · NestJS API', 'Riverpod · Material 3', 'Group Invites & Quick Book', 'Slot Matrix & Offline Cache'],
+        repoUrl: 'https://github.com/lockmyslot/client',
+        image: '/images/projects/lock-my-slot.webp',
         imageOrientation: 'landscape'
     },
     {
@@ -76,6 +77,15 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 ];
 
 export const OTHER_PROJECTS: OtherProject[] = [
+    {
+        id: 'a-design-co',
+        title: 'a design co.',
+        description:
+            'Official portfolio website for a design co., a Chennai-based architecture and interior design studio recognized in Architectural Digest India’s AD100, featuring project galleries, press coverage, and studio details.',
+        stack: 'React · TanStack Router',
+        year: '2026',
+        url: 'https://adesignco.in/'
+    },
     {
         id: 'chrome-anything-bar',
         title: 'Chrome Anything Bar',
