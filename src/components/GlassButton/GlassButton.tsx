@@ -20,12 +20,16 @@ type GlassButtonAsAnchor = GlassButtonBaseProps &
 
 export type GlassButtonProps = GlassButtonAsButton | GlassButtonAsAnchor;
 
+function getGlassButtonClassName(size: 'sm' | 'md' = 'md', tone: 'default' | 'subtle' = 'default', className?: string) {
+    const sizeClass = size === 'sm' ? classes.glass_button__sm : classes.glass_button__md;
+    const toneClass = tone === 'subtle' ? classes.glass_button__subtle : undefined;
+    return [classes.glass_button, sizeClass, toneClass, className].filter(Boolean).join(' ');
+}
+
 export function GlassButton(props: GlassButtonProps) {
     if (props.href !== undefined) {
-        const { children, size = 'md', tone = 'default', className, href, target, rel, ...anchorRest } = props;
-        const sizeClass = size === 'sm' ? classes.glass_button__sm : classes.glass_button__md;
-        const toneClass = tone === 'subtle' ? classes.glass_button__subtle : undefined;
-        const classNames = [classes.glass_button, sizeClass, toneClass, className].filter(Boolean).join(' ');
+        const { children, size, tone, className, href, target, rel, ...anchorRest } = props;
+        const classNames = getGlassButtonClassName(size, tone, className);
         const resolvedRel = rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined);
 
         return (
@@ -35,10 +39,8 @@ export function GlassButton(props: GlassButtonProps) {
         );
     }
 
-    const { children, size = 'md', tone = 'default', className, type = 'button', ...buttonRest } = props;
-    const sizeClass = size === 'sm' ? classes.glass_button__sm : classes.glass_button__md;
-    const toneClass = tone === 'subtle' ? classes.glass_button__subtle : undefined;
-    const classNames = [classes.glass_button, sizeClass, toneClass, className].filter(Boolean).join(' ');
+    const { children, size, tone, className, type = 'button', ...buttonRest } = props;
+    const classNames = getGlassButtonClassName(size, tone, className);
 
     return (
         <button type={type} className={classNames} {...buttonRest}>

@@ -51,21 +51,6 @@
         color: var(--contrast-bg);
     }
 
-    &__on_band {
-        color: #ffffff;
-        background-color: var(--on-band-surface);
-        border-color: var(--on-band-border);
-        background-image: linear-gradient(120deg, transparent 0%, transparent 50%, #ffffff 50%);
-
-        &:hover,
-        &:focus-visible,
-        &:active {
-            border-color: #ffffff;
-            color: var(--accent-start);
-            box-shadow: 0 0 1rem rgba(255, 255, 255, 0.35);
-        }
-    }
-
     &[disabled],
     &[aria-disabled='true'] {
         pointer-events: none;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LuMonitor, LuMoon, LuSun } from 'react-icons/lu';
-import { applyColorScheme, type ColorSchemePreference, getStoredColorScheme, getSystemColorScheme } from '@utils/client';
+import { applyColorScheme, BrowserThemeSettings, type ColorSchemePreference, getStoredColorScheme, getSystemColorScheme } from '@utils/client';
 import classes from './navbar.module.scss';
 
 const SCHEME_CYCLE: ColorSchemePreference[] = ['system', 'light', 'dark'];
@@ -10,19 +10,10 @@ export function ThemeSwitcher() {
     const [systemScheme, setSystemScheme] = useState<'light' | 'dark'>(() => getSystemColorScheme());
 
     useEffect(() => {
-        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        const onMediaChange = () => setSystemScheme(getSystemColorScheme());
-        const onStorageOrTheme = () => setScheme(getStoredColorScheme());
-
-        mediaQuery.addEventListener('change', onMediaChange);
-        window.addEventListener('storage', onStorageOrTheme);
-        window.addEventListener('krissh:theme-change', onStorageOrTheme);
-
-        return () => {
-            mediaQuery.removeEventListener('change', onMediaChange);
-            window.removeEventListener('storage', onStorageOrTheme);
-            window.removeEventListener('krissh:theme-change', onStorageOrTheme);
-        };
+        return BrowserThemeSettings.onThemeChange(() => {
+            setScheme(getStoredColorScheme());
+            setSystemScheme(getSystemColorScheme());
+        });
     }, []);
 
     const nextScheme = SCHEME_CYCLE[(SCHEME_CYCLE.indexOf(scheme) + 1) % SCHEME_CYCLE.length];

@@ -4,7 +4,6 @@ import { FiGithub } from 'react-icons/fi';
 import { Reveal, SlideUp, useReveal } from '@animations';
 import type { IGitHubStats } from '@common-types/IGitHubStats';
 import { Button, ButtonGroup, type ButtonItem, M3Shape } from '@components';
-import { useVisibilityObserver } from '@hooks';
 import { Graph, StatsCard } from './components';
 import classes from './statistics.module.scss';
 import { getDescriptor, getStatsCalendarCountKey, StatsCalendar, type TStatsCalendar } from './utils';
@@ -43,7 +42,7 @@ export function Statistics() {
     const [prefetchedStats, setPrefetchedStats] = useState<IGitHubStats | null>(null);
     const [hasHydratedStats, setHasHydratedStats] = useState(false);
     const [selectedStatsCalendar, setSelectedStatsCalendar] = useState<TStatsCalendar>(StatsCalendar[0]);
-    const [ref, isVisible] = useVisibilityObserver();
+    const [ref, isVisible] = useReveal<HTMLElement>({ threshold: 0.5 });
     const [cardsRef, isCardsRevealed] = useReveal<HTMLDivElement>({ threshold: 0.08 });
 
     const statsMapper = (value: number, idx: number, cal: TStatsCalendar) => ({

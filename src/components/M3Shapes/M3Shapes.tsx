@@ -209,20 +209,12 @@ export function M3Shape({ variant, className, style, spin = false, reveal = fals
         setIsFound(true);
     };
 
-    const handleTriggerPointerLeave = (event: ReactPointerEvent<HTMLButtonElement>) => {
-        if (event.pointerType !== 'mouse') return;
-        clearHoverTimeout();
-        hoverTimeoutRef.current = window.setTimeout(() => {
-            setIsHovered(false);
-        }, 140);
-    };
-
     const handlePopoverPointerEnter = (event: ReactPointerEvent<HTMLDivElement>) => {
         if (event.pointerType !== 'mouse') return;
         clearHoverTimeout();
     };
 
-    const handlePopoverPointerLeave = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const handlePointerLeave = (event: ReactPointerEvent<HTMLElement>) => {
         if (event.pointerType !== 'mouse') return;
         clearHoverTimeout();
         hoverTimeoutRef.current = window.setTimeout(() => {
@@ -260,7 +252,7 @@ export function M3Shape({ variant, className, style, spin = false, reveal = fals
             data-found={isFound}
             data-popping={isPopping}
             onPointerEnter={handleTriggerPointerEnter}
-            onPointerLeave={handleTriggerPointerLeave}
+            onPointerLeave={handlePointerLeave}
             onClick={handleTriggerClick}
         >
             {svg}
@@ -290,7 +282,7 @@ export function M3Shape({ variant, className, style, spin = false, reveal = fals
                       data-ready={Boolean(coords)}
                       style={popoverStyle}
                       onPointerEnter={handlePopoverPointerEnter}
-                      onPointerLeave={handlePopoverPointerLeave}
+                      onPointerLeave={handlePointerLeave}
                   >
                       <div className={classes.egg_popover__header}>
                           <span className={classes.egg_popover__mini_shape} aria-hidden="true">
@@ -305,44 +297,24 @@ export function M3Shape({ variant, className, style, spin = false, reveal = fals
               )
             : null;
 
-    if (reveal) {
-        return (
-            <>
-                <Reveal
-                    as="span"
-                    variant="scale"
-                    scaleFrom={0.78}
-                    distance="0rem"
-                    duration={720}
-                    delay={delay}
-                    immediate={immediate}
-                    revealed={revealed}
-                    className={outerClass}
-                    style={style}
-                    aria-hidden={eggConfig ? undefined : true}
-                    data-open={eggConfig ? isOpen : undefined}
-                    data-found={eggConfig ? isFound : undefined}
-                    data-custom-accent={hasCustomAccent || undefined}
-                >
-                    {content}
-                </Reveal>
-                {popover}
-            </>
-        );
-    }
+    const wrapperProps = {
+        className: outerClass,
+        style,
+        'aria-hidden': eggConfig ? undefined : true,
+        'data-open': eggConfig ? isOpen : undefined,
+        'data-found': eggConfig ? isFound : undefined,
+        'data-custom-accent': hasCustomAccent || undefined
+    } as const;
 
     return (
         <>
-            <span
-                className={outerClass}
-                style={style}
-                aria-hidden={eggConfig ? undefined : true}
-                data-open={eggConfig ? isOpen : undefined}
-                data-found={eggConfig ? isFound : undefined}
-                data-custom-accent={hasCustomAccent || undefined}
-            >
-                {content}
-            </span>
+            {reveal ? (
+                <Reveal as="span" variant="scale" scaleFrom={0.78} distance="0rem" duration={720} delay={delay} immediate={immediate} revealed={revealed} {...wrapperProps}>
+                    {content}
+                </Reveal>
+            ) : (
+                <span {...wrapperProps}>{content}</span>
+            )}
             {popover}
         </>
     );
