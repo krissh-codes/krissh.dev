@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FiExternalLink, FiGithub, FiLayers } from 'react-icons/fi';
+import { FiArchive, FiExternalLink, FiGithub, FiLayers } from 'react-icons/fi';
 import { HiChevronDown } from 'react-icons/hi';
 import { Reveal, SlideUp, useReveal } from '@animations';
 import { HyperLink, M3Shape, type M3ShapeVariant } from '@components';
@@ -222,7 +222,10 @@ export function Projects() {
                 <div className={`section__container ${classes.other_projects__container}`}>
                     <SlideUp distance="1.8rem">
                         <header className="section__header-centered section__header-centered--on-band">
-                            <p className="section__eyebrow">Experiments &amp; Utilities</p>
+                            <p className="section__eyebrow">
+                                <FiArchive aria-hidden="true" />
+                                <span>More From the Archive</span>
+                            </p>
                             <h2>Some Other Projects</h2>
                         </header>
                     </SlideUp>
