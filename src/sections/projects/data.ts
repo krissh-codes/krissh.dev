@@ -103,14 +103,6 @@ export const OTHER_PROJECTS: OtherProject[] = [
         url: 'https://clock.krissh.dev'
     },
     {
-        id: 'zen-themes',
-        title: 'Zen Browser Themes',
-        description: 'A modular collection of custom CSS mods for the Zen Browser customizing the URL bar, tab bar, tab groups, workspace icons, media controls, and DevTools.',
-        stack: 'Zen Browser · CSS',
-        year: '2025',
-        url: 'https://github.com/krissh-codes/zen-themes'
-    },
-    {
         id: 'collegemate',
         title: 'Collegemate',
         description: 'A MERN stack Progressive Web App (PWA) built for students and teaching faculties to easily share materials, homework, assignments, and notes.',
@@ -126,15 +118,6 @@ export const OTHER_PROJECTS: OtherProject[] = [
         stack: 'React · Express · MongoDB',
         year: '2021',
         url: 'https://infinite-loop-club.netlify.app/'
-    },
-    {
-        id: 'babel-express-template',
-        title: 'Babel Express Template',
-        description:
-            'A scalable Node.js and Express backend boilerplate using the MVC pattern, pre-configured with Babel, Swagger UI, Winston & Morgan logging, ESLint, Prettier, Jest, and Husky.',
-        stack: 'Node.js · Express · Swagger',
-        year: '2020',
-        url: 'https://github.com/krissh-codes/babel-express-template'
     },
     {
         id: 'aubit-unofficial',
