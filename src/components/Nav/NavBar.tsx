@@ -1,21 +1,22 @@
-import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { BiStats } from 'react-icons/bi';
 import { FiLayers } from 'react-icons/fi';
 import { GrContactInfo } from 'react-icons/gr';
 import { LiaLaptopCodeSolid } from 'react-icons/lia';
 import { LuMail, LuMenu, LuX } from 'react-icons/lu';
 import { MdWorkOutline } from 'react-icons/md';
+import { SECTION_LINKS, type SectionHref } from '@utils/client';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import classes from './navbar.module.scss';
 
-const navItems = [
-    { icon: <GrContactInfo aria-hidden="true" />, label: 'About', href: '#about' },
-    { icon: <LiaLaptopCodeSolid aria-hidden="true" />, label: 'Skills', href: '#skills' },
-    { icon: <MdWorkOutline aria-hidden="true" />, label: 'Experience', href: '#experience' },
-    { icon: <FiLayers aria-hidden="true" />, label: 'Projects', href: '#projects' },
-    { icon: <BiStats aria-hidden="true" />, label: 'Statistics', href: '#statistics' },
-    { icon: <LuMail aria-hidden="true" />, label: 'Contact', href: '#contact' }
-];
+const NAV_ICONS: Record<SectionHref, ReactNode> = {
+    '#about': <GrContactInfo aria-hidden="true" />,
+    '#skills': <LiaLaptopCodeSolid aria-hidden="true" />,
+    '#experience': <MdWorkOutline aria-hidden="true" />,
+    '#projects': <FiLayers aria-hidden="true" />,
+    '#statistics': <BiStats aria-hidden="true" />,
+    '#contact': <LuMail aria-hidden="true" />
+};
 
 export function NavBar() {
     const [navState, setNavState] = useState<'top' | 'scrolled' | 'hidden'>('top');
@@ -104,14 +105,14 @@ export function NavBar() {
                 <div className={classes.nav__right}>
                     <div className={classes.nav__list_container} data-open={isMenuOpen}>
                         <ul className={classes.nav__list} id="site-navigation">
-                            {navItems.map(item => (
+                            {SECTION_LINKS.map(item => (
                                 <li
                                     key={item.label}
                                     className={classes.nav__item}
                                     style={{ '--chars': item.label.length } as CSSProperties}
                                 >
                                     <a className={classes.nav__link} onClick={closeMenu} href={item.href}>
-                                        {item.icon}
+                                        {NAV_ICONS[item.href]}
                                         <span>{item.label}</span>
                                     </a>
                                 </li>

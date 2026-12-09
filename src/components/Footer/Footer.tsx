@@ -4,16 +4,8 @@ import { TbBrandReact } from 'react-icons/tb';
 import { TiHeartOutline } from 'react-icons/ti';
 import { Reveal, SlideUp } from '@animations';
 import { M3Shape, SocialLinks } from '@components';
+import { SECTION_LINKS } from '@utils/client';
 import classes from './footer.module.scss';
-
-const footerLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Statistics', href: '#statistics' },
-    { label: 'Contact', href: '#contact' }
-];
 
 export function Footer() {
     return (
@@ -59,7 +51,7 @@ export function Footer() {
                 <SlideUp distance="1.2rem" delay={100} className={`section__container ${classes.footer__bottom_inner}`}>
                     <nav aria-label="Footer">
                         <ul className={classes.footer__nav}>
-                            {footerLinks.map(link => (
+                            {SECTION_LINKS.map(link => (
                                 <li key={link.label} className={classes.footer__nav_item}>
                                     <a href={link.href} className={classes.footer__nav_link}>
                                         {link.label}
