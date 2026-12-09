@@ -16,10 +16,10 @@
     }
 
     /* Neutral semantic surfaces & inks using light-dark() */
-    --bg-1: light-dark(#f4f4f9, #09090f);
-    --bg-2: light-dark(#ffffff, #12121d);
-    --bg-3: light-dark(#ececf5, #1b1b2b);
-    --contrast-bg: light-dark(#ffffff, #09090f);
+    --bg-1: light-dark(#f4f4f9, #161623);
+    --bg-2: light-dark(#ffffff, #1e1e2f);
+    --bg-3: light-dark(#ececf5, #27273d);
+    --contrast-bg: light-dark(#ffffff, #161623);
 
     --fg-1: light-dark(#141422, #f5f5fa);
     --fg-2: light-dark(#3f3f54, #c1c1d6);
@@ -31,7 +31,7 @@
     --translucent-dark: light-dark(rgba(20, 20, 38, 0.05), rgba(255, 255, 255, 0.07));
     --translucent-darker: light-dark(rgba(20, 20, 38, 0.11), rgba(255, 255, 255, 0.14));
 
-    --nav-bg: light-dark(rgba(244, 244, 249, 0.8), rgba(9, 9, 15, 0.78));
+    --nav-bg: light-dark(rgba(244, 244, 249, 0.8), rgba(22, 22, 35, 0.8));
     --nav-border: light-dark(rgba(20, 20, 38, 0.09), rgba(255, 255, 255, 0.1));
 
     --shadow-card: light-dark(0 18px 44px -16px rgba(17, 12, 46, 0.14), 0 20px 48px -16px rgba(0, 0, 0, 0.65));
