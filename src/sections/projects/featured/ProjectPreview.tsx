@@ -1,6 +1,6 @@
 import { Reveal } from '@animations';
 import type { FeaturedProject } from './data';
-import classes from './projects.module.scss';
+import classes from './featured-projects.module.scss';
 
 export function ProjectPreview({ project, revealed }: { project: FeaturedProject; revealed?: boolean }) {
     if (project.image) {
@@ -20,15 +20,7 @@ export function ProjectPreview({ project, revealed }: { project: FeaturedProject
     }
 
     return (
-        <Reveal
-            variant="scale"
-            scaleFrom={0.95}
-            distance="2rem"
-            duration={640}
-            revealed={revealed}
-            className={classes.project__media}
-            aria-hidden="true"
-        >
+        <Reveal variant="scale" scaleFrom={0.95} distance="2rem" duration={640} revealed={revealed} className={classes.project__media} aria-hidden="true">
             <div className={classes.preview_chrome}>
                 <div className={classes.preview_dots}>
                     <span />
