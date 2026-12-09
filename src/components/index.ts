@@ -1,6 +1,7 @@
 export * from './Button';
 export * from './Emoji';
 export * from './Footer';
+export * from './GlassButton';
 export * from './HyperLink';
 export * from './Inputs';
 export * from './M3Shapes';

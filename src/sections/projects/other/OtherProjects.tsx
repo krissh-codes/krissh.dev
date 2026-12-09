@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { FiArchive, FiExternalLink, FiGithub } from 'react-icons/fi';
 import { HiChevronDown } from 'react-icons/hi';
 import { Reveal, SlideUp, useReveal } from '@animations';
-import { M3Shape } from '@components';
+import { GlassButton, M3Shape } from '@components';
 import { OTHER_PROJECTS, type OtherProject } from './data';
 import classes from './other-projects.module.scss';
 
@@ -47,11 +47,18 @@ function OtherProjectRow({ item, isExpanded, onToggle, tabbable = true, revealDe
                 <div className={classes.other_projects__collapse_inner}>
                     <div className={classes.other_projects__body}>
                         <p className={classes.other_projects__description}>{item.description}</p>
-                        <a href={item.url} target="_blank" rel="noopener noreferrer" className={classes.other_projects__external} tabIndex={tabbable && isExpanded ? 0 : -1}>
+                        <GlassButton
+                            href={item.url}
+                            target="_blank"
+                            size="sm"
+                            tone="subtle"
+                            className={classes.other_projects__external}
+                            tabIndex={tabbable && isExpanded ? 0 : -1}
+                        >
                             {isRepo ? <FiGithub aria-hidden="true" /> : <FiExternalLink aria-hidden="true" />}
                             <span>{linkLabel}</span>
                             {isRepo && <FiExternalLink className={classes.other_projects__external_arrow} aria-hidden="true" />}
-                        </a>
+                        </GlassButton>
                     </div>
                 </div>
             </div>
@@ -170,8 +177,7 @@ export function OtherProjects() {
 
                     {hasMoreOtherProjects && (
                         <div className={classes.other_projects__more_wrap}>
-                            <button
-                                type="button"
+                            <GlassButton
                                 className={classes.other_projects__more_btn}
                                 aria-expanded={showAllOtherProjects}
                                 aria-controls="other-projects-list"
@@ -180,7 +186,7 @@ export function OtherProjects() {
                             >
                                 <span>{showAllOtherProjects ? 'Show Less' : `View More (${remainingOtherProjects.length})`}</span>
                                 <HiChevronDown className={classes.other_projects__more_icon} aria-hidden="true" />
-                            </button>
+                            </GlassButton>
                         </div>
                     )}
                 </Reveal>

@@ -1,0 +1,68 @@
+.glass_button {
+    --pad-y: calc(var(--pad-xs) + var(--pad-3xs));
+    --pad-x: var(--gap-md);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: var(--pad-y) var(--pad-x);
+    border-radius: var(--radius-full);
+    background-color: var(--on-band-surface);
+    border: 1px solid var(--on-band-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-family: var(--font-mono);
+    font-size: var(--text-size-xs);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--on-band-fg);
+    cursor: pointer;
+    transition: background-color var(--animation-duration-default) ease;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--on-band-surface-hover);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--on-band-fg);
+        outline-offset: 3px;
+        border-radius: var(--radius-full);
+    }
+
+    &__subtle {
+        background-color: color-mix(in oklab, var(--on-band-surface) 55%, transparent);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--on-band-surface);
+        }
+    }
+
+    &__sm {
+        --pad-y: var(--gap-xs);
+        --pad-x: var(--pad-sm);
+
+        font-weight: 400;
+
+        svg {
+            font-size: 1.4rem;
+        }
+
+        &:focus-visible {
+            outline-offset: 2px;
+        }
+    }
+
+    &__md {
+        --pad-y: calc(var(--pad-xs) + var(--pad-3xs));
+        --pad-x: var(--gap-md);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}

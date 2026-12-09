@@ -281,40 +281,6 @@
         color: var(--on-band-muted);
     }
 
-    &__external {
-        --pad-y: var(--gap-xs);
-        --pad-x: var(--pad-sm);
-
-        display: inline-flex;
-        align-items: center;
-        gap: 0.65rem;
-        padding: var(--pad-y) var(--pad-x);
-        border-radius: var(--radius-full);
-        background-color: var(--on-band-surface);
-        border: 1px solid var(--on-band-border);
-        font-family: var(--font-mono);
-        font-size: var(--text-size-xs);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--on-band-fg);
-        transition: background-color var(--animation-duration-default) ease;
-
-        svg {
-            font-size: 1.4rem;
-        }
-
-        &:hover,
-        &:focus-visible {
-            background-color: var(--on-band-surface-hover);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--on-band-fg);
-            outline-offset: 2px;
-            border-radius: var(--radius-full);
-        }
-    }
-
     &__external_arrow {
         opacity: 0.78;
         font-size: 1.25rem !important;
@@ -335,42 +301,8 @@
         margin-top: 2.2rem;
     }
 
-    &__more_btn {
-        --pad-y: calc(var(--pad-xs) + var(--pad-3xs));
-        --pad-x: var(--gap-md);
-
-        display: inline-flex;
-        align-items: center;
-        gap: 0.65rem;
-        padding: var(--pad-y) var(--pad-x);
-        border-radius: var(--radius-full);
-        background-color: var(--on-band-surface);
-        border: 1px solid var(--on-band-border);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        font-family: var(--font-mono);
-        font-size: var(--text-size-xs);
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--on-band-fg);
-        cursor: pointer;
-        transition: background-color var(--animation-duration-default) ease;
-
-        &:hover,
-        &:focus-visible {
-            background-color: var(--on-band-surface-hover);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--on-band-fg);
-            outline-offset: 3px;
-            border-radius: var(--radius-full);
-        }
-
-        &[data-open='true'] .other_projects__more_icon {
-            transform: rotate(180deg);
-        }
+    &__more_btn[data-open='true'] &__more_icon {
+        transform: rotate(180deg);
     }
 
     &__more_icon {
