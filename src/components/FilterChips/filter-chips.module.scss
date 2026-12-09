@@ -1,0 +1,44 @@
+.filter_chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+
+    &__chip {
+        --pad-y: var(--gap-xs);
+        --pad-x: calc(var(--pad-sm) + var(--pad-3xs));
+
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: var(--pad-y) var(--pad-x);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-2);
+        color: var(--fg-2);
+        font-family: var(--font-mono);
+        font-size: var(--text-size-xs);
+        cursor: pointer;
+        transition:
+            border-color var(--animation-duration-default) ease,
+            background-color var(--animation-duration-default) ease,
+            color var(--animation-duration-default) ease;
+
+        &:hover,
+        &:focus-visible {
+            border-color: var(--primary-main);
+            color: var(--fg-1);
+        }
+
+        &[aria-pressed='true'] {
+            background-color: var(--primary-translucent);
+            border-color: var(--primary-main);
+            color: var(--primary-main);
+            font-weight: 600;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+}

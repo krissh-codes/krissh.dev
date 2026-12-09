@@ -1,5 +1,6 @@
 export * from './Button';
 export * from './Emoji';
+export * from './FilterChips';
 export * from './Footer';
 export * from './GlassButton';
 export * from './HyperLink';

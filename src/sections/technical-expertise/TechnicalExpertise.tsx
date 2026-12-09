@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { LiaLaptopCodeSolid } from 'react-icons/lia';
 import { Reveal, SlideUp, useReveal } from '@animations';
-import { M3Shape } from '@components';
+import { FilterChips, M3Shape } from '@components';
 import { SKILL_CATEGORIES, type SkillCategory, SKILLS_GRID } from './data';
 import classes from './skills.module.scss';
 
@@ -23,19 +23,13 @@ export function TechnicalExpertise() {
                 </SlideUp>
 
                 <SlideUp distance="1.6rem" delay={80}>
-                    <div className={classes.skills__filters} role="group" aria-label="Filter skills by category">
-                        {SKILL_CATEGORIES.map(category => (
-                            <button
-                                key={category.id}
-                                type="button"
-                                className={classes.skills__filter_btn}
-                                aria-pressed={activeCategory === category.id}
-                                onClick={() => setActiveCategory(category.id)}
-                            >
-                                {category.label}
-                            </button>
-                        ))}
-                    </div>
+                    <FilterChips
+                        items={SKILL_CATEGORIES}
+                        selectedId={activeCategory}
+                        onSelect={setActiveCategory}
+                        ariaLabel="Filter skills by category"
+                        className={classes.skills__filters}
+                    />
                 </SlideUp>
 
                 <div ref={stageRef} className={classes.skills__stage}>
