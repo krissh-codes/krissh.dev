@@ -549,9 +549,9 @@
     &__description {
         margin: 0;
         font-size: var(--text-size-sm);
+        text-align: justify;
         line-height: 1.65;
         color: var(--on-band-muted);
-        max-width: 66ch;
     }
 
     &__external {
