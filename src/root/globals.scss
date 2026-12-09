@@ -87,6 +87,18 @@
     --gap-xl: 7.5rem;
     --gap-xxl: 10.5rem;
 
+    /* Formula-driven padding scale (4px = 0.4rem spatial grid) */
+    --pad-unit: 0.4rem;
+    --pad-3xs: calc(var(--pad-unit) * 0.5);
+    --pad-2xs: var(--pad-unit);
+    --pad-xs: calc(var(--pad-unit) * 2);
+    --pad-sm: calc(var(--pad-unit) * 3);
+    --pad-md: calc(var(--pad-unit) * 4);
+    --pad-lg: calc(var(--pad-unit) * 6);
+    --pad-xl: calc(var(--pad-unit) * 9);
+    --pad-2xl: calc(var(--pad-unit) * 12);
+    --pad-3xl: calc(var(--pad-unit) * 16);
+
     --animation-duration-default: 0.25s;
     --animation-duration-long: 0.9s;
 
@@ -144,17 +156,19 @@ body {
 }
 
 .section__container {
+    --container-pad-x: var(--pad-lg);
+
     width: 100%;
     max-width: 116rem;
     margin: 0 auto;
-    padding-inline: 2.4rem;
+    padding-inline: var(--container-pad-x);
 
     @include mixins.respond(xdr) {
         max-width: 132rem;
     }
 
     @include mixins.respond(phone) {
-        padding-inline: 1.8rem;
+        --container-pad-x: calc(var(--pad-md) + var(--pad-3xs));
     }
 }
 
@@ -220,16 +234,19 @@ body {
 
 /* Signature diagonal & curved gradient bands */
 .band__slanted {
+    --band-slant: 4.5vw;
+    --band-pad-y: calc(var(--pad-3xl) + var(--gap-xs));
+
     position: relative;
     background: var(--accent-gradient);
     color: var(--on-band-fg);
-    clip-path: polygon(0 4.5vw, 100% 0, 100% calc(100% - 4.5vw), 0 100%);
-    padding: calc(7rem + 4.5vw) 0 calc(7rem + 4.5vw);
+    clip-path: polygon(0 var(--band-slant), 100% 0, 100% calc(100% - var(--band-slant)), 0 100%);
+    padding: calc(var(--band-pad-y) + var(--band-slant)) 0;
     overflow: hidden;
 
     @include mixins.respond(phone) {
-        clip-path: polygon(0 2.8rem, 100% 0, 100% calc(100% - 2.8rem), 0 100%);
-        padding: 7rem 0 7rem;
+        --band-slant: calc(var(--pad-unit) * 7);
+        padding: var(--band-pad-y) 0;
     }
 }
 

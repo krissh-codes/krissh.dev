@@ -3,6 +3,9 @@
     display: inline-flex;
 
     .tooltip {
+        --pad-y: var(--pad-2xs);
+        --pad-x: calc(1.5 * var(--pad-y) + (1lh - 1em));
+
         position: absolute;
         bottom: calc(100% + 0.8rem);
         left: 50%;
@@ -11,7 +14,7 @@
         border-radius: var(--radius-xs);
         background-color: var(--fg-1);
         color: var(--bg-1);
-        padding: 0.45rem 0.85rem;
+        padding: var(--pad-y) var(--pad-x);
         opacity: 0;
         pointer-events: none;
         transform: translateX(-50%) translateY(0.4rem);

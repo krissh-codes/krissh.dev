@@ -1,23 +1,31 @@
 @use '../../styles/mixins';
 
 .hero {
+    --nav-clearance: calc(var(--pad-xs) * 10);
+    --hero-pad-top: calc(var(--nav-clearance) + var(--gap-lg));
+    --hero-pad-bottom: calc(var(--pad-3xl) - var(--pad-xs));
+
     position: relative;
     min-height: clamp(58rem, 80svh, 76rem);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 12rem 0 5.5rem;
+    padding: var(--hero-pad-top) 0 var(--hero-pad-bottom);
     overflow: hidden;
 
     @include mixins.respond(tab-port) {
+        --hero-pad-top: calc(var(--nav-clearance) + var(--pad-xl));
+        --hero-pad-bottom: calc(var(--pad-2xl) + var(--pad-3xs));
+
         min-height: clamp(52rem, 72svh, 66rem);
-        padding: 11.5rem 0 5rem;
     }
 
     @include mixins.respond(phone) {
+        --hero-pad-top: calc(var(--nav-clearance) + var(--gap-lg) + var(--pad-2xs));
+        --hero-pad-bottom: calc(var(--pad-2xl) + var(--pad-3xs));
+
         min-height: clamp(44rem, 64svh, 54rem);
-        padding: 12.5rem 0 5rem;
     }
 
     &__backdrop {

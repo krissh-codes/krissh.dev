@@ -1,6 +1,13 @@
 @use '../../styles/mixins';
 
 .about {
+    --avatar-size: 13.6rem;
+    --avatar-ring-pad: var(--gap-xs);
+
+    @include mixins.respond(phone) {
+        --avatar-size: 11.2rem;
+    }
+
     &__watermark {
         top: 6rem;
         font-size: clamp(8rem, 16vw, 19rem);
@@ -31,7 +38,7 @@
     &__container {
         position: relative;
         z-index: 1;
-        padding-top: 6.5rem;
+        padding-top: calc(var(--avatar-size) / 2);
         pointer-events: none;
 
         > * {
@@ -40,10 +47,14 @@
     }
 
     &__card {
+        --card-pad-top: calc(var(--avatar-size) / 2 + var(--gap-md) + var(--pad-3xs));
+        --card-pad-x: calc(var(--pad-2xl) + var(--gap-xs));
+        --card-pad-bottom: calc(var(--pad-2xl) - var(--pad-2xs));
+
         position: relative;
         max-width: 88rem;
         margin: 0 auto;
-        padding: 9rem 5.4rem 4.4rem;
+        padding: var(--card-pad-top) var(--card-pad-x) var(--card-pad-bottom);
         border-radius: 3.4rem;
         background-color: var(--bg-2);
         border: 1px solid var(--border-subtle);
@@ -51,7 +62,10 @@
         text-align: center;
 
         @include mixins.respond(phone) {
-            padding: 7.5rem 2.2rem 3.2rem;
+            --card-pad-top: calc(var(--avatar-size) / 2 + var(--gap-md));
+            --card-pad-x: calc(var(--gap-md) + var(--pad-3xs));
+            --card-pad-bottom: calc(var(--pad-xs) * 4);
+
             border-radius: 2.6rem;
         }
     }
@@ -61,17 +75,12 @@
         top: 0;
         left: 50%;
         transform: translate(-50%, -50%);
-        width: 13.6rem;
-        height: 13.6rem;
+        width: var(--avatar-size);
+        height: var(--avatar-size);
         border-radius: 50%;
-        padding: 0.55rem;
+        padding: var(--avatar-ring-pad);
         background-color: var(--bg-2);
         box-shadow: var(--shadow-card);
-
-        @include mixins.respond(phone) {
-            width: 11.2rem;
-            height: 11.2rem;
-        }
 
         img {
             width: 100%;
@@ -123,7 +132,7 @@
 
     &__socials {
         margin-top: 2.8rem;
-        padding-top: 2.2rem;
+        padding-top: calc(var(--gap-md) + var(--pad-3xs));
         border-top: 1px solid var(--border-subtle);
     }
 }

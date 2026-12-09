@@ -7,7 +7,10 @@
         --fg-2: var(--on-band-muted);
         --primary-main: var(--on-band-fg);
         --primary-translucent: var(--on-band-surface-hover);
-        padding: 6.5rem 0 5.5rem;
+        --band-pad-top: var(--pad-3xl);
+        --band-pad-bottom: calc(var(--pad-3xl) - var(--pad-xs));
+
+        padding: var(--band-pad-top) 0 var(--band-pad-bottom);
         text-align: center;
     }
 
@@ -77,7 +80,7 @@
     &__bottom {
         background-color: var(--bg-2);
         border-top: 1px solid var(--border-subtle);
-        padding: 1.8rem 0;
+        padding: calc(var(--pad-md) + var(--pad-3xs)) 0;
     }
 
     &__bottom_inner {

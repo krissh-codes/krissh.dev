@@ -99,12 +99,14 @@
 
 .egg_popover {
     --egg-resolved-accent: var(--egg-accent, var(--primary-main));
+    --popover-pad-y: calc(var(--pad-sm) - var(--pad-3xs) * 0.5);
+    --popover-pad-x: var(--text-size-sm);
 
     position: fixed;
     z-index: 1200;
     width: max-content;
     max-width: min(30rem, calc(100vw - 3.2rem));
-    padding: 1.05rem 1.4rem 1.15rem;
+    padding: var(--popover-pad-y) var(--popover-pad-x) var(--pad-sm);
     border-radius: var(--radius-md);
     background-color: var(--bg-2);
     color: var(--fg-1);
@@ -188,7 +190,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 2rem 2.4rem;
+    padding: var(--gap-md) var(--pad-lg);
     pointer-events: none;
     user-select: none;
 

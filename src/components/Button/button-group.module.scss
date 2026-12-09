@@ -1,5 +1,5 @@
 .button_group {
-    --group-pad: 0.35rem;
+    --group-pad: var(--pad-2xs);
 
     display: inline-flex;
     flex-direction: row;
@@ -12,7 +12,7 @@
     border-radius: var(--radius-md);
 
     &__item {
-        --pad-y: 0.75rem;
+        --pad-y: calc(var(--text-size-xs) * 0.625);
         --pad-x: calc(1.5 * var(--pad-y) + (1lh - 1em));
 
         border: 1px solid transparent;

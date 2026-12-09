@@ -39,13 +39,13 @@
     &__banner_inner {
         position: relative;
         z-index: 1;
-        padding-top: 3.5rem;
-        padding-bottom: 4.5rem;
+        padding-top: var(--pad-xl);
+        padding-bottom: calc(var(--pad-2xl) - var(--pad-3xs));
     }
 
     &__form_wrap {
         position: relative;
-        padding-top: 4rem;
+        padding-top: var(--gap-lg);
         padding-bottom: var(--gap-xxl);
     }
 
@@ -73,6 +73,8 @@
     }
 
     &__form {
+        --form-pad: calc(var(--gap-lg) - var(--pad-3xs));
+
         position: relative;
         z-index: 1;
         max-width: 62rem;
@@ -80,14 +82,15 @@
         display: flex;
         flex-direction: column;
         gap: 2.2rem;
-        padding: 3.8rem;
+        padding: var(--form-pad);
         border-radius: var(--radius-xl);
         background-color: var(--bg-2);
         border: 1px solid var(--border-subtle);
         box-shadow: var(--shadow-card);
 
         @include mixins.respond(phone) {
-            padding: 2.4rem 1.8rem;
+            --form-pad: var(--pad-lg) calc(var(--pad-md) + var(--pad-3xs));
+
             border-radius: var(--radius-lg);
         }
     }
@@ -105,7 +108,7 @@
         display: flex;
         align-items: center;
         gap: 1rem;
-        padding: 1.2rem 1.4rem;
+        padding: var(--pad-sm) calc(var(--pad-sm) + var(--pad-3xs));
         border-radius: var(--radius-sm);
         font-size: var(--text-size-sm);
         border: 1px solid currentColor;

@@ -19,7 +19,10 @@
     }
 
     &__filter_btn {
-        padding: 0.65rem 1.4rem;
+        --pad-y: var(--gap-xs);
+        --pad-x: calc(var(--pad-sm) + var(--pad-3xs));
+
+        padding: var(--pad-y) var(--pad-x);
         border-radius: var(--radius-sm);
         border: 1px solid var(--border-subtle);
         background-color: var(--bg-2);
@@ -48,7 +51,7 @@
 
     &__stage {
         position: relative;
-        padding: 2rem 0;
+        padding: var(--gap-md) 0;
     }
 
     &__deco {
@@ -115,7 +118,7 @@
         align-items: center;
         justify-content: center;
         gap: 0.6rem;
-        padding: 1rem 0.6rem;
+        padding: calc(var(--pad-xs) + var(--pad-3xs)) var(--gap-xs);
         border-radius: 1.8rem;
         background-color: var(--bg-2);
         border: 1px solid var(--border-subtle);
