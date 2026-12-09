@@ -5,28 +5,66 @@
     .tooltip {
         --pad-y: var(--pad-2xs);
         --pad-x: calc(1.5 * var(--pad-y) + (1lh - 1em));
+        --tooltip-x: -50%;
+        --tooltip-y-idle: 0.4rem;
 
         position: absolute;
         bottom: calc(100% + 0.8rem);
         left: 50%;
         font: 500 var(--text-size-xs) var(--font-mono);
         white-space: nowrap;
+        text-align: center;
         border-radius: var(--radius-xs);
         background-color: var(--fg-1);
         color: var(--bg-1);
         padding: var(--pad-y) var(--pad-x);
         opacity: 0;
         pointer-events: none;
-        transform: translateX(-50%) translateY(0.4rem);
+        transform: translateX(var(--tooltip-x)) translateY(var(--tooltip-y-idle));
         transition:
             opacity 150ms ease,
             transform 150ms ease;
-        z-index: 20;
+        z-index: 200;
+
+        &[data-placement='bottom'] {
+            --tooltip-y-idle: -0.4rem;
+
+            top: calc(100% + 0.8rem);
+            bottom: auto;
+        }
+
+        &[data-align='end'] {
+            --tooltip-x: 0;
+
+            left: auto;
+            right: 0;
+        }
+
+        &[data-arrow='true']::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--fg-1) transparent transparent transparent;
+        }
+
+        &[data-placement='bottom'][data-arrow='true']::after {
+            top: auto;
+            bottom: 100%;
+            border-color: transparent transparent var(--fg-1) transparent;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
     }
 
     &:hover .tooltip,
     &:focus-within .tooltip {
         opacity: 1;
-        transform: translateX(-50%) translateY(0);
+        transform: translateX(var(--tooltip-x)) translateY(0);
     }
 }

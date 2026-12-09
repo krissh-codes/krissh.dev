@@ -315,11 +315,6 @@
 }
 
 /* Color Scheme Toggle */
-.theme_switcher {
-    position: relative;
-    display: inline-flex;
-}
-
 .theme_trigger {
     display: inline-flex;
     align-items: center;
@@ -344,34 +339,6 @@
         background-color: var(--primary-translucent);
         color: var(--primary-main);
     }
-
-    &:hover + .theme_tooltip,
-    &:focus-visible + .theme_tooltip {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.theme_tooltip {
-    --pad-y: var(--pad-2xs);
-    --pad-x: calc(1.5 * var(--pad-y) + (1lh - 1em));
-
-    position: absolute;
-    top: calc(100% + 0.8rem);
-    right: 0;
-    font: 500 var(--text-size-xs) var(--font-mono);
-    white-space: nowrap;
-    border-radius: var(--radius-xs);
-    background-color: var(--fg-1);
-    color: var(--bg-1);
-    padding: var(--pad-y) var(--pad-x);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-0.4rem);
-    transition:
-        opacity 150ms ease,
-        transform 150ms ease;
-    z-index: 200;
 }
 
 @keyframes nav-enter {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LuMonitor, LuMoon, LuSun } from 'react-icons/lu';
 import { applyColorScheme, BrowserThemeSettings, type ColorSchemePreference, getStoredColorScheme, getSystemColorScheme } from '@utils/client';
+import { WithTooltip } from '../WithTooltip';
 import classes from './navbar.module.scss';
 
 const SCHEME_CYCLE: ColorSchemePreference[] = ['system', 'light', 'dark'];
@@ -34,13 +35,10 @@ export function ThemeSwitcher() {
     const icon = scheme === 'system' ? <LuMonitor aria-hidden="true" /> : scheme === 'light' ? <LuSun aria-hidden="true" /> : <LuMoon aria-hidden="true" />;
 
     return (
-        <div className={classes.theme_switcher}>
+        <WithTooltip tooltipText={currentLabel} placement="bottom" align="end">
             <button type="button" className={classes.theme_trigger} aria-label={`Color scheme: ${currentLabel}. Switch to ${nextLabel}.`} onClick={handleToggle}>
                 {icon}
             </button>
-            <span className={classes.theme_tooltip} aria-hidden="true">
-                {currentLabel}
-            </span>
-        </div>
+        </WithTooltip>
     );
 }
