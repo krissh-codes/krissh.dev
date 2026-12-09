@@ -11,7 +11,7 @@ export function TextInput(props: TextInputProps) {
             <input
                 id={props.id}
                 type={props.type ?? 'text'}
-                className={classes.input__field}
+                className={classes.input__control}
                 name={props.name}
                 placeholder={props.placeholder || ''}
                 value={props.value}
@@ -47,7 +47,7 @@ export function TextArea(props: TextAreaProps) {
             </label>
             <textarea
                 id={props.id}
-                className={classes.input__textarea}
+                className={classes.input__control}
                 name={props.name}
                 placeholder={props.placeholder || ''}
                 value={props.value}

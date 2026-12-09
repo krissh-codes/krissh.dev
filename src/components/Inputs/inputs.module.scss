@@ -65,8 +65,7 @@
         color: var(--red);
     }
 
-    &__field,
-    &__textarea {
+    &__control {
         display: block;
         width: 100%;
         border: none;
@@ -102,18 +101,18 @@
             caret-color: var(--primary-main);
             box-shadow: 0 0 0 100rem color-mix(in oklab, var(--primary-main) 5%, var(--bg-2)) inset;
         }
-    }
 
-    &__field {
-        min-height: 3.8rem;
-    }
+        &:where(input) {
+            min-height: 3.8rem;
+        }
 
-    &__textarea {
-        min-height: 13rem;
-        max-height: 28rem;
-        resize: vertical;
-        line-height: 1.65;
-        padding-top: var(--pad-2xs);
+        &:where(textarea) {
+            min-height: 13rem;
+            max-height: 28rem;
+            resize: vertical;
+            line-height: 1.65;
+            padding-top: var(--pad-2xs);
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
