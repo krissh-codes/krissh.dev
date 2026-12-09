@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { FiExternalLink, FiGithub, FiLayers } from 'react-icons/fi';
-import { HiChevronRight } from 'react-icons/hi';
+import { HiChevronDown } from 'react-icons/hi';
 import { Reveal, SlideUp, useReveal } from '@animations';
 import { HyperLink, M3Shape, type M3ShapeVariant } from '@components';
-import { FEATURED_PROJECTS, type FeaturedProject, OTHER_PROJECTS } from './data';
+import { FEATURED_PROJECTS, type FeaturedProject, OTHER_PROJECTS, type OtherProject } from './data';
 import { ProjectPreview } from './ProjectPreview';
 import classes from './projects.module.scss';
 
 const INDEX_SHAPES: M3ShapeVariant[] = ['squircle', 'clover', 'oval', 'cookie'];
+const INITIAL_OTHER_PROJECTS_COUNT = 8;
 
 function FeaturedProjectRow({ project, index }: { project: FeaturedProject; index: number }) {
     const [rowRef, isRowRevealed] = useReveal<HTMLElement>({ threshold: 0.08 });
@@ -71,9 +72,90 @@ function FeaturedProjectRow({ project, index }: { project: FeaturedProject; inde
     );
 }
 
+interface OtherProjectRowProps {
+    item: OtherProject;
+    isExpanded: boolean;
+    onToggle: (id: string) => void;
+    tabbable?: boolean;
+    revealDelay?: number;
+    revealed?: boolean;
+}
+
+function OtherProjectRow({ item, isExpanded, onToggle, tabbable = true, revealDelay, revealed }: OtherProjectRowProps) {
+    const triggerId = `other-project-trigger-${item.id}`;
+    const panelId = `other-project-panel-${item.id}`;
+    const isRepo = item.url.includes('github.com');
+    const isNpm = item.url.includes('npmjs.com');
+    const linkLabel = isRepo ? 'View Source' : isNpm ? 'View on npm' : 'Visit Project';
+
+    const content = (
+        <>
+            <button
+                type="button"
+                id={triggerId}
+                className={classes.other_projects__trigger}
+                aria-expanded={isExpanded}
+                aria-controls={panelId}
+                tabIndex={tabbable ? 0 : -1}
+                onClick={() => onToggle(item.id)}
+            >
+                <span className={classes.other_projects__text}>
+                    <span className={classes.other_projects__name}>{item.title}</span>
+                    <span className={classes.other_projects__stack}>{item.stack}</span>
+                </span>
+                <span className={classes.other_projects__meta}>
+                    <span className={classes.other_projects__year}>{item.year}</span>
+                    <HiChevronDown className={classes.other_projects__arrow} aria-hidden="true" />
+                </span>
+            </button>
+
+            <div id={panelId} role="region" aria-labelledby={triggerId} className={classes.other_projects__collapse} aria-hidden={!isExpanded}>
+                <div className={classes.other_projects__collapse_inner}>
+                    <div className={classes.other_projects__body}>
+                        <p className={classes.other_projects__description}>{item.description}</p>
+                        <a href={item.url} target="_blank" rel="noopener noreferrer" className={classes.other_projects__external} tabIndex={tabbable && isExpanded ? 0 : -1}>
+                            {isRepo ? <FiGithub aria-hidden="true" /> : <FiExternalLink aria-hidden="true" />}
+                            <span>{linkLabel}</span>
+                            {isRepo && <FiExternalLink className={classes.other_projects__external_arrow} aria-hidden="true" />}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </>
+    );
+
+    if (revealed !== undefined) {
+        return (
+            <Reveal
+                as="li"
+                variant="up"
+                distance="1rem"
+                duration={460}
+                delay={revealDelay ?? 0}
+                revealed={revealed}
+                className={classes.other_projects__row}
+                data-expanded={isExpanded}
+            >
+                {content}
+            </Reveal>
+        );
+    }
+
+    return (
+        <li className={classes.other_projects__row} data-expanded={isExpanded}>
+            {content}
+        </li>
+    );
+}
+
 export function Projects() {
     const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
-    const [panelRef, isPanelRevealed] = useReveal<HTMLUListElement>({ threshold: 0.06 });
+    const [showAllOtherProjects, setShowAllOtherProjects] = useState(false);
+    const [panelRef, isPanelRevealed] = useReveal<HTMLDivElement>({ threshold: 0.06 });
+
+    const initialOtherProjects = OTHER_PROJECTS.slice(0, INITIAL_OTHER_PROJECTS_COUNT);
+    const remainingOtherProjects = OTHER_PROJECTS.slice(INITIAL_OTHER_PROJECTS_COUNT);
+    const hasMoreOtherProjects = remainingOtherProjects.length > 0;
 
     const toggleOtherProject = (id: string) => {
         setExpandedIds(prev => {
@@ -147,67 +229,54 @@ export function Projects() {
                     </SlideUp>
 
                     <Reveal variant="scale" scaleFrom={0.97} distance="2.2rem" duration={620} revealed={isPanelRevealed}>
-                        <ul ref={panelRef} className={classes.other_projects__panel}>
-                            {OTHER_PROJECTS.map((item, index) => {
-                                const isExpanded = expandedIds.has(item.id);
-                                const triggerId = `other-project-trigger-${item.id}`;
-                                const panelId = `other-project-panel-${item.id}`;
-                                const isRepo = item.url.includes('github.com');
-                                const isNpm = item.url.includes('npmjs.com');
-                                const linkLabel = isRepo ? 'View Source' : isNpm ? 'View on npm' : 'Visit Project';
-
-                                return (
-                                    <Reveal
+                        <div ref={panelRef} id="other-projects-list" className={classes.other_projects__list_group}>
+                            <ul className={classes.other_projects__panel} data-more-open={showAllOtherProjects}>
+                                {initialOtherProjects.map((item, index) => (
+                                    <OtherProjectRow
                                         key={item.id}
-                                        as="li"
-                                        variant="up"
-                                        distance="1rem"
-                                        duration={460}
-                                        delay={80 + index * 32}
+                                        item={item}
+                                        isExpanded={expandedIds.has(item.id)}
+                                        onToggle={toggleOtherProject}
+                                        revealDelay={80 + index * 32}
                                         revealed={isPanelRevealed}
-                                        className={classes.other_projects__row}
-                                        data-expanded={isExpanded}
-                                    >
-                                        <button
-                                            type="button"
-                                            id={triggerId}
-                                            className={classes.other_projects__trigger}
-                                            aria-expanded={isExpanded}
-                                            aria-controls={panelId}
-                                            onClick={() => toggleOtherProject(item.id)}
-                                        >
-                                            <span className={classes.other_projects__name_group}>
-                                                <HiChevronRight className={classes.other_projects__arrow} aria-hidden="true" />
-                                                <span className={classes.other_projects__name}>{item.title}</span>
-                                            </span>
-                                            <span className={classes.other_projects__meta}>
-                                                <span className={classes.other_projects__stack}>{item.stack}</span>
-                                                <span className={classes.other_projects__year}>{item.year}</span>
-                                            </span>
-                                        </button>
+                                    />
+                                ))}
+                            </ul>
 
-                                        <div id={panelId} role="region" aria-labelledby={triggerId} className={classes.other_projects__collapse} aria-hidden={!isExpanded}>
-                                            <div className={classes.other_projects__collapse_inner}>
-                                                <div className={classes.other_projects__body}>
-                                                    <p className={classes.other_projects__description}>{item.description}</p>
-                                                    <a
-                                                        href={item.url}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className={classes.other_projects__external}
-                                                        tabIndex={isExpanded ? 0 : -1}
-                                                    >
-                                                        {isRepo ? <FiGithub aria-hidden="true" /> : <FiExternalLink aria-hidden="true" />}
-                                                        <span>{linkLabel}</span>
-                                                        {isRepo && <FiExternalLink className={classes.other_projects__external_arrow} aria-hidden="true" />}
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </Reveal>
-                                );
-                            })}
-                        </ul>
+                            {hasMoreOtherProjects && (
+                                <div className={classes.other_projects__more_collapse} data-open={showAllOtherProjects} aria-hidden={!showAllOtherProjects}>
+                                    <div className={classes.other_projects__more_collapse_inner}>
+                                        <ul className={`${classes.other_projects__panel} ${classes.other_projects__panel_more}`}>
+                                            {remainingOtherProjects.map(item => (
+                                                <OtherProjectRow
+                                                    key={item.id}
+                                                    item={item}
+                                                    isExpanded={expandedIds.has(item.id)}
+                                                    onToggle={toggleOtherProject}
+                                                    tabbable={showAllOtherProjects}
+                                                />
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        {hasMoreOtherProjects && (
+                            <div className={classes.other_projects__more_wrap}>
+                                <button
+                                    type="button"
+                                    className={classes.other_projects__more_btn}
+                                    aria-expanded={showAllOtherProjects}
+                                    aria-controls="other-projects-list"
+                                    data-open={showAllOtherProjects}
+                                    onClick={() => setShowAllOtherProjects(prev => !prev)}
+                                >
+                                    <span>{showAllOtherProjects ? 'Show Less' : `View More (${remainingOtherProjects.length})`}</span>
+                                    <HiChevronDown className={classes.other_projects__more_icon} aria-hidden="true" />
+                                </button>
+                            </div>
+                        )}
                     </Reveal>
                 </div>
 
