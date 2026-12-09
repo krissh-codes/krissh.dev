@@ -196,42 +196,6 @@ body {
     }
 }
 
-.section__header-centered {
-    position: relative;
-    text-align: center;
-    margin-bottom: 4.8rem;
-    z-index: 1;
-
-    .section__eyebrow {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.6rem;
-        font-family: var(--font-mono);
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
-        font-size: var(--text-size-xs);
-        color: var(--primary-main);
-        margin-bottom: 0.8rem;
-    }
-
-    h2 {
-        margin: 0;
-        position: relative;
-        z-index: 1;
-    }
-
-    &--on-band {
-        .section__eyebrow {
-            color: var(--on-band-muted);
-        }
-
-        h2 {
-            color: var(--on-band-fg);
-        }
-    }
-}
-
 /* Signature diagonal & curved gradient bands */
 .band__slanted {
     --band-slant: 4.5vw;

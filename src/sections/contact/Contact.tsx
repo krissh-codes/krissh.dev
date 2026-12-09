@@ -1,7 +1,7 @@
 import { type FormEvent, useRef } from 'react';
 import { LuCircleAlert, LuCircleCheck, LuMail, LuSend } from 'react-icons/lu';
-import { Reveal, SlideUp } from '@animations';
-import { Button, M3Shape, TextArea, TextInput } from '@components';
+import { Reveal } from '@animations';
+import { Button, M3Shape, SectionHeader, TextArea, TextInput } from '@components';
 import { MailerStates, useMailer } from '@hooks';
 import classes from './contact.module.scss';
 
@@ -42,15 +42,7 @@ export function Contact() {
                 <M3Shape variant="oval" className={`${classes.contact__banner_deco} ${classes.contact__banner_deco_right}`} reveal delay={180} />
 
                 <div className={`section__container ${classes.contact__banner_inner}`}>
-                    <SlideUp distance="1.8rem">
-                        <header className="section__header-centered section__header-centered--on-band" style={{ marginBottom: 0 }}>
-                            <p className="section__eyebrow">
-                                <LuMail aria-hidden="true" />
-                                <span>Contact Me</span>
-                            </p>
-                            <h2>Get in Touch</h2>
-                        </header>
-                    </SlideUp>
+                    <SectionHeader icon={<LuMail />} eyebrow="Contact Me" title="Get in Touch" onBand noMargin />
                 </div>
 
                 <svg className="band__wave-edge" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">

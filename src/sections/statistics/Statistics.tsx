@@ -3,7 +3,7 @@ import { BiStats } from 'react-icons/bi';
 import { FiGithub } from 'react-icons/fi';
 import { Reveal, SlideUp, useReveal } from '@animations';
 import type { IGitHubStats } from '@common-types/IGitHubStats';
-import { Button, ButtonGroup, type ButtonItem, M3Shape } from '@components';
+import { Button, ButtonGroup, type ButtonItem, M3Shape, SectionHeader } from '@components';
 import { Graph, StatsCard } from './components';
 import classes from './statistics.module.scss';
 import { getDescriptor, getStatsCalendarCountKey, StatsCalendar, type TStatsCalendar } from './utils';
@@ -100,19 +100,11 @@ export function Statistics() {
             />
 
             <div className={`section__container ${classes.statistics__container}`}>
-                <SlideUp distance="2rem">
-                    <header className="section__header-centered">
-                        <p className="section__eyebrow">
-                            <BiStats aria-hidden="true" />
-                            <span>My GitHub Profile</span>
-                        </p>
-                        <h2>Statistics</h2>
-
-                        <div className={classes.statistics__controls}>
-                            <ButtonGroup buttonItems={buttonItems} onSelectedOptionChanged={changeSelectedStatsCalendar} />
-                        </div>
-                    </header>
-                </SlideUp>
+                <SectionHeader icon={<BiStats />} eyebrow="My GitHub Profile" title="Statistics">
+                    <div className={classes.statistics__controls}>
+                        <ButtonGroup buttonItems={buttonItems} onSelectedOptionChanged={changeSelectedStatsCalendar} />
+                    </div>
+                </SectionHeader>
 
                 <div className={classes.statistics__stage}>
                     <Reveal variant="fade" duration={700} className={`section__watermark ${classes.statistics__watermark}`} aria-hidden="true">

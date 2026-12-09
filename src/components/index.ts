@@ -7,6 +7,7 @@ export * from './HyperLink';
 export * from './Inputs';
 export * from './M3Shapes';
 export * from './Nav';
+export * from './SectionHeader';
 export * from './SocialLinks';
 export * from './TimeSince';
 export * from './WithTooltip';

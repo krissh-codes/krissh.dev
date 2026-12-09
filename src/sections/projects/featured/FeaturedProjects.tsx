@@ -1,6 +1,6 @@
 import { FiExternalLink, FiGithub, FiLayers } from 'react-icons/fi';
-import { Reveal, SlideUp, useReveal } from '@animations';
-import { HyperLink, M3Shape, type M3ShapeVariant } from '@components';
+import { Reveal, useReveal } from '@animations';
+import { HyperLink, M3Shape, type M3ShapeVariant, SectionHeader } from '@components';
 import { FEATURED_PROJECTS, type FeaturedProject } from './data';
 import classes from './featured-projects.module.scss';
 import { ProjectPreview } from './ProjectPreview';
@@ -82,15 +82,7 @@ export function FeaturedProjects() {
                 <M3Shape variant="oval" className={`${classes.featured_projects__banner_deco} ${classes.featured_projects__banner_deco_right}`} reveal delay={180} />
 
                 <div className={`section__container ${classes.featured_projects__banner_inner}`}>
-                    <SlideUp distance="1.8rem">
-                        <header className="section__header-centered section__header-centered--on-band" style={{ marginBottom: 0 }}>
-                            <p className="section__eyebrow">
-                                <FiLayers aria-hidden="true" />
-                                <span>Things I&apos;ve Built</span>
-                            </p>
-                            <h2>Featured Projects</h2>
-                        </header>
-                    </SlideUp>
+                    <SectionHeader icon={<FiLayers />} eyebrow="Things I've Built" title="Featured Projects" onBand noMargin />
                 </div>
             </div>
 

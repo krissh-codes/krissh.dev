@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { FiArchive, FiExternalLink, FiGithub } from 'react-icons/fi';
 import { HiChevronDown } from 'react-icons/hi';
-import { Reveal, SlideUp, useReveal } from '@animations';
-import { GlassButton, M3Shape } from '@components';
+import { Reveal, useReveal } from '@animations';
+import { GlassButton, M3Shape, SectionHeader } from '@components';
 import { OTHER_PROJECTS, type OtherProject } from './data';
 import classes from './other-projects.module.scss';
 
@@ -131,15 +131,7 @@ export function OtherProjects() {
             <M3Shape variant="squircle" className={`${classes.other_projects__deco} ${classes.other_projects__deco_right}`} reveal delay={180} />
 
             <div className={`section__container ${classes.other_projects__container}`}>
-                <SlideUp distance="1.8rem">
-                    <header className="section__header-centered section__header-centered--on-band">
-                        <p className="section__eyebrow">
-                            <FiArchive aria-hidden="true" />
-                            <span>More From the Archive</span>
-                        </p>
-                        <h2>Some Other Projects</h2>
-                    </header>
-                </SlideUp>
+                <SectionHeader icon={<FiArchive />} eyebrow="More From the Archive" title="Some Other Projects" onBand />
 
                 <Reveal variant="scale" scaleFrom={0.97} distance="2.2rem" duration={620} revealed={isPanelRevealed}>
                     <div ref={panelRef} id="other-projects-list" className={classes.other_projects__list_group}>

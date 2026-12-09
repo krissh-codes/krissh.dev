@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { LiaLaptopCodeSolid } from 'react-icons/lia';
 import { Reveal, SlideUp, useReveal } from '@animations';
-import { FilterChips, M3Shape } from '@components';
+import { FilterChips, M3Shape, SectionHeader } from '@components';
 import { SKILL_CATEGORIES, type SkillCategory, SKILLS_GRID } from './data';
 import classes from './skills.module.scss';
 
@@ -12,15 +12,7 @@ export function TechnicalExpertise() {
     return (
         <section id="skills" className={classes.skills}>
             <div className={`section__container ${classes.skills__container}`}>
-                <SlideUp distance="2rem">
-                    <header className="section__header-centered">
-                        <p className="section__eyebrow">
-                            <LiaLaptopCodeSolid aria-hidden="true" />
-                            <span>Skills</span>
-                        </p>
-                        <h2>Technical Expertise</h2>
-                    </header>
-                </SlideUp>
+                <SectionHeader icon={<LiaLaptopCodeSolid />} eyebrow="Skills" title="Technical Expertise" />
 
                 <SlideUp distance="1.6rem" delay={80}>
                     <FilterChips

@@ -4,8 +4,8 @@ import { GoOrganization } from 'react-icons/go';
 import { HiOutlineLocationMarker } from 'react-icons/hi';
 import { MdWorkOutline } from 'react-icons/md';
 import { TbCalendarSmile } from 'react-icons/tb';
-import { Reveal, SlideUp, useReveal } from '@animations';
-import { M3Shape } from '@components';
+import { Reveal, useReveal } from '@animations';
+import { M3Shape, SectionHeader } from '@components';
 import CompanyLogo from './CompanyLogo';
 import classes from './experience.module.scss';
 
@@ -46,15 +46,7 @@ export function Experience() {
             </Reveal>
 
             <div className={`section__container ${classes.experience__container}`}>
-                <SlideUp distance="2rem">
-                    <header className="section__header-centered">
-                        <p className="section__eyebrow">
-                            <MdWorkOutline aria-hidden="true" />
-                            <span>The Stack Trace</span>
-                        </p>
-                        <h2>Experience</h2>
-                    </header>
-                </SlideUp>
+                <SectionHeader icon={<MdWorkOutline />} eyebrow="The Stack Trace" title="Experience" />
 
                 <Reveal variant="scale" scaleFrom={0.96} distance="2.4rem" duration={620} revealed={isCardRevealed}>
                     <article ref={cardRef} className={classes.experience__card}>

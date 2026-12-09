@@ -1,0 +1,44 @@
+.header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 4.8rem;
+    z-index: 1;
+
+    &[data-no-margin='true'] {
+        margin-bottom: 0;
+    }
+
+    &__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        font-family: var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: var(--text-size-xs);
+        color: var(--primary-main);
+        margin-bottom: 0.8rem;
+    }
+
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    &__title {
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    &[data-on-band='true'] {
+        .header__eyebrow {
+            color: var(--on-band-muted);
+        }
+
+        .header__title {
+            color: var(--on-band-fg);
+        }
+    }
+}
