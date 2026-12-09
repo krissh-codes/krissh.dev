@@ -8,7 +8,6 @@ import { ProjectPreview } from './ProjectPreview';
 import classes from './projects.module.scss';
 
 const INDEX_SHAPES: M3ShapeVariant[] = ['squircle', 'clover', 'oval', 'cookie'];
-const INITIAL_OTHER_PROJECTS_COUNT = 8;
 
 function FeaturedProjectRow({ project, index }: { project: FeaturedProject; index: number }) {
     const [rowRef, isRowRevealed] = useReveal<HTMLElement>({ threshold: 0.08 });
@@ -153,8 +152,8 @@ export function Projects() {
     const [showAllOtherProjects, setShowAllOtherProjects] = useState(false);
     const [panelRef, isPanelRevealed] = useReveal<HTMLDivElement>({ threshold: 0.06 });
 
-    const initialOtherProjects = OTHER_PROJECTS.slice(0, INITIAL_OTHER_PROJECTS_COUNT);
-    const remainingOtherProjects = OTHER_PROJECTS.slice(INITIAL_OTHER_PROJECTS_COUNT);
+    const initialOtherProjects = OTHER_PROJECTS.filter(item => !item.hidden);
+    const remainingOtherProjects = OTHER_PROJECTS.filter(item => item.hidden);
     const hasMoreOtherProjects = remainingOtherProjects.length > 0;
 
     const toggleOtherProject = (id: string) => {

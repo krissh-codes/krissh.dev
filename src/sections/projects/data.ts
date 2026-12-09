@@ -18,6 +18,7 @@ export interface OtherProject {
     stack: string;
     year: string;
     url: string;
+    hidden?: boolean;
 }
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
@@ -92,7 +93,8 @@ export const OTHER_PROJECTS: OtherProject[] = [
         description: 'A Raycast-inspired Chrome extension built with React, TypeScript, and Manifest V3 for quick command-bar navigation and browser actions.',
         stack: 'Chrome Extension · TypeScript',
         year: '2025',
-        url: 'https://github.com/krissh-codes/chrome-anything-bar'
+        url: 'https://github.com/krissh-codes/chrome-anything-bar',
+        hidden: true
     },
     {
         id: 'minimal-clock-screensaver',
@@ -117,7 +119,8 @@ export const OTHER_PROJECTS: OtherProject[] = [
             'The official website of the Infinite Loop Club of Anna University, Trichy, featuring member registration with online IDs, post sharing, and an online polling system.',
         stack: 'React · Express · MongoDB',
         year: '2021',
-        url: 'https://infinite-loop-club.netlify.app/'
+        url: 'https://infinite-loop-club.netlify.app/',
+        hidden: true
     },
     {
         id: 'aubit-unofficial',
@@ -125,7 +128,8 @@ export const OTHER_PROJECTS: OtherProject[] = [
         description: 'The unofficial website for University College of Engineering, BIT Campus (Anna University, Trichy), built with React and scroll animations.',
         stack: 'React JS',
         year: '2020',
-        url: 'https://aubit.netlify.app/'
+        url: 'https://aubit.netlify.app/',
+        hidden: true
     },
     {
         id: 'class-scheduler',
@@ -141,7 +145,8 @@ export const OTHER_PROJECTS: OtherProject[] = [
         description: 'A browser extension that automatically tracks the number of LeetCode problems solved along with the time taken to solve each problem.',
         stack: 'Chrome Extension · SCSS',
         year: '2020',
-        url: 'https://github.com/VarthanV/LeetCode-Time-Tracker'
+        url: 'https://github.com/VarthanV/LeetCode-Time-Tracker',
+        hidden: true
     },
     {
         id: 'zosime-tech',
@@ -149,7 +154,8 @@ export const OTHER_PROJECTS: OtherProject[] = [
         description: 'The official landing page for Zosime Tech showcasing web development service tiers, pricing plans, and client inquiry flows.',
         stack: 'HTML · SCSS',
         year: '2020',
-        url: 'https://zosimetech.tk/'
+        url: 'https://zosimetech.tk/',
+        hidden: true
     },
     {
         id: 'trident',
